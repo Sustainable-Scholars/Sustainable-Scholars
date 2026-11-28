@@ -150,3 +150,9 @@ Compared against the "Build your own comment-to-DM bot" guide (see SKILLS.md not
 - puts new commenters ahead of retries, and stops a run after 3 fresh temporary errors in a row.
 - writes a heartbeat (`ig_settings.last_run_at`, `last_run_detail`) on every live run.
 `ig-scan` (every 10 minutes) emails the owner once if the heartbeat is older than 15 minutes, the Page token check (`/me?fields=id`) fails, or `ig-run` reports a setup error.
+
+### Added later on Nov 28
+- `ig-run` is split into `index.ts` (I/O) and `logic.ts` (pure helpers). Unit tests: `node --experimental-strip-types --test supabase/functions/ig-run/logic.test.mjs`. Deploy both files together.
+- Old posts (campaign older than 3 days) are polled about every 30 minutes; new posts and any post holding a comment waiting for a retry are polled every run.
+- `ig-scan` emails once per commenter whose DM ended `Failed` (last 3 days) so the link can be sent by hand, and once a day re-asserts the Page `feed` subscription (result in `ig_run_log`, job `subscription`).
+- Still manual and outside our control: Meta App Review / Live mode, and TikTok (no comment API).

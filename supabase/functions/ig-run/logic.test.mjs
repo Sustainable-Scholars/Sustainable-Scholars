@@ -1,0 +1,61 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { classify, cleanErr, norm, keywordMatches, isQuestion, shouldPoll, MAX_ATTEMPTS } from "./logic.ts";
+
+test("classify sorts errors into retry, setup and final", () => {
+  const cases = [
+    ["An unknown error has occurred. (code 1)", "retry"],
+    ["(#2) Service temporarily unavailable (code 2)", "retry"],
+    ["Rate limit (code 4)", "retry"],
+    ["Rate limit (code 80006)", "retry"],
+    ["Invalid OAuth access token. (code 190)", "setup"],
+    ["Session expired (code 102)", "setup"],
+    ["App is not connected to the business (code 100/2534039)", "setup"],
+    ["Invalid parameter (code 100)", "final"],
+    ["(#10) Permission denied (code 10)", "final"],
+    ["Only one reply allowed per comment (code 10/2534022)", "final"],
+    ["HTTP 503", "retry"],
+    ["HTTP 429", "retry"],
+    ["HTTP 400", "final"],
+    ["error sending request for url (https://graph.facebook.com)", "retry"],
+    ["something else entirely", "final"],
+  ];
+  for (const [msg, want] of cases) assert.equal(classify(msg), want, msg);
+});
+
+test("cleanErr removes the access token and caps length", () => {
+  const out = cleanErr(new Error("failed https://x?a=1&access_token=SECRET123&b=2"));
+  assert.ok(!out.includes("SECRET123"));
+  assert.ok(cleanErr("x".repeat(1000)).length <= 400);
+});
+
+test("keyword matching ignores case, spaces and punctuation", () => {
+  assert.ok(keywordMatches("Ron brown", "RONBROWN"));
+  assert.ok(keywordMatches("OHIO STATE!!", "OHIOSTATE"));
+  assert.ok(keywordMatches("  hbcu  ", "HBCU"));
+  assert.ok(!keywordMatches("send me the link", "HBCU"));
+  assert.ok(!keywordMatches("anything", ""));
+  assert.equal(norm("A & T"), "at");
+});
+
+test("questions are left for a person, not DMed", () => {
+  assert.ok(isQuestion("Is Howard a good school?"));
+  assert.ok(isQuestion("how do I apply"));
+  assert.ok(!isQuestion("HOWARD"));
+});
+
+test("shouldPoll checks fresh posts every run and old posts every 30 minutes", () => {
+  const now = Date.parse("2026-11-28T12:00:00Z");
+  const fresh = { post_id: "a", created_at: "2026-11-27T12:00:00Z" };
+  const old = { post_id: "b", created_at: "2026-11-10T12:00:00Z" };
+  assert.ok(shouldPoll(fresh, now, new Set(), 15));
+  assert.ok(!shouldPoll(old, now, new Set(), 15));
+  assert.ok(shouldPoll(old, now, new Set(), 30));
+  assert.ok(shouldPoll(old, now, new Set(), 0));
+  assert.ok(shouldPoll(old, now, new Set(["b"]), 15), "a post with a comment waiting for a retry is always polled");
+  assert.ok(shouldPoll({ post_id: "c" }, now, new Set(), 15), "unknown age is treated as fresh");
+});
+
+test("retry limit is five attempts", () => {
+  assert.equal(MAX_ATTEMPTS, 5);
+});

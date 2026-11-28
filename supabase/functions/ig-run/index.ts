@@ -1,5 +1,6 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "npm:@supabase/supabase-js@2";
+import { MAX_ATTEMPTS, STALE_PENDING_MS, classify, cleanErr, isQuestion as looksLikeQuestion, keywordMatches, norm, shouldPoll } from "./logic.ts";
 
 // Instagram comment-to-DM. Replaces the Activepieces "Instagram Comment-to-DM (master)" flow.
 // Every run: read comments on each Active campaign post, DM + publicly reply to keyword commenters,
@@ -8,36 +9,12 @@ import { createClient } from "npm:@supabase/supabase-js@2";
 
 const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
 const GRAPH = "https://graph.facebook.com/v21.0";
-const QUESTION_START = /^\s*(how|what|when|where|why|who|which|is|are|do|does|did|can|could|will|would|should)\b/i;
-// keyword matching ignores capitalization, spaces and punctuation ("OHIO STATE" matches OHIOSTATE)
-const norm = (s: string) => String(s ?? "").toLowerCase().replace(/[^a-z0-9]/g, "");
 const PUBLIC_REPLIES = [
   "Check your DM’s for the link📩",
   "Our team has sent you the link, check your DM’s📲",
   "You ask and you shall receive, check your DM’s🙌",
 ];
 const json = (o: unknown, status = 200) => new Response(JSON.stringify(o), { status, headers: { "Content-Type": "application/json" } });
-
-// Failed DMs are sorted by cause, so a temporary Instagram hiccup never costs a commenter their link.
-//   retry = temporary (network, 429/5xx, codes 1, 2, 4, 17, 32, 341, 613, 80000-80010): try again next run, up to MAX_ATTEMPTS
-//   setup = affects every comment (dead token 190/102, wrong endpoint 100/2534039): stop sending, alert the owner, no attempt used
-//   final = anything else (permission errors, closed window): mark Failed
-const MAX_ATTEMPTS = 5;
-const STALE_PENDING_MS = 5 * 60 * 1000;   // a "Pending" claim older than this means a run died mid-send
-const RETRY_CODES = new Set([1, 2, 4, 17, 32, 341, 613]);
-function classify(msg: string): "retry" | "setup" | "final" {
-  const m = msg.match(/\(code (\d+)(?:\/(\d+))?\)/);
-  if (m) {
-    const code = Number(m[1]), sub = m[2] ? Number(m[2]) : 0;
-    if (code === 102 || code === 190 || (code === 100 && sub === 2534039)) return "setup";
-    if (RETRY_CODES.has(code) || (code >= 80000 && code <= 80010)) return "retry";
-    return "final";
-  }
-  if (/^HTTP (429|5\d\d)/.test(msg)) return "retry";
-  if (/^HTTP \d+/.test(msg)) return "final";
-  return /error sending request|connection|network|timed? ?out|dns|fetch failed|tls|reset|eof/i.test(msg) ? "retry" : "final";
-}
-const cleanErr = (e: unknown) => (e instanceof Error ? e.message : String(e)).replace(/access_token=[^&\s"]+/g, "access_token=[removed]").slice(0, 400);
 
 async function graph(method: "GET" | "POST", path: string, params: Record<string, string>, token: string) {
   const body = new URLSearchParams({ ...params, access_token: token });
@@ -73,7 +50,11 @@ Deno.serve(async (req) => {
   const today = new Date().toISOString().slice(0, 10);
 
   const { data: camps } = await db.from("ig_campaigns").select("*").eq("status", "Active");
-  const active = (camps ?? []).filter((c: any) => norm(c.keyword) && c.post_id && c.link_to_send && (!c.ends_on || String(c.ends_on) >= today));
+  // Posts holding a comment that is waiting for a retry are always checked; old posts are only checked about every 30 minutes.
+  const { data: retryPostRows } = await db.from("ig_handled").select("post_id").in("result", ["Retry", "Pending"]);
+  const retryPosts = new Set((retryPostRows ?? []).map((r: any) => String(r.post_id)));
+  const minuteUtc = new Date(now).getUTCMinutes();
+  const active = (camps ?? []).filter((c: any) => norm(c.keyword) && c.post_id && c.link_to_send && (!c.ends_on || String(c.ends_on) >= today) && shouldPoll(c, now, retryPosts, minuteUtc));
   const byPost = new Map<string, any[]>();
   for (const c of active) byPost.set(c.post_id, [...(byPost.get(c.post_id) ?? []), c]);
 
@@ -123,8 +104,8 @@ Deno.serve(async (req) => {
       const text = String(cm.text ?? "");
       const ts = Date.parse(cm.timestamp);
       if (!ts) continue;
-      const matched = group.find((c) => norm(text).includes(norm(c.keyword)));
-      const isQuestion = text.includes("?") || QUESTION_START.test(text);
+      const matched = group.find((c) => keywordMatches(text, c.keyword));
+      const isQuestion = looksLikeQuestion(text);
 
       if (matched && !isQuestion) {
         const prior = retryRows.get(String(cm.id));

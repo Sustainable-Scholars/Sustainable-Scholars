@@ -111,7 +111,7 @@ Deno.serve(async (req) => {
   const { data: s } = await db.from("ig_settings").select("*").eq("id", 1).single();
   if (!s || req.headers.get("x-cron-secret") !== s.cron_secret) return new Response("forbidden", { status: 403 });
   const dry = new URL(req.url).searchParams.get("dry") === "1";
-  const report: any = { dry, newCampaigns: [], needsLink: [], misspellings: [], waiting: [], health: [], replies: null, errors: [] };
+  const report: any = { dry, newCampaigns: [], needsLink: [], misspellings: [], waiting: [], health: [], failedDms: [], replies: null, errors: [] };
   const now = Date.now();
 
   // 1. Recent posts with no campaign yet: pull the keyword, pick the link, create the campaign.
@@ -192,6 +192,21 @@ Deno.serve(async (req) => {
     report.errors.push({ step: "health check", error: e instanceof Error ? e.message : String(e) });
   }
 
+  // 1c. Once a day, re-assert the Page's feed subscription (the reference guide keeps this call; harmless if it already exists).
+  if (!dry) {
+    try {
+      const day = new Date(now).toISOString().slice(0, 10);
+      const { data: done } = await db.from("ig_run_log").select("id").eq("job", "subscription").gte("ran_at", `${day}T00:00:00Z`).limit(1);
+      if (!done?.length) {
+        const sr = await fetch(`${GRAPH}/${s.page_id}/subscribed_apps`, { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: new URLSearchParams({ subscribed_fields: "feed", access_token: s.page_token }) });
+        const sb: any = await sr.json().catch(() => ({}));
+        await db.from("ig_run_log").insert({ job: "subscription", detail: { ok: !!sb.success, error: sb.error ? `${sb.error.message} (code ${sb.error.code})` : null } });
+      }
+    } catch (e) {
+      report.errors.push({ step: "page subscription", error: e instanceof Error ? e.message : String(e) });
+    }
+  }
+
   // 2. Run the reply sender (DMs + public replies, logged in ig_handled).
   if (!dry && s.enabled) {
     try {
@@ -227,18 +242,29 @@ Deno.serve(async (req) => {
     report.errors.push({ step: "check comments", error: e instanceof Error ? e.message : String(e) });
   }
 
+  // 3b. DMs Instagram rejected for good (after every retry): the owner sends these links by hand.
+  try {
+    const { data: bad } = await db.from("ig_handled").select("comment_id,username,campaign_name,comment_text,error").eq("result", "Failed").gte("handled_at", new Date(now - 3 * 86400000).toISOString());
+    for (const r of bad ?? []) {
+      report.failedDms.push({ key: `failed:${r.comment_id}`, user: r.username, campaign: r.campaign_name, comment: String(r.comment_text ?? "").slice(0, 60), error: String(r.error ?? "").slice(0, 120) });
+    }
+  } catch (e) {
+    report.errors.push({ step: "check failed DMs", error: e instanceof Error ? e.message : String(e) });
+  }
+
   // 4. Email the admin only about items not already reported.
   try {
     const { data: seenRows } = await db.from("ig_alerts").select("alert_key");
     const seen = new Set((seenRows ?? []).map((r: any) => r.alert_key));
     const news = (arr: any[]) => arr.filter((x) => x.key && !seen.has(x.key));
-    const needs = news(report.needsLink), mis = news(report.misspellings), wait = news(report.waiting), hl = news(report.health);
-    const count = needs.length + mis.length + wait.length + hl.length;
+    const needs = news(report.needsLink), mis = news(report.misspellings), wait = news(report.waiting), hl = news(report.health), fd = news(report.failedDms);
+    const count = needs.length + mis.length + wait.length + hl.length + fd.length;
     if (!dry && (count || report.newCampaigns.length || report.errors.length)) {
       const sec = (title: string, body: string) => (body ? `<h3 style="margin:18px 0 6px">${title}</h3>${body}` : "");
       const li = (arr: string[]) => `<ul>${arr.map((x) => `<li>${x}</li>`).join("")}</ul>`;
       let html = `<div style="font-family:Arial,sans-serif;font-size:14px;line-height:1.5">`;
       html += sec("Needs attention now (the bot may not be sending)", hl.length ? li(hl.map((x: any) => esc(x.why))) : "");
+      html += sec("Commenters who did not get their link (Instagram rejected the DM, please send it by hand)", fd.length ? li(fd.map((x: any) => `@${esc(x.user)} on ${esc(x.campaign)}${x.comment ? `: &quot;${esc(x.comment)}&quot;` : ""} (${esc(x.error)})`)) : "");
       html += sec("New campaigns (DMs start on the next run)", report.newCampaigns.length ? li(report.newCampaigns.map((c: any) => `${esc(c.keyword)}: ${esc(c.name)} &rarr; ${esc(c.link)}`)) : "");
       html += sec("Needs your decision (no campaign created)", needs.length ? li(needs.map((x: any) => `${esc(x.post)} (${esc(x.keyword ?? "no keyword")}): ${esc(x.why)}${x.options?.length ? "<br>Options: " + x.options.map((o: string) => esc(o)).join(" | ") : ""}`)) : "");
       html += sec("Possible misspellings (no DM sent)", mis.length ? li(mis.map((x: any) => `@${esc(x.user)} wrote &quot;${esc(x.comment)}&quot; (looks like ${esc(x.looksLike)})`)) : "");
@@ -247,7 +273,7 @@ Deno.serve(async (req) => {
       html += sec("Errors", report.errors.length ? li(report.errors.map((e: any) => esc(JSON.stringify(e)).slice(0, 300))) : "");
       html += `</div>`;
       await sendMail(s.owner_email, `Instagram: ${report.newCampaigns.length} new campaign(s), ${count} need you`, html);
-      const keys = [...needs, ...mis, ...wait, ...hl].map((x: any) => ({ alert_key: x.key }));
+      const keys = [...needs, ...mis, ...wait, ...hl, ...fd].map((x: any) => ({ alert_key: x.key }));
       if (keys.length) await db.from("ig_alerts").upsert(keys, { onConflict: "alert_key", ignoreDuplicates: true });
       report.emailed = true;
     }
