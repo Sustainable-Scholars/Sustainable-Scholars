@@ -142,3 +142,11 @@ Emailed with a timestamp. The email tells the owner to reply by email or in Clau
 - Never paste the App Secret or access tokens into chat.
 - Before publishing anything that messages real people, get an explicit go-ahead and test with a second account.
 - Report outcomes from the run logs, not from memory; if a step was not done, say so.
+
+## Reliability (added Nov 28)
+Compared against the "Build your own comment-to-DM bot" guide (see SKILLS.md notes). `ig-run` now:
+- sorts a failed DM by cause: **retry** (network, 429/5xx, Graph codes 1, 2, 4, 17, 32, 341, 613, 80000-80010; up to 5 attempts, stored in `ig_handled.attempts`, result `Retry`), **setup** (codes 102, 190, 100/2534039; stops sending, no attempt used, owner emailed), **final** (everything else; result `Failed`).
+- recovers `Pending` rows older than 5 minutes (a run died mid-send) and retries them.
+- puts new commenters ahead of retries, and stops a run after 3 fresh temporary errors in a row.
+- writes a heartbeat (`ig_settings.last_run_at`, `last_run_detail`) on every live run.
+`ig-scan` (every 10 minutes) emails the owner once if the heartbeat is older than 15 minutes, the Page token check (`/me?fields=id`) fails, or `ig-run` reports a setup error.

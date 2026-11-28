@@ -18,6 +18,27 @@ const PUBLIC_REPLIES = [
 ];
 const json = (o: unknown, status = 200) => new Response(JSON.stringify(o), { status, headers: { "Content-Type": "application/json" } });
 
+// Failed DMs are sorted by cause, so a temporary Instagram hiccup never costs a commenter their link.
+//   retry = temporary (network, 429/5xx, codes 1, 2, 4, 17, 32, 341, 613, 80000-80010): try again next run, up to MAX_ATTEMPTS
+//   setup = affects every comment (dead token 190/102, wrong endpoint 100/2534039): stop sending, alert the owner, no attempt used
+//   final = anything else (permission errors, closed window): mark Failed
+const MAX_ATTEMPTS = 5;
+const STALE_PENDING_MS = 5 * 60 * 1000;   // a "Pending" claim older than this means a run died mid-send
+const RETRY_CODES = new Set([1, 2, 4, 17, 32, 341, 613]);
+function classify(msg: string): "retry" | "setup" | "final" {
+  const m = msg.match(/\(code (\d+)(?:\/(\d+))?\)/);
+  if (m) {
+    const code = Number(m[1]), sub = m[2] ? Number(m[2]) : 0;
+    if (code === 102 || code === 190 || (code === 100 && sub === 2534039)) return "setup";
+    if (RETRY_CODES.has(code) || (code >= 80000 && code <= 80010)) return "retry";
+    return "final";
+  }
+  if (/^HTTP (429|5\d\d)/.test(msg)) return "retry";
+  if (/^HTTP \d+/.test(msg)) return "final";
+  return /error sending request|connection|network|timed? ?out|dns|fetch failed|tls|reset|eof/i.test(msg) ? "retry" : "final";
+}
+const cleanErr = (e: unknown) => (e instanceof Error ? e.message : String(e)).replace(/access_token=[^&\s"]+/g, "access_token=[removed]").slice(0, 400);
+
 async function graph(method: "GET" | "POST", path: string, params: Record<string, string>, token: string) {
   const body = new URLSearchParams({ ...params, access_token: token });
   const res = method === "GET"
@@ -66,6 +87,9 @@ Deno.serve(async (req) => {
   const reviewAll: any[] = [];
   const errors: any[] = [];
   const batchKeys = new Set<string>();
+  const expired: string[] = [];   // retry candidates that passed Instagram's 7-day private reply window
+  // Heartbeat: written on every live run, even an idle one, so ig-scan can tell if this job has stopped.
+  const beat = async (detail: unknown) => { await db.from("ig_settings").update({ last_run_at: new Date().toISOString(), last_run_detail: detail }).eq("id", 1); };
 
   for (const [postId, group] of byPost) {
     let comments: any[] = [];
@@ -83,9 +107,13 @@ Deno.serve(async (req) => {
     }
     const ids = comments.map((c) => String(c.id));
     const handled = new Set<string>();
+    const retryRows = new Map<string, any>();   // comments to try again: Retry rows, and Pending rows left behind by a crashed run
     for (let i = 0; i < ids.length; i += 100) {
-      const { data } = await db.from("ig_handled").select("comment_id").in("comment_id", ids.slice(i, i + 100));
-      for (const r of data ?? []) handled.add(r.comment_id);
+      const { data } = await db.from("ig_handled").select("comment_id,result,attempts,handled_at").in("comment_id", ids.slice(i, i + 100));
+      for (const r of data ?? []) {
+        const again = (r.result === "Retry" && (r.attempts ?? 0) < MAX_ATTEMPTS) || (r.result === "Pending" && now - Date.parse(r.handled_at) > STALE_PENDING_MS);
+        if (again) retryRows.set(String(r.comment_id), r); else handled.add(r.comment_id);
+      }
     }
     comments.sort((a, b) => Date.parse(a.timestamp) - Date.parse(b.timestamp));
     for (const cm of comments) {
@@ -99,14 +127,19 @@ Deno.serve(async (req) => {
       const isQuestion = text.includes("?") || QUESTION_START.test(text);
 
       if (matched && !isQuestion) {
-        if (now - ts > s.dm_window_days * 86400000) continue;     // too old for a private reply
+        const prior = retryRows.get(String(cm.id));
+        if (now - ts > s.dm_window_days * 86400000) {              // too old for a private reply
+          if (prior) expired.push(String(cm.id));
+          continue;
+        }
         const key = `${postId}|${username.toLowerCase()}`;
         if (sentKeys.has(key) || batchKeys.has(key)) {
-          todoAll.push({ dup: true, commentId: String(cm.id), username, text, ts, campaign: matched.campaign_name, postId });
+          todoAll.push({ dup: true, retry: !!prior, commentId: String(cm.id), username, text, ts, campaign: matched.campaign_name, postId });
           continue;
         }
         batchKeys.add(key);
         todoAll.push({
+          retry: !!prior, attempts: prior?.attempts ?? 0,
           commentId: String(cm.id), username, text, ts, campaign: matched.campaign_name, postId,
           dm: `${matched.dm_message} ${matched.link_to_send}`.trim(),
           reply: PUBLIC_REPLIES[Math.floor(Math.random() * PUBLIC_REPLIES.length)],
@@ -122,13 +155,15 @@ Deno.serve(async (req) => {
   if (byPost.size > 0 && errors.length >= byPost.size) {
     const detail = { error: "Instagram rejected every comment read", first: errors[0] };
     await db.from("ig_run_log").insert({ job: "run", detail });
+    if (live) await beat({ ...detail, setupError: String(detail.first?.error ?? "").includes("(code 190") || String(detail.first?.error ?? "").includes("(code 102") ? detail.first.error : undefined });
     return json(detail, 502);   // a green run must mean a real check
   }
 
   todoAll.sort((a, b) => a.ts - b.ts);
   reviewAll.sort((a, b) => a.ts - b.ts);
   const dups = todoAll.filter((t) => t.dup);
-  const todo = todoAll.filter((t) => !t.dup).slice(0, s.max_dms_per_run);
+  // New commenters go first, retries after them, so a comment Instagram keeps rejecting can never hold up fresh ones.
+  const todo = [...todoAll.filter((t) => !t.dup && !t.retry), ...todoAll.filter((t) => !t.dup && t.retry)].slice(0, s.max_dms_per_run);
   const review = reviewAll.slice(0, s.max_review_per_run);
 
   if (!live) {
@@ -140,27 +175,53 @@ Deno.serve(async (req) => {
     });
   }
 
-  const out = { sent: 0, failed: 0, replyFailed: 0, review: 0, duplicates: 0, errors };
+  const out: any = { sent: 0, failed: 0, retried: 0, replyFailed: 0, review: 0, duplicates: 0, errors };
   const claim = async (row: any) => {
     const { data } = await db.from("ig_handled").upsert(row, { onConflict: "comment_id", ignoreDuplicates: true }).select("comment_id");
     return (data ?? []).length > 0;   // false = another run already has this comment
   };
+  // A retry row already exists, so claim it with a conditional update instead: only while it is still Retry, or Pending and stale.
+  const claimRetry = async (commentId: string) => {
+    const cutoff = new Date(Date.now() - STALE_PENDING_MS).toISOString();
+    const { data } = await db.from("ig_handled").update({ result: "Pending", handled_at: new Date().toISOString() })
+      .eq("comment_id", commentId).or(`result.eq.Retry,and(result.eq.Pending,handled_at.lt.${cutoff})`).select("comment_id");
+    return (data ?? []).length > 0;
+  };
 
-  for (const t of dups) {
-    if (await claim({ comment_id: t.commentId, campaign_name: t.campaign, post_id: t.postId, username: t.username, comment_text: t.text.slice(0, 60), result: "Skipped", error: "already sent a link on this post" })) out.duplicates++;
+  for (const id of expired) {
+    await db.from("ig_handled").update({ result: "Failed", error: "private reply window has passed (7 days)" }).eq("comment_id", id);
+    out.failed++;
   }
+  for (const t of dups) {
+    if (t.retry) {
+      await db.from("ig_handled").update({ result: "Skipped", error: "already sent a link on this post" }).eq("comment_id", t.commentId).in("result", ["Retry", "Pending"]);
+      out.duplicates++;
+    } else if (await claim({ comment_id: t.commentId, campaign_name: t.campaign, post_id: t.postId, username: t.username, comment_text: t.text.slice(0, 60), result: "Skipped", error: "already sent a link on this post" })) out.duplicates++;
+  }
+  let consecutiveRetryFails = 0;
   for (const t of todo) {
-    if (!(await claim({ comment_id: t.commentId, campaign_name: t.campaign, post_id: t.postId, username: t.username, comment_text: t.text.slice(0, 60), result: "Pending" }))) continue;
+    const claimed = t.retry
+      ? await claimRetry(t.commentId)
+      : await claim({ comment_id: t.commentId, campaign_name: t.campaign, post_id: t.postId, username: t.username, comment_text: t.text.slice(0, 60), result: "Pending" });
+    if (!claimed) continue;
     try {
       await graph("POST", `${s.page_id}/messages`, { recipient: JSON.stringify({ comment_id: t.commentId }), message: JSON.stringify({ text: t.dm }) }, s.page_token);
     } catch (e) {
-      out.failed++;
-      await db.from("ig_handled").update({ result: "Failed", error: (e instanceof Error ? e.message : String(e)).slice(0, 400), handled_at: new Date().toISOString() }).eq("comment_id", t.commentId);
+      const msg = cleanErr(e);
+      const cls = classify(msg);
+      const attempts = (t.attempts ?? 0) + (cls === "retry" ? 1 : 0);
+      const result = cls === "final" || (cls === "retry" && attempts >= MAX_ATTEMPTS) ? "Failed" : "Retry";
+      await db.from("ig_handled").update({ result, attempts, error: msg, handled_at: new Date().toISOString() }).eq("comment_id", t.commentId);
+      if (result === "Failed") out.failed++; else out.retried++;
+      if (cls === "setup") { out.setupError = msg; break; }                        // affects every comment: stop and let ig-scan alert the owner
+      // Only fresh comments count toward the outage check; a retry that fails again is just that one comment.
+      if (cls === "retry" && !t.retry && ++consecutiveRetryFails >= 3) { out.stoppedEarly = "three temporary errors in a row"; break; }
       continue;
     }
+    consecutiveRetryFails = 0;
     let replyOk = true;
     try { await graph("POST", `${t.commentId}/replies`, { message: t.reply }, s.page_token); } catch { replyOk = false; out.replyFailed++; }
-    await db.from("ig_handled").update({ result: "Sent", public_reply_ok: replyOk, handled_at: new Date().toISOString() }).eq("comment_id", t.commentId);
+    await db.from("ig_handled").update({ result: "Sent", public_reply_ok: replyOk, error: null, handled_at: new Date().toISOString() }).eq("comment_id", t.commentId);
     out.sent++;
   }
   for (const r of review) {
@@ -172,6 +233,7 @@ Deno.serve(async (req) => {
     out.review++;
   }
 
-  if (out.sent || out.failed || out.review || out.duplicates || errors.length) await db.from("ig_run_log").insert({ job: "run", detail: out });
+  if (out.sent || out.failed || out.retried || out.review || out.duplicates || errors.length || out.setupError) await db.from("ig_run_log").insert({ job: "run", detail: out });
+  await beat({ at: new Date().toISOString(), activePosts: byPost.size, ...out });
   return json({ activePosts: byPost.size, ...out });
 });

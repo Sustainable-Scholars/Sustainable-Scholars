@@ -2,7 +2,8 @@ import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "npm:@supabase/supabase-js@2";
 
 // Runs every 10 minutes. Scans recent Instagram posts, creates campaigns for new keyword posts,
-// runs the reply sender, flags possible misspellings, and emails the admin what needs a person.
+// checks the bot's health (sender heartbeat, Instagram token), runs the reply sender,
+// flags possible misspellings, and emails the admin what needs a person.
 // ?dry=1 reports what it would do without writing, sending or emailing.
 
 const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
@@ -110,7 +111,7 @@ Deno.serve(async (req) => {
   const { data: s } = await db.from("ig_settings").select("*").eq("id", 1).single();
   if (!s || req.headers.get("x-cron-secret") !== s.cron_secret) return new Response("forbidden", { status: 403 });
   const dry = new URL(req.url).searchParams.get("dry") === "1";
-  const report: any = { dry, newCampaigns: [], needsLink: [], misspellings: [], waiting: [], replies: null, errors: [] };
+  const report: any = { dry, newCampaigns: [], needsLink: [], misspellings: [], waiting: [], health: [], replies: null, errors: [] };
   const now = Date.now();
 
   // 1. Recent posts with no campaign yet: pull the keyword, pick the link, create the campaign.
@@ -172,6 +173,25 @@ Deno.serve(async (req) => {
     report.errors.push({ step: "scan posts", error: e instanceof Error ? e.message : String(e) });
   }
 
+  // 1b. Health: the reply sender must have checked in recently, the Instagram token must still work,
+  // and the sender must not be reporting a setup error. Each problem emails the owner once.
+  try {
+    const hour = new Date(now).toISOString().slice(0, 13);
+    const today = new Date(now).toISOString().slice(0, 10);
+    if (s.enabled && s.last_run_at && now - Date.parse(s.last_run_at) > 15 * 60000) {
+      report.health.push({ key: `stale:${hour}`, why: `The reply sender has not run since ${s.last_run_at} (it should run every 5 minutes). New comments are not getting DMs.` });
+    }
+    const tr = await fetch(`${GRAPH}/me?fields=id&access_token=${encodeURIComponent(s.page_token)}`);
+    const tb: any = await tr.json().catch(() => ({}));
+    if (!tr.ok || tb.error) {
+      report.health.push({ key: `token:${today}`, why: `The Instagram token check failed: ${tb.error?.message ?? "HTTP " + tr.status}${tb.error?.code ? ` (code ${tb.error.code})` : ""}. DMs will stop until the token is renewed.` });
+    }
+    const setupError = s.last_run_detail?.setupError;
+    if (setupError) report.health.push({ key: `setup:${today}`, why: `The reply sender hit a setup error and stopped sending: ${String(setupError).slice(0, 200)}` });
+  } catch (e) {
+    report.errors.push({ step: "health check", error: e instanceof Error ? e.message : String(e) });
+  }
+
   // 2. Run the reply sender (DMs + public replies, logged in ig_handled).
   if (!dry && s.enabled) {
     try {
@@ -212,21 +232,22 @@ Deno.serve(async (req) => {
     const { data: seenRows } = await db.from("ig_alerts").select("alert_key");
     const seen = new Set((seenRows ?? []).map((r: any) => r.alert_key));
     const news = (arr: any[]) => arr.filter((x) => x.key && !seen.has(x.key));
-    const needs = news(report.needsLink), mis = news(report.misspellings), wait = news(report.waiting);
-    const count = needs.length + mis.length + wait.length;
+    const needs = news(report.needsLink), mis = news(report.misspellings), wait = news(report.waiting), hl = news(report.health);
+    const count = needs.length + mis.length + wait.length + hl.length;
     if (!dry && (count || report.newCampaigns.length || report.errors.length)) {
       const sec = (title: string, body: string) => (body ? `<h3 style="margin:18px 0 6px">${title}</h3>${body}` : "");
       const li = (arr: string[]) => `<ul>${arr.map((x) => `<li>${x}</li>`).join("")}</ul>`;
       let html = `<div style="font-family:Arial,sans-serif;font-size:14px;line-height:1.5">`;
+      html += sec("Needs attention now (the bot may not be sending)", hl.length ? li(hl.map((x: any) => esc(x.why))) : "");
       html += sec("New campaigns (DMs start on the next run)", report.newCampaigns.length ? li(report.newCampaigns.map((c: any) => `${esc(c.keyword)}: ${esc(c.name)} &rarr; ${esc(c.link)}`)) : "");
       html += sec("Needs your decision (no campaign created)", needs.length ? li(needs.map((x: any) => `${esc(x.post)} (${esc(x.keyword ?? "no keyword")}): ${esc(x.why)}${x.options?.length ? "<br>Options: " + x.options.map((o: string) => esc(o)).join(" | ") : ""}`)) : "");
       html += sec("Possible misspellings (no DM sent)", mis.length ? li(mis.map((x: any) => `@${esc(x.user)} wrote &quot;${esc(x.comment)}&quot; (looks like ${esc(x.looksLike)})`)) : "");
       html += sec("Unfamiliar comments waiting for a person", wait.length ? li(wait.slice(0, 30).map((x: any) => `@${esc(x.user)} on ${esc(x.campaign)}: &quot;${esc(x.comment)}&quot;`)) : "");
-      html += sec("Replies this run", report.replies ? `<p>Sent ${esc(report.replies.sent ?? 0)}, repeats skipped ${esc(report.replies.duplicates ?? 0)}, sent to Needs Reply ${esc(report.replies.review ?? 0)}, failed ${esc(report.replies.failed ?? 0)}</p>` : "");
+      html += sec("Replies this run", report.replies ? `<p>Sent ${esc(report.replies.sent ?? 0)}, repeats skipped ${esc(report.replies.duplicates ?? 0)}, sent to Needs Reply ${esc(report.replies.review ?? 0)}, retrying ${esc(report.replies.retried ?? 0)}, failed ${esc(report.replies.failed ?? 0)}</p>` : "");
       html += sec("Errors", report.errors.length ? li(report.errors.map((e: any) => esc(JSON.stringify(e)).slice(0, 300))) : "");
       html += `</div>`;
       await sendMail(s.owner_email, `Instagram: ${report.newCampaigns.length} new campaign(s), ${count} need you`, html);
-      const keys = [...needs, ...mis, ...wait].map((x: any) => ({ alert_key: x.key }));
+      const keys = [...needs, ...mis, ...wait, ...hl].map((x: any) => ({ alert_key: x.key }));
       if (keys.length) await db.from("ig_alerts").upsert(keys, { onConflict: "alert_key", ignoreDuplicates: true });
       report.emailed = true;
     }
