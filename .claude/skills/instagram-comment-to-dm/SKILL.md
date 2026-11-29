@@ -162,3 +162,7 @@ Every comment-to-DM now ends with `ig_settings.bonus_line` on its own paragraph 
 
 ### Tap-to-follow button (Nov 29)
 Each DM is first sent as an Instagram button template: the same text (with the link and bonus line) plus a "Follow us" button that opens https://www.instagram.com/sustainable__scholars/. A button cannot follow for the person; it opens the profile, one tap from Follow. Settings: `ig_settings.follow_button_url` / `follow_button_title` (empty url = no button). If Instagram refuses the button, the same text goes out as a plain message, so no one loses their link; `ig-scan` emails once a day if that happens (log: `ig_run_log.detail.buttonFallbacks` / `buttonError`).
+
+### Nov 29 outage: Page no longer linked to the Instagram account
+Symptom: every DM fails with "An unknown error has occurred (code 1)" (plain text and button alike) while comments are still read. Diagnosis: `GET /{page_id}?fields=instagram_business_account` returns only the id, and `GET /{page_id}/conversations?platform=instagram` returns "The page is not linked to an Instagram account" (100/2534013). Sends stopped after Nov 25. Fix is in the Instagram app (reconnect the Facebook Page; Messages > Connected tools > Allow access to messages on). `ig-scan` now checks the link every 10 minutes and emails once a day if it is missing. After relinking, re-queue the Failed code-1 rows from the last 6 days:
+`update ig_handled set result='Retry', attempts=0 where result='Failed' and handled_at > now() - interval '6 days' and error ~ '\(code 1\)';`

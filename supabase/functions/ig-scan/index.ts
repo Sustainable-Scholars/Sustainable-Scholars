@@ -186,6 +186,13 @@ Deno.serve(async (req) => {
     if (!tr.ok || tb.error) {
       report.health.push({ key: `token:${today}`, why: `The Instagram token check failed: ${tb.error?.message ?? "HTTP " + tr.status}${tb.error?.code ? ` (code ${tb.error.code})` : ""}. DMs will stop until the token is renewed.` });
     }
+    // The Facebook Page must still be linked to the Instagram account. When the link is lost, comments can still be read
+    // but every DM fails with "An unknown error has occurred (code 1)".
+    const lk = await fetch(`${GRAPH}/${s.page_id}?fields=instagram_business_account&access_token=${encodeURIComponent(s.page_token)}`);
+    const lb: any = await lk.json().catch(() => ({}));
+    if (lk.ok && !lb.error && String(lb.instagram_business_account?.id ?? "") !== String(s.ig_user_id)) {
+      report.health.push({ key: `link:${today}`, why: "The Facebook Page is no longer linked to the Instagram account, so every DM is failing with 'An unknown error has occurred (code 1)' (comments are still being read). Fix: in the Instagram app go to Settings > Accounts Center (or Account type and tools > Page) and reconnect the Sustainable Scholars Facebook Page, and make sure Messages > Connected tools > Allow access to messages is on. Then tell Claude so the failed DMs can be re-sent." });
+    }
     // If Instagram refused the follow button on recent DMs, those people got the plain-text version instead. Tell the owner once a day.
     const { data: runs } = await db.from("ig_run_log").select("detail").eq("job", "run").gte("ran_at", new Date(now - 24 * 3600000).toISOString()).limit(300);
     const fell = (runs ?? []).reduce((n: number, r: any) => n + Number(r.detail?.buttonFallbacks ?? 0), 0);
