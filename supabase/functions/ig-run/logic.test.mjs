@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { classify, cleanErr, norm, keywordMatches, isQuestion, shouldPoll, buildDm, MAX_ATTEMPTS } from "./logic.ts";
+import { classify, cleanErr, norm, keywordMatches, isQuestion, shouldPoll, buildDm, buildButtonMessage, MAX_ATTEMPTS } from "./logic.ts";
 
 test("classify sorts errors into retry, setup and final", () => {
   const cases = [
@@ -67,4 +67,15 @@ test("buildDm puts the bonus line under the link and never cuts the link", () =>
   assert.equal(buildDm(msg, link, null), `${msg} ${link}`);
   assert.equal(buildDm(msg, link, "P.S. Follow us!"), `${msg} ${link}\n\nP.S. Follow us!`);
   assert.equal(buildDm(msg, link, "x".repeat(2000)), `${msg} ${link}`, "an oversized bonus line is dropped");
+});
+
+test("buildButtonMessage makes a button template, or null to fall back to plain text", () => {
+  const m = buildButtonMessage("hello", "https://www.instagram.com/sustainable__scholars/", "Follow us");
+  assert.equal(m.attachment.payload.template_type, "button");
+  assert.equal(m.attachment.payload.text, "hello");
+  assert.deepEqual(m.attachment.payload.buttons, [{ type: "web_url", url: "https://www.instagram.com/sustainable__scholars/", title: "Follow us" }]);
+  assert.equal(buildButtonMessage("hello", "", "Follow us"), null);
+  assert.equal(buildButtonMessage("hello", "https://x.com", ""), null);
+  assert.equal(buildButtonMessage("x".repeat(641), "https://x.com", "Follow us"), null);
+  assert.equal(buildButtonMessage("hello", "https://x.com", "A very long button title indeed").attachment.payload.buttons[0].title.length, 20);
 });

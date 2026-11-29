@@ -159,3 +159,6 @@ Compared against the "Build your own comment-to-DM bot" guide (see SKILLS.md not
 
 ### Follow-us bonus line (Nov 29)
 Every comment-to-DM now ends with `ig_settings.bonus_line` on its own paragraph under the link (default: "P.S. Follow @sustainable__scholars so you never miss a new scholarship! 💛"). Edit that column to change the wording, or set it to empty to turn it off; no deploy needed. It has to be part of the same message because Instagram allows only one private reply per comment and a second message needs the person to reply first. A bonus line that would push the DM past 1,000 bytes is dropped so the link is never cut.
+
+### Tap-to-follow button (Nov 29)
+Each DM is first sent as an Instagram button template: the same text (with the link and bonus line) plus a "Follow us" button that opens https://www.instagram.com/sustainable__scholars/. A button cannot follow for the person; it opens the profile, one tap from Follow. Settings: `ig_settings.follow_button_url` / `follow_button_title` (empty url = no button). If Instagram refuses the button, the same text goes out as a plain message, so no one loses their link; `ig-scan` emails once a day if that happens (log: `ig_run_log.detail.buttonFallbacks` / `buttonError`).

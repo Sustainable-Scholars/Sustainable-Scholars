@@ -51,3 +51,11 @@ export function buildDm(message: string, link: string, bonus?: string | null): s
   const full = `${base}\n\n${b}`;
   return new TextEncoder().encode(full).length <= 1000 ? full : base;
 }
+
+// Instagram "button template" message: the same text plus a button that opens our profile, so the person is one tap from following.
+// Returns null (send plain text instead) when no button is configured or the text is longer than the template allows (640 characters).
+export function buildButtonMessage(text: string, url?: string | null, title?: string | null) {
+  const u = String(url ?? "").trim(), t = String(title ?? "").trim().slice(0, 20);
+  if (!u || !t || text.length > 640) return null;
+  return { attachment: { type: "template", payload: { template_type: "button", text, buttons: [{ type: "web_url", url: u, title: t }] } } };
+}

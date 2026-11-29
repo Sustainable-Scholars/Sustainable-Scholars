@@ -1,6 +1,6 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "npm:@supabase/supabase-js@2";
-import { MAX_ATTEMPTS, STALE_PENDING_MS, buildDm, classify, cleanErr, isQuestion as looksLikeQuestion, keywordMatches, norm, shouldPoll } from "./logic.ts";
+import { MAX_ATTEMPTS, STALE_PENDING_MS, buildButtonMessage, buildDm, classify, cleanErr, isQuestion as looksLikeQuestion, keywordMatches, norm, shouldPoll } from "./logic.ts";
 
 // Instagram comment-to-DM. Replaces the Activepieces "Instagram Comment-to-DM (master)" flow.
 // Every run: read comments on each Active campaign post, DM + publicly reply to keyword commenters,
@@ -186,7 +186,21 @@ Deno.serve(async (req) => {
       : await claim({ comment_id: t.commentId, campaign_name: t.campaign, post_id: t.postId, username: t.username, comment_text: t.text.slice(0, 60), result: "Pending" });
     if (!claimed) continue;
     try {
-      await graph("POST", `${s.page_id}/messages`, { recipient: JSON.stringify({ comment_id: t.commentId }), message: JSON.stringify({ text: t.dm }) }, s.page_token);
+      // Try the message with a tap-to-follow button first. If Instagram refuses the button for any reason, send the same text plain,
+      // so a button problem can never cost a commenter their link.
+      const recipient = JSON.stringify({ comment_id: t.commentId });
+      const withButton = buildButtonMessage(t.dm, s.follow_button_url, s.follow_button_title);
+      let sentWithButton = false;
+      if (withButton) {
+        try {
+          await graph("POST", `${s.page_id}/messages`, { recipient, message: JSON.stringify(withButton) }, s.page_token);
+          sentWithButton = true;
+        } catch (be) {
+          out.buttonFallbacks = (out.buttonFallbacks ?? 0) + 1;
+          out.buttonError = cleanErr(be);
+        }
+      }
+      if (!sentWithButton) await graph("POST", `${s.page_id}/messages`, { recipient, message: JSON.stringify({ text: t.dm }) }, s.page_token);
     } catch (e) {
       const msg = cleanErr(e);
       const cls = classify(msg);
@@ -214,7 +228,7 @@ Deno.serve(async (req) => {
     out.review++;
   }
 
-  if (out.sent || out.failed || out.retried || out.review || out.duplicates || errors.length || out.setupError) await db.from("ig_run_log").insert({ job: "run", detail: out });
+  if (out.sent || out.failed || out.retried || out.review || out.duplicates || errors.length || out.setupError || out.buttonFallbacks) await db.from("ig_run_log").insert({ job: "run", detail: out });
   await beat({ at: new Date().toISOString(), activePosts: byPost.size, ...out });
   return json({ activePosts: byPost.size, ...out });
 });

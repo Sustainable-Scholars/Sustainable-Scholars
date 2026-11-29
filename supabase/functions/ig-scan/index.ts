@@ -186,6 +186,13 @@ Deno.serve(async (req) => {
     if (!tr.ok || tb.error) {
       report.health.push({ key: `token:${today}`, why: `The Instagram token check failed: ${tb.error?.message ?? "HTTP " + tr.status}${tb.error?.code ? ` (code ${tb.error.code})` : ""}. DMs will stop until the token is renewed.` });
     }
+    // If Instagram refused the follow button on recent DMs, those people got the plain-text version instead. Tell the owner once a day.
+    const { data: runs } = await db.from("ig_run_log").select("detail").eq("job", "run").gte("ran_at", new Date(now - 24 * 3600000).toISOString()).limit(300);
+    const fell = (runs ?? []).reduce((n: number, r: any) => n + Number(r.detail?.buttonFallbacks ?? 0), 0);
+    if (fell > 0) {
+      const lastErr = (runs ?? []).map((r: any) => r.detail?.buttonError).filter(Boolean).pop();
+      report.health.push({ key: `button:${today}`, why: `Instagram did not accept the follow button on ${fell} DM(s) in the last 24 hours, so those people got the plain-text message with the link instead. Last error: ${String(lastErr ?? "unknown").slice(0, 160)}` });
+    }
     const setupError = s.last_run_detail?.setupError;
     if (setupError) report.health.push({ key: `setup:${today}`, why: `The reply sender hit a setup error and stopped sending: ${String(setupError).slice(0, 200)}` });
   } catch (e) {
