@@ -31,4 +31,8 @@ Three bodies with a rehook between each is the default. Cut to two bodies for a 
 - **Pacing:** no dead air, a new visual or line every 3-5 seconds, and the loop stays open until the payoff.
 - **Review:** list each beat with its timestamp and flag any that is weak or missing.
 
+## Add-on: S.T.O.R.E. (talking-head yap videos)
+
+Shocking opener, Text hook, Order (most to least interesting), Retention (every cut earns its place), Element (an ending worth rewatching). It maps onto the beats above: S+T = Hook, O = Bodies, R = Rehooks and pacing, E = Payoff. It lacks a super hook and open loop, so keep those. Details and source: `references/store-method.md`.
+
 Pair with `content-principles` (the psychology), `humanizer` (wording), `caption-engine` (post captions) and `video-editing` / HyperFrames / Remotion (rendering). Style references: `research/reel-styles.md`.
