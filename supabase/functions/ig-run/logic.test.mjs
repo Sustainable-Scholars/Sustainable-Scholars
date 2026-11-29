@@ -11,6 +11,7 @@ test("classify sorts errors into retry, setup and final", () => {
     ["Invalid OAuth access token. (code 190)", "setup"],
     ["Session expired (code 102)", "setup"],
     ["App is not connected to the business (code 100/2534039)", "setup"],
+    ["The account owner has disabled access to instagram direct messages. (code 200/2534041)", "setup"],
     ["Invalid parameter (code 100)", "final"],
     ["(#10) Permission denied (code 10)", "final"],
     ["Only one reply allowed per comment (code 10/2534022)", "final"],

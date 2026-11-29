@@ -15,13 +15,13 @@ export const keywordMatches = (text: string, keyword: string) => !!norm(keyword)
 
 // Failed DMs are sorted by cause, so a temporary Instagram hiccup never costs a commenter their link.
 //   retry = temporary (network, 429/5xx, codes 1, 2, 4, 17, 32, 341, 613, 80000-80010): try again next run, up to MAX_ATTEMPTS
-//   setup = affects every comment (dead token 190/102, wrong endpoint 100/2534039): stop sending, alert the owner, no attempt used
+//   setup = affects every comment (dead token 190/102, wrong endpoint 100/2534039, message access off 200/2534041): stop sending, alert the owner, no attempt used
 //   final = anything else (permission errors, closed window): mark Failed
 export function classify(msg: string): "retry" | "setup" | "final" {
   const m = msg.match(/\(code (\d+)(?:\/(\d+))?\)/);
   if (m) {
     const code = Number(m[1]), sub = m[2] ? Number(m[2]) : 0;
-    if (code === 102 || code === 190 || (code === 100 && sub === 2534039)) return "setup";
+    if (code === 102 || code === 190 || (code === 100 && sub === 2534039) || (code === 200 && sub === 2534041)) return "setup";   // 200/2534041 = message access switched off in Instagram
     if (RETRY_CODES.has(code) || (code >= 80000 && code <= 80010)) return "retry";
     return "final";
   }
