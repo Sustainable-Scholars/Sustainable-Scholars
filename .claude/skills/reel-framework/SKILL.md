@@ -35,4 +35,8 @@ Three bodies with a rehook between each is the default. Cut to two bodies for a 
 
 Shocking opener, Text hook, Order (most to least interesting), Retention (every cut earns its place), Element (an ending worth rewatching). It maps onto the beats above: S+T = Hook, O = Bodies, R = Rehooks and pacing, E = Payoff. It lacks a super hook and open loop, so keep those. Details and source: `references/store-method.md`.
 
+## Add-on: Super hook (3-line compound hook)
+
+Stack three lines before any value: (1) pain point that calls out the ideal viewer, (2) social proof or authority ("the mop all the cleaners are raving about"), (3) a rehook that opens a gap ("but there is one annoying thing about it"). Treat all three as one hook inside the first 5-10 seconds; only the product words change per niche. Use it to build the Hook + Super hook + Open loop beats of the framework. Details, examples and source: `references/super-hook-formula.md`.
+
 Pair with `content-principles` (the psychology), `humanizer` (wording), `caption-engine` (post captions) and `video-editing` / HyperFrames / Remotion (rendering). Style references: `research/reel-styles.md`.
