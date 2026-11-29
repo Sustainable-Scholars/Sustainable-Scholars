@@ -41,3 +41,13 @@ export function shouldPoll(campaign: { created_at?: string; post_id: string }, n
   if (!created || now - created < FRESH_POST_DAYS * 86400000) return true;
   return minuteUtc % 30 < 5;
 }
+
+// The DM text: campaign message, then the link, then an optional bonus line (for example a "follow us" ask) on its own paragraph.
+// Instagram limits a message to 1,000 bytes; if the bonus line would not fit it is left off so the link is never cut.
+export function buildDm(message: string, link: string, bonus?: string | null): string {
+  const base = `${message ?? ""} ${link ?? ""}`.trim();
+  const b = String(bonus ?? "").trim();
+  if (!b) return base;
+  const full = `${base}\n\n${b}`;
+  return new TextEncoder().encode(full).length <= 1000 ? full : base;
+}

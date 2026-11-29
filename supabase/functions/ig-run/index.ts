@@ -1,6 +1,6 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "npm:@supabase/supabase-js@2";
-import { MAX_ATTEMPTS, STALE_PENDING_MS, classify, cleanErr, isQuestion as looksLikeQuestion, keywordMatches, norm, shouldPoll } from "./logic.ts";
+import { MAX_ATTEMPTS, STALE_PENDING_MS, buildDm, classify, cleanErr, isQuestion as looksLikeQuestion, keywordMatches, norm, shouldPoll } from "./logic.ts";
 
 // Instagram comment-to-DM. Replaces the Activepieces "Instagram Comment-to-DM (master)" flow.
 // Every run: read comments on each Active campaign post, DM + publicly reply to keyword commenters,
@@ -122,7 +122,7 @@ Deno.serve(async (req) => {
         todoAll.push({
           retry: !!prior, attempts: prior?.attempts ?? 0,
           commentId: String(cm.id), username, text, ts, campaign: matched.campaign_name, postId,
-          dm: `${matched.dm_message} ${matched.link_to_send}`.trim(),
+          dm: buildDm(matched.dm_message, matched.link_to_send, s.bonus_line),
           reply: PUBLIC_REPLIES[Math.floor(Math.random() * PUBLIC_REPLIES.length)],
         });
       } else {

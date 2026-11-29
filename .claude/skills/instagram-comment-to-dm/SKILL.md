@@ -156,3 +156,6 @@ Compared against the "Build your own comment-to-DM bot" guide (see SKILLS.md not
 - Old posts (campaign older than 3 days) are polled about every 30 minutes; new posts and any post holding a comment waiting for a retry are polled every run.
 - `ig-scan` emails once per commenter whose DM ended `Failed` (last 3 days) so the link can be sent by hand, and once a day re-asserts the Page `feed` subscription (result in `ig_run_log`, job `subscription`).
 - Still manual and outside our control: Meta App Review / Live mode, and TikTok (no comment API).
+
+### Follow-us bonus line (Nov 29)
+Every comment-to-DM now ends with `ig_settings.bonus_line` on its own paragraph under the link (default: "P.S. Follow @sustainable__scholars so you never miss a new scholarship! 💛"). Edit that column to change the wording, or set it to empty to turn it off; no deploy needed. It has to be part of the same message because Instagram allows only one private reply per comment and a second message needs the person to reply first. A bonus line that would push the DM past 1,000 bytes is dropped so the link is never cut.
