@@ -1,6 +1,6 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "npm:@supabase/supabase-js@2";
-import { MAX_ATTEMPTS, STALE_PENDING_MS, buildButtonMessage, buildDm, classify, cleanErr, isQuestion as looksLikeQuestion, keywordMatches, norm, shouldPoll } from "./logic.ts";
+import { MAX_ATTEMPTS, STALE_PENDING_MS, buildButtonMessage, buildDm, buildFollowReply, classify, cleanErr, isFollowKeyword, isQuestion as looksLikeQuestion, keywordMatches, norm, shouldPoll, singleUrl } from "./logic.ts";
 
 // Instagram comment-to-DM. Replaces the Activepieces "Instagram Comment-to-DM (master)" flow.
 // Every run: read comments on each Active campaign post, DM + publicly reply to keyword commenters,
@@ -38,6 +38,41 @@ async function fetchAll(table: string, cols: string, build: (q: any) => any) {
     if (!data || data.length < 1000) break;
   }
   return rows;
+}
+
+// Someone who replies FOLLOW to our DM gets our Instagram page. Only that one keyword is acted on: no other message text is
+// stored, and nobody is messaged unless they wrote to us first (this also keeps it inside Instagram's 24-hour reply window).
+async function handleFollowKeyword(s: any): Promise<number> {
+  if (!s.follow_button_url) return 0;
+  const since = Date.now() - 30 * 60000;
+  const convs = await graph("GET", `${s.page_id}/conversations`, { platform: "instagram", limit: "25", fields: "id,updated_time,participants" }, s.page_token);
+  let sent = 0;
+  for (const c of convs.data ?? []) {
+    if (Date.parse(c.updated_time) < since) continue;
+    const user = (c.participants?.data ?? []).find((p: any) => String(p.id) !== String(s.ig_user_id));
+    if (!user) continue;
+    const m = await graph("GET", c.id, { fields: "messages.limit(3){id,created_time,from,message}" }, s.page_token);
+    for (const msg of m.messages?.data ?? []) {
+      if (String(msg.from?.id) === String(s.ig_user_id)) continue;
+      if (Date.now() - Date.parse(msg.created_time) > 23 * 3600000) continue;
+      if (!isFollowKeyword(String(msg.message ?? ""))) continue;
+      const { data } = await db.from("ig_dm_replies").upsert({ message_id: msg.id, igsid: user.id, keyword: "FOLLOW" }, { onConflict: "message_id", ignoreDuplicates: true }).select("message_id");
+      if (!(data ?? []).length) continue;   // already answered
+      const text = buildFollowReply(s.follow_button_url);
+      const recipient = JSON.stringify({ id: user.id });
+      try {
+        const withButton = buildButtonMessage(text, s.follow_button_url, s.follow_button_title || "Follow us");
+        let ok = false;
+        if (withButton) { try { await graph("POST", `${s.page_id}/messages`, { recipient, message: JSON.stringify(withButton) }, s.page_token); ok = true; } catch { /* fall back to plain text */ } }
+        if (!ok) await graph("POST", `${s.page_id}/messages`, { recipient, message: JSON.stringify({ text }) }, s.page_token);
+        await db.from("ig_dm_replies").update({ result: "Sent" }).eq("message_id", msg.id);
+        sent++;
+      } catch (e) {
+        await db.from("ig_dm_replies").update({ result: "Failed", error: cleanErr(e) }).eq("message_id", msg.id);
+      }
+    }
+  }
+  return sent;
 }
 
 Deno.serve(async (req) => {
@@ -123,6 +158,7 @@ Deno.serve(async (req) => {
           retry: !!prior, attempts: prior?.attempts ?? 0,
           commentId: String(cm.id), username, text, ts, campaign: matched.campaign_name, postId,
           dm: buildDm(matched.dm_message, matched.link_to_send, s.bonus_line),
+          link: matched.link_to_send,
           reply: PUBLIC_REPLIES[Math.floor(Math.random() * PUBLIC_REPLIES.length)],
         });
       } else {
@@ -186,10 +222,11 @@ Deno.serve(async (req) => {
       : await claim({ comment_id: t.commentId, campaign_name: t.campaign, post_id: t.postId, username: t.username, comment_text: t.text.slice(0, 60), result: "Pending" });
     if (!claimed) continue;
     try {
-      // Try the message with a tap-to-follow button first. If Instagram refuses the button for any reason, send the same text plain,
+      // Try the message with an open-the-scholarship button first. If Instagram refuses the button for any reason, send the same text plain,
       // so a button problem can never cost a commenter their link.
       const recipient = JSON.stringify({ comment_id: t.commentId });
-      const withButton = buildButtonMessage(t.dm, s.follow_button_url, s.follow_button_title);
+      // The button opens the scholarship page (the point of the message). Following is offered by keyword, not by button.
+      const withButton = buildButtonMessage(t.dm, singleUrl(t.link), s.link_button_title || "View scholarship");
       let sentWithButton = false;
       if (withButton) {
         try {
@@ -228,7 +265,9 @@ Deno.serve(async (req) => {
     out.review++;
   }
 
-  if (out.sent || out.failed || out.retried || out.review || out.duplicates || errors.length || out.setupError || out.buttonFallbacks) await db.from("ig_run_log").insert({ job: "run", detail: out });
+  try { out.followReplies = await handleFollowKeyword(s); } catch (e) { errors.push({ step: "follow keyword", error: cleanErr(e) }); }
+
+  if (out.sent || out.failed || out.retried || out.review || out.duplicates || errors.length || out.setupError || out.buttonFallbacks || out.followReplies) await db.from("ig_run_log").insert({ job: "run", detail: out });
   await beat({ at: new Date().toISOString(), activePosts: byPost.size, ...out });
   return json({ activePosts: byPost.size, ...out });
 });

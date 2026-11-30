@@ -59,3 +59,14 @@ export function buildButtonMessage(text: string, url?: string | null, title?: st
   if (!u || !t || text.length > 640) return null;
   return { attachment: { type: "template", payload: { template_type: "button", text, buttons: [{ type: "web_url", url: u, title: t }] } } };
 }
+
+// A campaign link that is one plain URL can be shown as a tap-to-open button. Campaigns that list several schools hold
+// "Name: url Name: url" text, which is sent as plain text only.
+export const singleUrl = (link: string | null | undefined) => {
+  const t = String(link ?? "").trim();
+  return /^https?:\/\/\S+$/.test(t) ? t : null;
+};
+
+// Someone replying just "FOLLOW" (any capitalization or punctuation) asks for our Instagram page.
+export const isFollowKeyword = (text: string) => ["follow", "followus", "followme"].includes(norm(text));
+export const buildFollowReply = (url: string) => `Thanks for asking! Follow us on Instagram so you never miss a new scholarship: ${url} 💛`;

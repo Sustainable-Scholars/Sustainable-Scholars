@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { classify, cleanErr, norm, keywordMatches, isQuestion, shouldPoll, buildDm, buildButtonMessage, MAX_ATTEMPTS } from "./logic.ts";
+import { classify, cleanErr, norm, keywordMatches, isQuestion, shouldPoll, buildDm, buildButtonMessage, singleUrl, isFollowKeyword, buildFollowReply, MAX_ATTEMPTS } from "./logic.ts";
 
 test("classify sorts errors into retry, setup and final", () => {
   const cases = [
@@ -79,4 +79,18 @@ test("buildButtonMessage makes a button template, or null to fall back to plain 
   assert.equal(buildButtonMessage("hello", "https://x.com", ""), null);
   assert.equal(buildButtonMessage("x".repeat(641), "https://x.com", "Follow us"), null);
   assert.equal(buildButtonMessage("hello", "https://x.com", "A very long button title indeed").attachment.payload.buttons[0].title.length, 20);
+});
+
+test("singleUrl only accepts a lone URL", () => {
+  assert.equal(singleUrl("https://sustainable-scholars.org/scholarship?id=abc"), "https://sustainable-scholars.org/scholarship?id=abc");
+  assert.equal(singleUrl("  https://sustainable-scholars.org/x  "), "https://sustainable-scholars.org/x");
+  assert.equal(singleUrl("Langston: https://a.org/x Southern: https://a.org/y"), null);
+  assert.equal(singleUrl(""), null);
+  assert.equal(singleUrl(null), null);
+});
+
+test("FOLLOW keyword is recognised only when it is the whole message", () => {
+  for (const ok of ["FOLLOW", "follow", "Follow!", " follow us ", "follow me."]) assert.ok(isFollowKeyword(ok), ok);
+  for (const no of ["how do I follow the steps?", "I will follow up", "thanks", "", "unfollow"]) assert.ok(!isFollowKeyword(no), no);
+  assert.ok(buildFollowReply("https://www.instagram.com/x/").includes("https://www.instagram.com/x/"));
 });

@@ -169,3 +169,8 @@ Symptom: every DM fails with "An unknown error has occurred (code 1)" (plain tex
 
 ### Message access switched off (Nov 29)
 After the Page was relinked, DMs failed with "The account owner has disabled access to instagram direct messages (code 200/2534041)". That means Instagram > Settings and privacy > Messages and story replies > Message controls / Connected tools > Allow access to messages is off. `classify()` now treats 200/2534041 as a **setup** error: the sender stops, leaves every queued comment as `Retry` (no attempt used) and `ig-scan` emails the owner. Once the switch is on, queued DMs go out on their own within about 5 minutes.
+
+### Nov 30: scholarship button first, follow by keyword
+- The DM's button now opens the **scholarship page** (`ig_settings.link_button_title`, default "View scholarship") when the campaign link is one URL (`singleUrl`). Campaigns that list several schools stay plain text. The old "Follow us" button is gone from the first DM.
+- Follow is offered in the bonus line: "Reply FOLLOW and I'll send you our Instagram page". `handleFollowKeyword` (in `ig-run`, every 5 minutes) reads `GET /{page_id}/conversations?platform=instagram`, and when a person's latest message is exactly FOLLOW it sends the Instagram link (`follow_button_url`) once; the message id is kept in `ig_dm_replies` (message text is never stored). Replying opens Instagram's 24-hour window, so the reply is allowed. Any other reply is left for a person.
+- `STAMPS` had been sent the directory link; its campaign and `ig_link_aliases` row now point at the Stamps Scholars Program page.
