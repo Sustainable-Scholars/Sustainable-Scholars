@@ -430,7 +430,8 @@ function composeGeneral(first: string) {
   return { subject, html };
 }
 
-async function sendMail(from: string, to: string, subject: string, html: string, pdfB64: string, filename: string) {
+// asDraft: save the message in the from-mailbox Drafts folder (with the PDF attached) instead of sending it.
+async function sendMail(from: string, to: string, subject: string, html: string, pdfB64: string, filename: string, asDraft = false) {
   const tokenRes = await fetch(`https://login.microsoftonline.com/${MS_TENANT}/oauth2/v2.0/token`, {
     method: "POST",
     headers: { "Content-Type": "application/x-www-form-urlencoded" },
@@ -438,19 +439,17 @@ async function sendMail(from: string, to: string, subject: string, html: string,
   });
   const tok = await tokenRes.json().catch(() => ({}));
   if (!tokenRes.ok || !tok.access_token) throw new Error(`Microsoft token ${tokenRes.status}`);
-  const res = await fetch(`https://graph.microsoft.com/v1.0/users/${encodeURIComponent(from)}/sendMail`, {
+  const message = {
+    subject, body: { contentType: "HTML", content: html },
+    toRecipients: [{ emailAddress: { address: to } }],
+    attachments: [{ "@odata.type": "#microsoft.graph.fileAttachment", name: filename, contentType: "application/pdf", contentBytes: pdfB64 }],
+  };
+  const res = await fetch(`https://graph.microsoft.com/v1.0/users/${encodeURIComponent(from)}/${asDraft ? "messages" : "sendMail"}`, {
     method: "POST",
     headers: { Authorization: `Bearer ${tok.access_token}`, "Content-Type": "application/json" },
-    body: JSON.stringify({
-      message: {
-        subject, body: { contentType: "HTML", content: html },
-        toRecipients: [{ emailAddress: { address: to } }],
-        attachments: [{ "@odata.type": "#microsoft.graph.fileAttachment", name: filename, contentType: "application/pdf", contentBytes: pdfB64 }],
-      },
-      saveToSentItems: true,
-    }),
+    body: JSON.stringify(asDraft ? message : { message, saveToSentItems: true }),
   });
-  if (res.status !== 202) throw new Error(`Graph sendMail ${res.status}: ${(await res.text()).slice(0, 200)}`);
+  if (res.status !== (asDraft ? 201 : 202)) throw new Error(`Graph ${asDraft ? "draft" : "sendMail"} ${res.status}: ${(await res.text()).slice(0, 200)}`);
 }
 
 const b64 = (bytes: Uint8Array) => {
@@ -486,7 +485,7 @@ Deno.serve(async (req) => {
   const { data: ledgerRows } = await db.from("mm_matchmaking").select("intake_id,status,attempts").in("intake_id", intakes.map((i) => i.id).concat(["none"]));
   const ledger = new Map((ledgerRows ?? []).map((r: any) => [r.intake_id, r]));
   // One email per student: someone who submitted twice gets one email, built from their newest form.
-  const { data: sentRows } = await db.from("mm_matchmaking").select("email,status").in("status", s.mode === "live" ? ["sent"] : ["sent", "sent_test"]);
+  const { data: sentRows } = await db.from("mm_matchmaking").select("email,status").in("status", s.mode === "live" ? ["sent", "drafted"] : ["sent", "sent_test", "drafted"]);
   const alreadySent = new Set((sentRows ?? []).map((r: any) => String(r.email ?? "").toLowerCase()));
   const newest = new Map<string, any>();
   for (const i of intakes) {
@@ -501,7 +500,7 @@ Deno.serve(async (req) => {
   for (const it of intakes) {
     const prev = ledger.get(it.id);
     // Already handled for this mode? test skips anything tested or sent; live skips only real sends.
-    if (prev && (s.mode === "live" ? prev.status === "sent" : ["sent_test", "sent"].includes(prev.status))) continue;
+    if (prev && (s.mode === "live" ? ["sent", "drafted"].includes(prev.status) : ["sent_test", "sent", "drafted"].includes(prev.status))) continue;
     if (prev && ["review", "ineligible"].includes(prev.status)) continue;
     if (prev && prev.status === "failed" && prev.attempts >= MAX_ATTEMPTS) continue;
     const emailKey = String(it.email ?? "").trim().toLowerCase();
@@ -533,8 +532,10 @@ Deno.serve(async (req) => {
         const pdf = await buildPdf(fullName, top3);
         const to = s.mode === "test" ? s.owner_email : email;
         const subject = s.mode === "test" ? `[TEST for ${email}] ${mail.subject}` : mail.subject;
-        await sendMail(s.from_email, to, subject, mail.html, b64(pdf), `${fullName.replace(/\s+/g, "_")}_Top_3_Scholarships.pdf`);
-        await db.from("mm_matchmaking").upsert({ ...base, status: s.mode === "test" ? "sent_test" : "sent", reason: null, top3, attempts: 0, provider_ref: null, updated_at: new Date().toISOString() });
+        // Success Circle prospects are saved as Outlook drafts for review (mm_settings.circle_delivery = 'draft'); everyone else is sent.
+        const asDraft = s.mode === "live" && track === "circle" && (s.circle_delivery ?? "draft") === "draft";
+        await sendMail(s.from_email, to, subject, mail.html, b64(pdf), `${fullName.replace(/\s+/g, "_")}_Top_3_Scholarships.pdf`, asDraft);
+        await db.from("mm_matchmaking").upsert({ ...base, status: s.mode === "test" ? "sent_test" : asDraft ? "drafted" : "sent", reason: null, top3, attempts: 0, provider_ref: null, updated_at: new Date().toISOString() });
         counts.sent++;
       } catch (e) {
         const attempts = (prev?.attempts ?? 0) + 1;
