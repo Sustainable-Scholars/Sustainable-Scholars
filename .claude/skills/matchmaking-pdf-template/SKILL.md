@@ -52,3 +52,11 @@ Both tracks attach the same top-3 PDF. `mm-run` picks the track per intake:
 First names are capitalised in both emails. `test_design` (with `track: "general"` or `"circle"`) sends a preview to owner_email only, in any mode.
 
 The Success Circle email no longer asks students to reply with the word CIRCLE. It ends with "To determine if you meet the eligibility requirements for the program, click the link below to book a call with a member of our team so we can learn more about your passions and aspirations." and the same green BOOK A CALL button (BOOK_BTN) used in the general email.
+
+## Matching now runs in Supabase (Dec 2026)
+- `mm-run` no longer needs Base44 MatchResult. It reads IntakeForm rows from Base44, builds a profile (grade, GPA, SAT/ACT, major, income, citizenship, home state) and calls the SQL function `public.mm_top3(profile)`.
+- `mm_top3` ranks verified, open scholarships: home-state scholarships first, then by award per year; excludes athletic-only, invite/nomination-only and international-only awards; if fewer than 3 true matches, fills with local-state scholarships, then the biggest national programs. Always returns 3.
+- Every PDF link goes to sustainable-scholars.org: `/scholarship?id=<id>` (institutional), `/scholarships/program/<id>` (national program), `/book-call`. The whole ticket, the crest and the header are clickable.
+- One email per student (duplicate submissions use the newest form). Max 8 sends per 10-minute run.
+- `mm_settings.circle_delivery`: `send` (current) emails Success Circle prospects directly; `draft` saves Outlook drafts but needs the Graph app permission `Mail.ReadWrite` (not granted, so drafts fail with 403).
+- `mm_unsent_flags` table holds the 12/5/2026 audit of intakes that had not been emailed.
