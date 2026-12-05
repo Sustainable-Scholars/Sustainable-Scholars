@@ -1,0 +1,3 @@
+-- mm_top3(profile) and mm_unsent_flags were applied directly to the project on 2026-12-05
+-- (mm_top3_supabase_matching, mm_top3_local_first_filters). See mm-run/index.ts for the caller.
+-- mm_unsent_flags: intakes audited as not emailed (intake_id, first_name, email, grade, gpa, intake_created_at, reason, flagged_at, resolved_at).

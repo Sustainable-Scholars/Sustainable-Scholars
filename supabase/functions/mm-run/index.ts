@@ -8,9 +8,9 @@ import { PDFDocument, StandardFonts, PDFName, PDFString, rgb } from "npm:pdf-lib
 // Two tracks, same top-3 PDF:
 //   circle  = grade 11th/12th AND gpa >= mm_settings.min_gpa (3.3)  -> Success Circle invitation email
 //   general = everyone else (other grades, GPA below the cutoff, or no GPA) -> "we received your form" email with a book-a-call button
-// Top 3 must include >= 1 institutional
-// scholarship and all 3 must be open to date (days_left >= 0). Every pick must exist and be active in Supabase.
-// Otherwise -> review.
+// The top 3 are computed in Supabase from the intake answers (public.mm_top3): verified, open scholarships ranked by
+// award size with a boost for the student's home state. Base44 is only read for the IntakeForm rows (no MatchResult needed).
+// Fewer than 3 true matches is fine: local state scholarships, then the biggest national programs, fill the list.
 
 const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
 const APP_ID = Deno.env.get("BASE44_APP_ID") ?? "69d8c767f023bd93d843becd";
@@ -50,47 +50,74 @@ type Pick = { name: string; institution: string; award_amount: string; deadline:
 const siteUrl = (table: "inst" | "program", id: string, name: string) =>
   table === "inst" ? `${SITE}/scholarship?id=${id}` : `${SITE}/all-scholarships?q=${encodeURIComponent(name)}`;
 
-// Keep only matches whose scholarship exists and is active in Supabase (the source of truth for what we send).
-async function listedInSupabase(matches: any[]): Promise<any[]> {
-  const instIds: string[] = [], progIds: string[] = [];
-  for (const m of matches) {
-    const id = String(m.scholarship_id ?? "");
-    if (id.startsWith("inst:")) instIds.push(id.slice(5));
-    else if (id.startsWith("program:")) progIds.push(id.slice(8));
-  }
-  const active = new Set<string>();
-  if (instIds.length) {
-    const { data } = await db.from("institutional_scholarships").select("id,status").in("id", instIds);
-    for (const r of data ?? []) if (r.status === "active") active.add(`inst:${r.id}`);
-  }
-  if (progIds.length) {
-    const { data } = await db.from("scholarship_programs").select("id,status").in("id", progIds);
-    for (const r of data ?? []) if (r.status === "active") active.add(`program:${r.id}`);
-  }
-  return matches.filter((m) => active.has(String(m.scholarship_id ?? "")));
+// ---------- Matching runs entirely in Supabase (no Base44 MatchResult) ----------
+// The intake answers (grade, GPA, test scores, major, income, citizenship, home state) become a profile for the
+// Supabase match engine; the SQL function mm_top3 ranks verified, open scholarships by award size with a local-state boost,
+// and always returns 3 (local state scholarships, then the biggest national programs, fill any gap).
+const STATES: Record<string, string> = { alabama: "AL", alaska: "AK", arizona: "AZ", arkansas: "AR", california: "CA", colorado: "CO", connecticut: "CT", delaware: "DE", "district of columbia": "DC", florida: "FL", georgia: "GA", hawaii: "HI", idaho: "ID", illinois: "IL", indiana: "IN", iowa: "IA", kansas: "KS", kentucky: "KY", louisiana: "LA", maine: "ME", maryland: "MD", massachusetts: "MA", michigan: "MI", minnesota: "MN", mississippi: "MS", missouri: "MO", montana: "MT", nebraska: "NE", nevada: "NV", "new hampshire": "NH", "new jersey": "NJ", "new mexico": "NM", "new york": "NY", "north carolina": "NC", "north dakota": "ND", ohio: "OH", oklahoma: "OK", oregon: "OR", pennsylvania: "PA", "rhode island": "RI", "south carolina": "SC", "south dakota": "SD", tennessee: "TN", texas: "TX", utah: "UT", vermont: "VT", virginia: "VA", washington: "WA", "west virginia": "WV", wisconsin: "WI", wyoming: "WY" };
+
+function stageOf(grade: string): string {
+  const g = grade.toLowerCase();
+  if (/community college/.test(g)) return "community_college";
+  if (/transfer/.test(g)) return "transfer";
+  if (/high school graduate|starting college/.test(g)) return "hs_graduate";
+  if (/freshman|1st year/.test(g)) return "undergrad_year_1";
+  if (/sophomore \(2nd|college sophomore/.test(g)) return "undergrad_year_2";
+  if (/college junior|3rd year/.test(g)) return "undergrad_year_3";
+  if (/college senior|4th year/.test(g)) return "undergrad_year_4";
+  if (/9th/.test(g)) return "grade_9";
+  if (/10th/.test(g)) return "grade_10";
+  if (/11th/.test(g)) return "grade_11";
+  return "grade_12";
 }
 
-// Pick the top 3 from listed matches. Only scholarships open to date (days_left >= 0) count.
-// Requires at least one institutional scholarship among the three.
-function selectTop3(matches: any[]): { picks?: Pick[]; reason?: string } {
-  const open = matches.filter((m) => typeof m.days_left === "number" && m.days_left >= 0 && m.name);
-  if (open.length < 3) return { reason: `only ${open.length} listed scholarships open to date (need 3)` };
-  const inst = open.filter((m) => String(m.scholarship_id).startsWith("inst:"));
-  if (inst.length === 0) return { reason: "no open institutional scholarship in Supabase" };
-  // Lead with the best institutional match, then fill from the rest in the order the matcher ranked them.
-  const first = inst[0];
-  const rest = open.filter((m) => m !== first);
-  const picks = [first, ...rest].slice(0, 3);
+function profileOf(it: any, gpa: number | null): Record<string, unknown> {
+  const p: Record<string, unknown> = { stage: stageOf(String(it.grade_level ?? "")) };
+  const st = String(it.home_state ?? "").trim();
+  const code = /^[A-Za-z]{2}$/.test(st) ? st.toUpperCase() : STATES[st.toLowerCase()];
+  if (code) p.state = code;
+  if (gpa != null && !Number.isNaN(gpa)) p.gpa = gpa;
+  const sat = Number(it.sat_score), act = Number(it.act_score);
+  if (sat > 0) p.sat = sat;
+  if (act > 0) p.act = act;
+  const exact = Number(String(it.household_income_exact ?? "").replace(/[^0-9.]/g, ""));
+  const nums = (String(it.household_income ?? "").match(/\d[\d,]*/g) ?? []).map((n) => Number(n.replace(/,/g, "")));
+  const inc = exact > 0 ? exact : nums.length ? Math.max(...nums) : null;
+  if (inc) p.household_income = inc;
+  const c = String(it.citizenship_status ?? "").toLowerCase();
+  if (/daca/.test(c)) p.citizenship = "daca";
+  else if (/permanent|green/.test(c)) p.citizenship = "permanent_resident";
+  else if (/international/.test(c)) p.citizenship = "international";
+  else if (/undocumented/.test(c)) p.citizenship = "undocumented";
+  else if (/citizen/.test(c)) p.citizenship = "us_citizen";
+  else p.citizenship = "us_citizen";
+  const eth = String(it.ethnicity ?? "").toLowerCase();
+  if (eth) p.ethnicities = [/black|african/.test(eth) ? "black" : /hispanic|latin/.test(eth) ? "hispanic" : /asian/.test(eth) ? "asian" : /native|indigenous/.test(eth) ? "native_american" : eth];
+  const maj = String(it.intended_major ?? "").trim().toLowerCase();
+  if (maj) p.intended_majors = [maj];
+  if (/^yes/i.test(String(it.first_generation ?? ""))) p.first_gen = true;
+  const gen = String(it.gender ?? "").toLowerCase();
+  if (gen === "man") p.gender = "man"; else if (gen === "woman") p.gender = "woman";
+  if (it.pell_eligible === true || /^yes/i.test(String(it.pell_eligible ?? ""))) p.pell_eligible = true;
+  return p;
+}
+
+async function top3FromSupabase(profile: Record<string, unknown>): Promise<{ picks?: Pick[]; reason?: string }> {
+  const { data, error } = await db.rpc("mm_top3", { p_profile: profile });
+  if (error) return { reason: `matching error: ${error.message}`.slice(0, 250) };
+  const rows = (data ?? []) as any[];
+  if (!rows.length) return { reason: "no scholarships found in Supabase" };
+  const today = Date.now();
   return {
-    picks: picks.map((m) => {
-      const id = String(m.scholarship_id);
-      const sb_table = id.startsWith("inst:") ? "inst" as const : "program" as const;
-      const sb_id = id.replace(/^(inst|program):/, "");
+    picks: rows.slice(0, 3).map((m) => {
+      const amt = Number(m.per_year);
       return {
-        name: m.name, institution: m.institution ?? "", award_amount: m.award_amount ?? "",
-        deadline: m.deadline ?? "", days_left: m.days_left, description: m.fit_reason ?? "",
-        sb_table, sb_id, site_url: siteUrl(sb_table, sb_id, m.name),
-      };
+        name: m.name, institution: m.institution ?? "",
+        award_amount: amt > 0 ? `Up to $${Math.round(amt).toLocaleString("en-US")} per year` : "Award amount varies",
+        deadline: m.deadline ?? "", days_left: m.deadline ? Math.ceil((Date.parse(m.deadline) - today) / 86400000) : 999,
+        description: m.descr ?? "", tag: m.local ? "local" : "national",
+        sb_table: m.sb_table, sb_id: m.sb_id, site_url: siteUrl(m.sb_table, m.sb_id, m.name),
+      } as Pick;
     }),
   };
 }
@@ -458,6 +485,15 @@ Deno.serve(async (req) => {
 
   const { data: ledgerRows } = await db.from("mm_matchmaking").select("intake_id,status,attempts").in("intake_id", intakes.map((i) => i.id).concat(["none"]));
   const ledger = new Map((ledgerRows ?? []).map((r: any) => [r.intake_id, r]));
+  // One email per student: someone who submitted twice gets one email, built from their newest form.
+  const { data: sentRows } = await db.from("mm_matchmaking").select("email,status").in("status", s.mode === "live" ? ["sent"] : ["sent", "sent_test"]);
+  const alreadySent = new Set((sentRows ?? []).map((r: any) => String(r.email ?? "").toLowerCase()));
+  const newest = new Map<string, any>();
+  for (const i of intakes) {
+    const k = String(i.email ?? "").trim().toLowerCase();
+    const cur = newest.get(k);
+    if (!cur || utc(i.created_date) > utc(cur.created_date)) newest.set(k, i);
+  }
 
   const counts = { scanned: intakes.length, new_intakes: 0, sent: 0, review: 0, ineligible: 0, waiting: 0, failed: 0 };
   const preview: any[] = [];
@@ -468,6 +504,9 @@ Deno.serve(async (req) => {
     if (prev && (s.mode === "live" ? prev.status === "sent" : ["sent_test", "sent"].includes(prev.status))) continue;
     if (prev && ["review", "ineligible"].includes(prev.status)) continue;
     if (prev && prev.status === "failed" && prev.attempts >= MAX_ATTEMPTS) continue;
+    const emailKey = String(it.email ?? "").trim().toLowerCase();
+    if (alreadySent.has(emailKey) || newest.get(emailKey) !== it) continue; // duplicate submission
+    if (/@example\.com$/i.test(emailKey)) continue; // test entries
     counts.new_intakes++;
 
     const email = String(it.email ?? "").trim().toLowerCase();
@@ -481,21 +520,14 @@ Deno.serve(async (req) => {
 
     let status: string; let reason: string | null = null; let top3: Pick[] | null = null;
     {
-      // MatchResult stores target_email exactly as submitted (case matters), so query with the original spelling.
-      const mrs = await b44List("MatchResult", { target_email: String(it.email ?? "").trim() }, 5);
-      mrs.sort((a, b) => utc(b.created_date ?? "1970") - utc(a.created_date ?? "1970"));
-      if (!mrs.length) { status = "waiting_matches"; reason = "no MatchResult yet"; }
-      else {
-        let matches: any[] = [];
-        try { matches = JSON.parse(mrs[0].matches ?? "[]"); } catch { matches = []; }
-        const sel = selectTop3(await listedInSupabase(matches));
-        if (!sel.picks) { status = "review"; reason = sel.reason!; }
-        else { status = "eligible"; top3 = sel.picks; }
-      }
+      const sel = await top3FromSupabase(profileOf(it, gpa));
+      if (!sel.picks) { status = /^matching error/.test(sel.reason ?? "") ? "waiting_matches" : "review"; reason = sel.reason!; }
+      else { status = "eligible"; top3 = sel.picks; }
     }
+    if (counts.sent >= 8) break; // cap per run so the function never times out; the rest go out on the next 10-minute run
 
     if (status === "eligible" && top3) {
-      if (s.mode === "dry") { preview.push({ email, first, status: "would_send", top3: top3.map((p) => p.name), links: top3.map((p) => p.site_url) }); continue; }
+      if (s.mode === "dry") { preview.push({ email, first, track, status: "would_send", top3: top3.map((p) => `${p.name} (${p.institution}, ${p.award_amount}, ${p.tag})`), links: top3.map((p) => p.site_url) }); continue; }
       try {
         const mail = track === "circle" ? composeEmail(cap(first), top3) : composeGeneral(cap(first));
         const pdf = await buildPdf(fullName, top3);
