@@ -46,9 +46,9 @@ async function b44List(entity: string, q: object, max = 1000): Promise<any[]> {
 
 type Pick = { name: string; institution: string; award_amount: string; deadline: string; days_left: number; description?: string; tag?: string; sb_table: "inst" | "program"; sb_id: string; site_url: string };
 
-// Site page for a pick: institutional scholarships open their own page; national programs open the search page.
-const siteUrl = (table: "inst" | "program", id: string, name: string) =>
-  table === "inst" ? `${SITE}/scholarship?id=${id}` : `${SITE}/all-scholarships?q=${encodeURIComponent(name)}`;
+// Every pick links to its own page on sustainable-scholars.org (institutional scholarships and national programs have their own pages).
+const siteUrl = (table: "inst" | "program", id: string, _name: string) =>
+  table === "inst" ? `${SITE}/scholarship?id=${id}` : `${SITE}/scholarships/program/${id}`;
 
 // ---------- Matching runs entirely in Supabase (no Base44 MatchResult) ----------
 // The intake answers (grade, GPA, test scores, major, income, citizenship, home state) become a profile for the
@@ -312,10 +312,12 @@ async function buildPdf(displayName: string, picks: Pick[]): Promise<Uint8Array>
     const img = await pdf.embedPng(crest);
     // Bottom edge sits on the baseline of the "Top 3 Scholarships" heading (138 from the top)
     page.drawImage(img, { x: 552 - 66, y: PAGE_H - 138, width: 66, height: 66 });
+    linkBox(SITE, 552 - 66, 138 - 66, 66, 66); // crest opens the Sustainable Scholars site
   }
   // Header, left aligned
   const LX = 60, RX = 552;
   put("SUSTAINABLE SCHOLARS", sansB, 8, LX, 66, C.gold);
+  linkBox(SITE, LX, 66 - 9, sansB.widthOfTextAtSize("SUSTAINABLE SCHOLARS", 8), 12);
   put(displayName, serifI, 20, LX, 98, C.white);
   put("Top 3 Scholarships", serifB, 32, LX, 138, C.gold);
   page.drawLine({ start: { x: LX, y: Y(149) }, end: { x: RX, y: Y(149) }, thickness: 0.8, color: C.gold });
@@ -360,6 +362,8 @@ async function buildPdf(displayName: string, picks: Pick[]): Promise<Uint8Array>
     const t = tops[i];
     // Ticket body
     page.drawRectangle({ x: cardX, y: Y(t + cardH), width: cardW, height: cardH, color: C.panel, borderColor: C.gold, borderWidth: 1 });
+    // The whole ticket is clickable (opens the scholarship page on sustainable-scholars.org); the stub label below links to the same page.
+    linkBox(p.site_url, cardX, t, cardW, cardH);
     // Notches at the perforation, filled with the page colour so the ticket looks cut
     page.drawCircle({ x: px, y: Y(t), size: 9, color: C.bg });
     page.drawCircle({ x: px, y: Y(t + cardH), size: 9, color: C.bg });
