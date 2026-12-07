@@ -89,7 +89,7 @@ function build(step: number, c: Ctx): { subject: string; body: string } {
     switch (step) {
       case 1: return { subject: `${c.first}, did you see your #1 pick?`, body:
         P(`Hi ${f},`) + P(`If the price tag vanished tomorrow, which college would you pick?`) +
-        P(`We started Sustainable Scholars to connect high-achieving students with the academic and leadership scholarships that make college graduation possible!`) +
+        P(`We started Sustainable Scholars to connect high-achieving students with academic and leadership scholarships that make college graduation possible!`) +
         P(`Our goal this year is to <b>eliminate $1 million</b> in student debt with the Sustainable System.`) +
         P(`Reviewing your top 3 sheet is the first step. ${pickLine} is ${pb.amount}. ${pb.deadline}`) +
         P(`If you would like to be a part of this $1 million journey to lock in your debt free degree, click the link below to book your first call with our team!`) + B };
