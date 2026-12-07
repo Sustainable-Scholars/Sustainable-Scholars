@@ -149,7 +149,7 @@ function build(step: number, c: Ctx): { subject: string; body: string } {
       P(`Hello ${f},`) + P(`The Matchmaking Forum gives us a starting point.`) +
       P(`The one-on-one tells us what your student wants and what your family needs to know before deciding how much support makes sense.`) +
       P(`We would like your student on the call, so we hear their priorities directly.`) +
-      P(`${free1} So what could you lose by taking a chance to explore new avenues to a debt free degree?`) + B +
+      P(`Your first one-on-one with us is free, so what\u2019s holding you back from securing your debt free degree?`) + B +
       P(`P.S. Bring the question that would make your next college decision easier!`) + under18 };
   }
 }
@@ -198,7 +198,7 @@ Deno.serve(async (req) => {
     if (only) { for (let i = variants.length - 1; i >= 0; i--) if (variants[i][0] !== only) variants.splice(i, 1); }
     for (const [st, role, track] of variants) {
       const m = build(st, { first: "Alex", role, track, pick, token: "00000000-0000-0000-0000-000000000000" });
-      await sendMail(s.from_email, s.owner_email, `[TEST v4 ${role} ${track} #${st}] ${m.subject}`, wrap(m.body, "00000000-0000-0000-0000-000000000000"));
+      await sendMail(s.from_email, s.owner_email, `[TEST v5 ${role} ${track} #${st}] ${m.subject}`, wrap(m.body, "00000000-0000-0000-0000-000000000000"));
       sent.push(`${role}/${track}/${st}`);
     }
     return new Response(JSON.stringify({ sent_to: s.owner_email, sent }));
