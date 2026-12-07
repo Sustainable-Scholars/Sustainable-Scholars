@@ -120,10 +120,11 @@ function build(step: number, c: Ctx): { subject: string; body: string } {
   // parent
   switch (step) {
     case 1: return { subject: `What would make your student's first choice affordable?`, body:
-      P(`Hello ${f},`) + P(`Your student is working to get into college, and you are working out <b>how to pay for it</b>.`) +
-      P(`Our mission is to connect high-achieving students with academic and leadership scholarships, and our goal is to eliminate $1 million in student debt through the Sustainable System.`) +
-      P(`For your family, that starts with which colleges are within reach, which scholarships are worth pursuing, and what costs would still be yours.`) +
-      P(`Figuring out how to pay for college should be a full-time job alone, so tag us in when you are ready for guidance!`) + B };
+      P(`Hello ${f},`) + P(`Your student is working to get into college, and you are working out <b><i>how to pay for it</i></b>.`) +
+      P(`Figuring out how to pay for college shouldn’t be another full-time job!`) +
+      P(`With Sustainable Scholars on your side we will connect your high-achieving students with academic and leadership scholarships that align with your mission of sending them to college without student debt!`) +
+      P(`Our goal is to eliminate $1 million in student debt one student at a time.`) +
+      P(`So now it’s your turn, are you ready to secure your debt-free degree?`) + B };
     case 2: return { subject: `How one student landed 2 full ride offers`, body:
       P(`Hello ${f},`) + STORY("parent") + B };
     case 3: return { subject: `What we tell you when the funding is not there yet`, body:
@@ -197,7 +198,7 @@ Deno.serve(async (req) => {
     if (only) { for (let i = variants.length - 1; i >= 0; i--) if (variants[i][0] !== only) variants.splice(i, 1); }
     for (const [st, role, track] of variants) {
       const m = build(st, { first: "Alex", role, track, pick, token: "00000000-0000-0000-0000-000000000000" });
-      await sendMail(s.from_email, s.owner_email, `[TEST v3 ${role} ${track} #${st}] ${m.subject}`, wrap(m.body, "00000000-0000-0000-0000-000000000000"));
+      await sendMail(s.from_email, s.owner_email, `[TEST v4 ${role} ${track} #${st}] ${m.subject}`, wrap(m.body, "00000000-0000-0000-0000-000000000000"));
       sent.push(`${role}/${track}/${st}`);
     }
     return new Response(JSON.stringify({ sent_to: s.owner_email, sent }));
