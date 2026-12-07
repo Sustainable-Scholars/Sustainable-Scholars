@@ -4,7 +4,7 @@ import { createClient } from "npm:@supabase/supabase-js@2";
 // Success Circle nurture sequence: 5 emails over 7 days after the matchmaking (Day 0) email.
 // Called every 10 minutes by pg_cron (x-cron-secret header). Copy lives in .claude/skills/success-circle-nurture-sequence/SKILL.md.
 // mode: dry = writes nothing, reports who would be sent | live = sends from info@ to the student or parent.
-// Body {"test_all": true} sends every email variant to the owner only (safe in any mode).
+// Body {"test_all": true} sends every email variant to the owner only (safe in any mode). Add "only_step": N to send just email N.
 
 const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
 const APP_ID = Deno.env.get("BASE44_APP_ID") ?? "69d8c767f023bd93d843becd";
@@ -93,11 +93,8 @@ function build(step: number, c: Ctx): { subject: string; body: string } {
         P(`Our goal this year is to <b>eliminate $1 million</b> in student debt with the Sustainable System.`) +
         P(`Reviewing your top 3 sheet is the first step. ${pickLine} is ${pb.amount}. ${pb.deadline}`) +
         P(`If you would like to be a part of this $1 million journey to lock in your debt free degree, click the link below to book your first call with our team!`) + B };
-      case 2: return { subject: `Why we only picked 3 for you`, body:
-        P(`Hi ${f},`) + P(`A list of 1,000 random scholarships is not help.`) +
-        P(`With Sustainable Scholars we pick the few that fit your grades, your state, and who you are becoming. Say you spent two years tutoring younger students. A leadership scholarship that asks how you helped others gives you a real story to tell.`) +
-        P(`Try this on a scholarship you have saved:`) +
-        UL([`Does it fit my eligibility?`, `Does it match my experience?`, `Does the program align with my vision?`]) + STORY("student") + B };
+      case 2: return { subject: `Meet Trinity: 2 full ride offers after 8 weeks`, body:
+        P(`Hi ${f},`) + STORY("student") + B };
       case 3: return { subject: `What we will tell you if the numbers do not work`, body:
         P(`Hi ${f},`) + P(`Here at Sustainable Scholars, at our core we value how we A.C.T. as we guide you through your scholarship journey.`) +
         P(`But we aren’t talking about Hollywood acting, we are talking about:`) +
@@ -127,9 +124,8 @@ function build(step: number, c: Ctx): { subject: string; body: string } {
       P(`Our mission is to connect high-achieving students with academic and leadership scholarships, and our goal is to eliminate $1 million in student debt through the Sustainable System.`) +
       P(`For your family, that starts with which colleges are within reach, which scholarships are worth pursuing, and what costs would still be yours.`) +
       P(`Figuring out how to pay for college should be a full-time job alone, so tag us in when you are ready for guidance!`) + B };
-    case 2: return { subject: `What makes a scholarship worth your student's time?`, body:
-      P(`Hello ${f},`) + P(`A scholarship can sound perfect and still be a poor use of time. For example, your student may meet an award’s academic rules while the award needs a separate application.`) +
-      P(`Pick one college on your student’s list together and check whether its merit scholarships have a separate application or deadline.`) + STORY("parent") + B };
+    case 2: return { subject: `How one student landed 2 full ride offers`, body:
+      P(`Hello ${f},`) + STORY("parent") + B };
     case 3: return { subject: `What we tell you when the funding is not there yet`, body:
       P(`Hello ${f},`) + P(`Here at Sustainable Scholars, at our core we value how we A.C.T. as we guide your student through their scholarship journey.`) +
       P(`But we aren’t talking about Hollywood acting, we are talking about:`) +
@@ -197,9 +193,11 @@ Deno.serve(async (req) => {
     const variants: Array<[number, "student" | "parent", "circle" | "general"]> = [];
     for (const role of ["student", "parent"] as const) for (let st = 1; st <= 5; st++) variants.push([st, role, "circle"]);
     variants.push([4, "student", "general"], [4, "parent", "general"]);
+    const only = Number(body.only_step) || 0;
+    if (only) { for (let i = variants.length - 1; i >= 0; i--) if (variants[i][0] !== only) variants.splice(i, 1); }
     for (const [st, role, track] of variants) {
       const m = build(st, { first: "Alex", role, track, pick, token: "00000000-0000-0000-0000-000000000000" });
-      await sendMail(s.from_email, s.owner_email, `[TEST v2 ${role} ${track} #${st}] ${m.subject}`, wrap(m.body, "00000000-0000-0000-0000-000000000000"));
+      await sendMail(s.from_email, s.owner_email, `[TEST v3 ${role} ${track} #${st}] ${m.subject}`, wrap(m.body, "00000000-0000-0000-0000-000000000000"));
       sent.push(`${role}/${track}/${st}`);
     }
     return new Response(JSON.stringify({ sent_to: s.owner_email, sent }));
