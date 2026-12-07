@@ -60,7 +60,7 @@ const P = (t: string) => `<p style="margin:0 0 14px">${t}</p>`;
 const UL = (items: string[]) => `<ul style="margin:0 0 14px 20px;padding:0">${items.map((i) => `<li style="margin:0 0 6px">${i}</li>`).join("")}</ul>`;
 const OL = (items: string[]) => `<ol style="margin:0 0 14px 20px;padding:0">${items.map((i) => `<li style="margin:0 0 6px">${i}</li>`).join("")}</ol>`;
 const BTN = (label: string, url = BOOK_URL) => `<table role="presentation" cellspacing="0" cellpadding="0" style="margin:18px 0"><tr><td bgcolor="#1fcf5f" style="background:#1fcf5f;border-radius:6px"><a href="${url}" style="display:inline-block;padding:13px 28px;font-family:Arial,Helvetica,sans-serif;font-size:14px;font-weight:bold;color:#0b1b10;text-decoration:none">${esc(label)}</a></td></tr></table>`;
-const QUOTE = (t: string) => `<blockquote style="margin:0 0 14px;padding:10px 16px;border-left:3px solid #c4a266;background:#faf7f0;font-style:italic">${t}</blockquote>`;
+const QUOTE = (t: string) => `<blockquote style="margin:24px 0;padding:14px 18px;border-left:3px solid #c4a266;background:#faf7f0;font-style:italic">${t}</blockquote>`;
 
 const STORY = (role: "student" | "parent") =>
   P(`<b>Trinity’s Testimony:</b> As a first-generation high school student from Washington, D.C., she always dreamed of making it out of the city to pursue her dream of becoming a Veterinary Specialist. She reached out to Sustainable Scholars and got connected with our team to walk her through the process of landing her first college offer.`) +
@@ -198,7 +198,7 @@ Deno.serve(async (req) => {
     if (only) { for (let i = variants.length - 1; i >= 0; i--) if (variants[i][0] !== only) variants.splice(i, 1); }
     for (const [st, role, track] of variants) {
       const m = build(st, { first: "Alex", role, track, pick, token: "00000000-0000-0000-0000-000000000000" });
-      await sendMail(s.from_email, s.owner_email, `[TEST v7 ${role} ${track} #${st}] ${m.subject}`, wrap(m.body, "00000000-0000-0000-0000-000000000000"));
+      await sendMail(s.from_email, s.owner_email, `[TEST v8 ${role} ${track} #${st}] ${m.subject}`, wrap(m.body, "00000000-0000-0000-0000-000000000000"));
       sent.push(`${role}/${track}/${st}`);
     }
     return new Response(JSON.stringify({ sent_to: s.owner_email, sent }));
