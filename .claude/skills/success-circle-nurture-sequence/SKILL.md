@@ -5,7 +5,7 @@ description: The 5-email, 7-day nurture sequence sent after a student or parent 
 
 # Success Circle nurture sequence (Matchmaking Forum to booked call)
 
-Status 2026-12-07: **copy drafted, sender not built, nothing is sending.** The top-3 matchmaking email (`matchmaking-pdf-template`) is Day 0 and is already live. This sequence starts the day after it.
+Status 2026-12-07: **sender built (`ns-run`, `ns-unsub`), running in `dry` mode: nothing is sent to students until `ns_settings.mode` is set to `live`.** The top-3 matchmaking email (`matchmaking-pdf-template`) is Day 0 and is already live. This sequence starts the day after it.
 Source brief: the Perplexity chat the owner uploaded on 2026-12-07 (5 emails over 7 days, "we" voice, student track about 90%, parent track about 10%, Markdown deliverable). This file keeps that brief and fixes what the council found.
 
 ## Council review
@@ -244,7 +244,19 @@ Strategy: Explain what the form started and what the call adds. Invite the stude
 | University partnerships safe to name | Owner | None are named in the drafts. |
 | Who gets the sequence: Circle track only, or general track too | Owner | Draft assumes full sequence for Circle, Emails 1 to 3 plus a soft Email 4 for general. |
 
-## Build plan (not started)
-1. Migration: `ns_enrollments` (address, track, role student|parent, day sent, exit reason) and `ns_settings` (mode dry|test|live, caps).
-2. Edge function `ns-run` on pg_cron every 10 minutes: pick due emails, merge fields from `mm_matchmaking.top3`, check exits (Booking, opt-outs), send through Graph from info@, log.
-3. Test in `test` mode to the owner only, then `live`.
+## Owner answers (2026-12-07)
+- Tier names: The Funded Scholar, The Accepted Scholar, The Career-Ready Scholar (offer pitch file). Prices are not set, so Email 4 says fees and terms are covered on the call and put in writing before signing.
+- Winner story: Trinity H., Washington, D.C., full ride offers from two HBCUs, still waiting on other schools; quote from the Success Circle feedback survey.
+- Intake form records student vs parent (`IntakeForm.completed_by`).
+- First one-on-one is free, never more than 3 free sessions going forward, bookable at sustainable-scholars.org/book-call.
+- General-track students get the same 5-email sequence, but Email 4 is the transparent "what we can and cannot do" version with no paid tiers.
+- Address: Sustainable Scholars LLC, 2807 N Parham Rd, Ste 320 #7106, Henrico, VA 23294. Unsubscribe is one click.
+- Students under 18 need parent approval before signing any contract (stated in Emails 4 and 5).
+
+## Built system
+- Tables: `ns_settings` (mode dry|live, enroll_after, max_per_run), `ns_enrollments`, `ns_sends`, `ns_unsubs`.
+- `ns-run` (pg_cron `ns-run`, every 10 min): enrolls people whose Day 0 email has status `sent` after `enroll_after`, sends due emails (days 1,2,4,6,7; 8 AM to 8 PM ET; 20+ hours apart; max 10 per run), exits on unsubscribe, `mr_opt_outs`, or a confirmed/completed booking in `mr_meetings`.
+- `ns-unsub`: one-click unsubscribe link in every footer.
+- Owner preview: POST `{"test_all": true}` to `ns-run` sends all 12 variants to the owner only.
+- Not detected automatically: replies and enrollment. Set `ns_enrollments.status` to `replied` or `enrolled` by hand.
+- To go live: `update ns_settings set mode='live'`. The 98 students already emailed are NOT enrolled (enroll_after = build time); change `enroll_after` to backfill.

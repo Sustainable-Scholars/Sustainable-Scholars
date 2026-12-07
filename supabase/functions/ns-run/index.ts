@@ -1,0 +1,253 @@
+import "jsr:@supabase/functions-js/edge-runtime.d.ts";
+import { createClient } from "npm:@supabase/supabase-js@2";
+
+// Success Circle nurture sequence: 5 emails over 7 days after the matchmaking (Day 0) email.
+// Called every 10 minutes by pg_cron (x-cron-secret header). Copy lives in .claude/skills/success-circle-nurture-sequence/SKILL.md.
+// mode: dry = writes nothing, reports who would be sent | live = sends from info@ to the student or parent.
+// Body {"test_all": true} sends every email variant to the owner only (safe in any mode).
+
+const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
+const APP_ID = Deno.env.get("BASE44_APP_ID") ?? "69d8c767f023bd93d843becd";
+const B44_KEY = Deno.env.get("BASE44_API_KEY");
+const MS_TENANT = Deno.env.get("MS_TENANT_ID");
+const MS_CLIENT = Deno.env.get("MS_CLIENT_ID");
+const MS_SECRET = Deno.env.get("MS_CLIENT_SECRET");
+const SB_URL = Deno.env.get("SUPABASE_URL")!;
+const SITE = "https://sustainable-scholars.org";
+const BOOK_URL = `${SITE}/book-call`;
+const LOGO_URL = `${SB_URL}/storage/v1/object/public/public-assets/Generated_chart__sustainable_scholars_final.png.png`;
+const ADDRESS = "Sustainable Scholars LLC, 2807 N Parham Rd, Ste 320 #7106, Henrico, VA 23294";
+const OFFSETS = [0, 1, 2, 4, 6, 7]; // days after Day 0 for emails 1..5 (index = step)
+
+const esc = (t: string) => String(t ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]!));
+const cap = (s: string) => (s ? s.charAt(0).toUpperCase() + s.slice(1) : s);
+
+async function b44List(entity: string, q: object, max = 2000): Promise<any[]> {
+  const out: any[] = [];
+  let cursor: string | null = null;
+  for (let page = 0; page < 30 && out.length < max; page++) {
+    const url = `https://app.base44.com/api/apps/${APP_ID}/entities/${entity}/v2/list?q=${encodeURIComponent(JSON.stringify(q))}&limit=100` + (cursor ? `&cursor=${encodeURIComponent(cursor)}` : "");
+    const res = await fetch(url, { headers: { Authorization: `Bearer ${B44_KEY}` } });
+    if (!res.ok) throw new Error(`Base44 ${entity} ${res.status}`);
+    const body = await res.json();
+    out.push(...(body.items ?? body.data ?? body.entities ?? []));
+    cursor = body.next_cursor ?? body.nextCursor ?? null;
+    if (!cursor) break;
+  }
+  return out;
+}
+
+// ---------- Email copy ----------
+type Ctx = { first: string; role: "student" | "parent"; track: "circle" | "general"; pick: any | null; token: string };
+
+const fmtDate = (d: string) => {
+  const t = Date.parse(d);
+  return Number.isNaN(t) ? "" : new Date(t).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
+};
+function pickBits(pick: any | null) {
+  if (!pick) return { name: "your #1 pick", inst: "", amount: "a real option worth a look", deadline: "Check its page for the current deadline.", url: SITE };
+  const a = String(pick.award_amount ?? "");
+  const future = pick.deadline && Date.parse(pick.deadline) > Date.now();
+  return {
+    name: pick.name, inst: pick.institution ?? "",
+    amount: /^Up to/i.test(a) ? `worth ${a.charAt(0).toLowerCase()}${a.slice(1)}` : "a real option worth a look",
+    deadline: future ? `The deadline is ${fmtDate(pick.deadline)}.` : "Check its page for the current deadline.",
+    url: pick.site_url ?? SITE,
+  };
+}
+
+const P = (t: string) => `<p style="margin:0 0 14px">${t}</p>`;
+const UL = (items: string[]) => `<ul style="margin:0 0 14px 20px;padding:0">${items.map((i) => `<li style="margin:0 0 6px">${i}</li>`).join("")}</ul>`;
+const OL = (items: string[]) => `<ol style="margin:0 0 14px 20px;padding:0">${items.map((i) => `<li style="margin:0 0 6px">${i}</li>`).join("")}</ol>`;
+const BTN = (label: string, url = BOOK_URL) => `<table role="presentation" cellspacing="0" cellpadding="0" style="margin:18px 0"><tr><td bgcolor="#1fcf5f" style="background:#1fcf5f;border-radius:6px"><a href="${url}" style="display:inline-block;padding:13px 28px;font-family:Arial,Helvetica,sans-serif;font-size:14px;font-weight:bold;color:#0b1b10;text-decoration:none">${esc(label)}</a></td></tr></table>`;
+const QUOTE = (t: string) => `<blockquote style="margin:0 0 14px;padding:10px 16px;border-left:3px solid #c4a266;background:#faf7f0;font-style:italic">${t}</blockquote>`;
+
+const STORY = (role: "student" | "parent") =>
+  P(`<b>One student's story.</b> Trinity H. is a student from Washington, D.C. who worked with Cameron in the Success Circle. She already has full ride offers from two HBCUs and is still waiting to hear from other schools she applied to. Here is how she describes the program:`) +
+  QUOTE(`“My favorite memory would be receiving my own tracker and college plan because for me I was losing track of everything and didn’t really have the time to research colleges/universities.”`) +
+  P(`That is one student’s experience, not a promise. Every student’s results depend on their own grades, schools and applications.`);
+
+const TIERS = `<table role="presentation" cellspacing="0" cellpadding="8" border="1" style="border-collapse:collapse;border:1px solid #d8d2c4;margin:0 0 14px;font-size:10.5pt;width:100%">
+<tr style="background:#f3efe4"><th align="left">Option</th><th align="left">What you get</th><th align="left">Choose this if</th><th align="left">You probably do not need this if</th></tr>
+<tr><td valign="top"><b>The Funded Scholar</b></td><td valign="top">A short list of merit scholarships you can actually win, a deadline tracker set up for you, and a monthly planning meeting.</td><td valign="top">You can do the applying yourself and want a clear list and plan.</td><td valign="top">You still need help choosing colleges or writing essays.</td></tr>
+<tr><td valign="top"><b>The Accepted Scholar</b></td><td valign="top">Everything above, plus a merit-based college list, essay coaching, scholarship stacking sessions and weekly coaching.</td><td valign="top">You want the college choice and the money handled together.</td><td valign="top">Your college list and essays are already finished.</td></tr>
+<tr><td valign="top"><b>The Career-Ready Scholar</b></td><td valign="top">Everything above, plus outreach to university admissions offices, network-building sessions, a 4-year plan and an internship roadmap.</td><td valign="top">You see college as a launch into a career, not only a way in.</td><td valign="top">You mainly need help paying for the first year.</td></tr></table>`;
+
+function build(step: number, c: Ctx): { subject: string; body: string } {
+  const f = esc(c.first);
+  const pb = pickBits(c.pick);
+  const pickLine = `<a href="${pb.url}" style="color:#1c2d4a">${esc(pb.name)}</a>${pb.inst ? ` at ${esc(pb.inst)}` : ""}`;
+  const under18 = P(`<i>Students under 18 need a parent or guardian’s approval before signing any agreement with us.</i>`);
+  const free1 = `Your first one-on-one with us is free.`;
+  const sig = `<p style="margin:0 0 4px">Cameron Cary<br />Sustainable Scholars</p>`;
+  void sig;
+
+  if (c.role === "student") {
+    switch (step) {
+      case 1: return { subject: `${c.first}, did you see your #1 pick?`, body:
+        P(`Hi ${f},`) + P(`If the price tag vanished tomorrow, which college would you pick?`) +
+        P(`We started Sustainable Scholars to connect high-achieving students with the academic and leadership scholarships that make that school possible. Our goal is to help students avoid $1 million in student debt through the Sustainable System.`) +
+        P(`Your top 3 sheet is a first look. ${pickLine} is ${pb.amount}. ${pb.deadline}`) +
+        P(`Hit reply with the school you would choose if cost were not a factor. Not sure yet? Tell us what you want in a college.`) };
+      case 2: return { subject: `Why we only picked 3 for you`, body:
+        P(`Hi ${f},`) + P(`A list of 100 scholarships is not help. You cannot tell which five are worth your time.`) +
+        P(`We pick the few that fit your grades, your state, and what you have actually done. Say you spent two years tutoring younger students. A leadership scholarship that asks how you helped others gives you a real story to tell. An award with a residency rule you do not meet should not take another minute.`) +
+        P(`Try this on one scholarship you saved: do we know it fits my eligibility, my experience, and my timeline? If one answer is missing, that is your next thing to check.`) + STORY("student") };
+      case 3: return { subject: `What we will tell you if the numbers do not work`, body:
+        P(`Hi ${f},`) + P(`Say you get into your first choice, and a gap is still there between your aid and what your family can pay. We will not tell you to count on a scholarship that has not come through.`) +
+        P(`That is what we mean when we say we ACT:`) +
+        UL([`<b>Authenticity:</b> we tell you when the numbers do not work yet.`, `<b>Communication:</b> we separate what is confirmed from what is still uncertain.`, `<b>Technique:</b> we turn the next decision into specific steps.`]) +
+        P(`Try it now. Pick one school on your list and write down one cost you know and one you still need to confirm.`) };
+      case 4:
+        if (c.track === "general") return { subject: `What we can do for you, and what we cannot`, body:
+          P(`Hi ${f},`) + P(`We want to be straight with you. Our paid advising options are built for students with a certain profile, and based on what you told us, they are probably not the right fit for you right now. We would rather say that than sell you something that will not move the needle.`) +
+          P(`Here is what we can do for free:`) +
+          UL([`You already have your top 3. Open each one and check the requirements and deadlines.`, `Search our database of more than 10,000 scholarships at <a href="${SITE}/all-scholarships" style="color:#1c2d4a">sustainable-scholars.org</a> and save the ones that fit.`, `Book a free one-on-one. We will tell you honestly what to focus on next, even if that does not involve us.`]) +
+          BTN("BOOK A FREE ONE-ON-ONE") };
+        return { subject: `How much help do you actually want?`, body:
+          P(`Hi ${f},`) + P(`Some students only need a clear list and a plan, and can do the work themselves. Others want someone beside them for every school, scholarship and deadline. Those are different needs and should not cost the same.`) +
+          P(`The Success Circle has three paid advisory options, plus access to the Sustainable Scholars platform:`) + TIERS +
+          P(`Fees and terms are covered on your call and put in writing before you sign anything. ${free1} If someone else is helping pay, forward them this email.`) + STORY("student") + under18 + BTN("BOOK YOUR FREE ONE-ON-ONE") };
+      default: return { subject: `Your next step, ${c.first}`, body:
+        P(`Hi ${f},`) + P(`You have already done step one: you told us where you are starting. Here is how we use it.`) +
+        OL([`<b>We talk with you.</b> In a one-on-one we cover your goals, your timeline and your biggest college funding question. ${free1} A parent or guardian is welcome.`, `<b>We research what fits.</b> If we work together, we look at university scholarship programs, eligibility and deadlines, within the package you choose.`, `<b>We plan past the acceptance letter.</b> The Sustainable System connects your funding decisions to a four-year roadmap: staying on track academically, building your network, working through setbacks, and preparing for what comes after graduation.`]) +
+        BTN("BOOK YOUR FREE ONE-ON-ONE") + P(`Bring the one question you most want answered. You do not need to have the rest figured out.`) + under18 };
+    }
+  }
+
+  // parent
+  switch (step) {
+    case 1: return { subject: `What would make your student's first choice affordable?`, body:
+      P(`Hello ${f},`) + P(`Your student is working to get into college. You are working out how to pay for it.`) +
+      P(`Our mission is to connect high-achieving students with academic and leadership scholarships, and our goal is to help students avoid $1 million in student debt through the Sustainable System. For your family, that starts with which colleges are within reach, which scholarships are worth pursuing, and what costs would still be yours.`) +
+      P(`Reply with the one college cost question your family most wants answered.`) };
+    case 2: return { subject: `What makes a scholarship worth your student's time?`, body:
+      P(`Hello ${f},`) + P(`A scholarship can sound perfect and still be a poor use of time. For example, your student may meet an award’s academic rules while the award needs a separate application.`) +
+      P(`Pick one college on your student’s list together and check whether its merit scholarships have a separate application or deadline.`) + STORY("parent") };
+    case 3: return { subject: `What we tell you when the funding is not there yet`, body:
+      P(`Hello ${f},`) + P(`If your student’s favorite college still leaves a gap after confirmed aid, we will say so. That is how we ACT:`) +
+      UL([`<b>Authenticity:</b> we do not treat a possible award as money you can count on.`, `<b>Communication:</b> what is confirmed, what is pending, who does what.`, `<b>Technique:</b> we help your student compare options and take the next step.`]) +
+      P(`Try this question together: which costs and awards are confirmed, and which are we still waiting on?`) };
+    case 4:
+      if (c.track === "general") return { subject: `What we can do for your family, and what we cannot`, body:
+        P(`Hello ${f},`) + P(`We want to be transparent. Our paid advising options are built for students with a certain profile, and based on your student’s answers they are probably not the right fit right now. We would rather tell you that than take your money.`) +
+        P(`What we can do for free:`) +
+        UL([`Your student already has a top 3 list with requirements and deadlines.`, `Our database of more than 10,000 scholarships is searchable at <a href="${SITE}/all-scholarships" style="color:#1c2d4a">sustainable-scholars.org</a>.`, `A free one-on-one where we tell you honestly what to focus on next.`]) +
+        BTN("BOOK A FREE FAMILY ONE-ON-ONE") };
+      return { subject: `What are families paying for in the Success Circle?`, body:
+        P(`Hello ${f},`) + P(`Before paying for scholarship advising, you should be able to answer three questions: what will the team handle, what will our student handle, and what does it cost? Here is where each option starts and stops:`) + TIERS +
+        P(`Exact fees and terms, including how long platform access lasts, are covered on a call and put in writing before anything is signed. ${free1} Students under 18 need a parent or guardian’s approval before signing any agreement with us.`) + STORY("parent") +
+        BTN("BOOK A FREE FAMILY ONE-ON-ONE") };
+    default: return { subject: `Bring your student and one funding question`, body:
+      P(`Hello ${f},`) + P(`The Matchmaking Forum gives us a starting point. The one-on-one tells us what your student wants and what your family needs to know before deciding how much support makes sense. ${free1} We would like your student on the call so we hear their priorities directly.`) +
+      BTN("BOOK A FREE FAMILY ONE-ON-ONE") + P(`Bring the question that would make your next college decision easier.`) +
+      P(`<i>Students under 18 need a parent or guardian’s approval before signing any agreement with us.</i>`) };
+  }
+}
+
+function wrap(body: string, token: string) {
+  const unsub = `${SB_URL}/functions/v1/ns-unsub?t=${token}`;
+  return `<div style="font-family:Georgia,'Times New Roman',serif;font-size:11pt;color:#000;line-height:1.5;max-width:640px">${body}
+<p style="margin:0 0 6px">Best regards,</p>
+<table role="presentation" cellspacing="0" cellpadding="0" style="margin:0"><tr><td style="vertical-align:middle;padding-right:14px"><img src="${LOGO_URL}" width="90" alt="Sustainable Scholars" style="display:block;border:0;width:90px;height:auto" /></td><td style="vertical-align:middle;font-family:Georgia,'Times New Roman',serif;font-size:11pt;line-height:1.4"><b>Cameron Cary</b><br />Sustainable Scholars Founder<br /><a href="${SITE}" style="color:#1c2d4a">sustainable-scholars.org</a></td></tr></table>
+<hr style="border:none;border-top:1px solid #ddd;margin:22px 0 10px" />
+<p style="margin:0 0 8px;font-family:Arial,Helvetica,sans-serif;font-size:9pt;color:#666">${esc(ADDRESS)}<br />You are receiving this because you completed our Matchmaking Form. A debt-free degree is our goal, not a guarantee.</p>
+<table role="presentation" cellspacing="0" cellpadding="0"><tr><td bgcolor="#eeeeee" style="background:#eeeeee;border-radius:4px"><a href="${unsub}" style="display:inline-block;padding:7px 16px;font-family:Arial,Helvetica,sans-serif;font-size:9pt;color:#444;text-decoration:none">Unsubscribe</a></td></tr></table></div>`;
+}
+
+// ---------- Microsoft Graph (same app-only sender as matchmaking) ----------
+async function sendMail(from: string, to: string, subject: string, html: string) {
+  const tokenRes = await fetch(`https://login.microsoftonline.com/${MS_TENANT}/oauth2/v2.0/token`, {
+    method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body: new URLSearchParams({ client_id: MS_CLIENT!, client_secret: MS_SECRET!, scope: "https://graph.microsoft.com/.default", grant_type: "client_credentials" }),
+  });
+  const tok = await tokenRes.json().catch(() => ({}));
+  if (!tokenRes.ok || !tok.access_token) throw new Error(`Microsoft token ${tokenRes.status}`);
+  const res = await fetch(`https://graph.microsoft.com/v1.0/users/${encodeURIComponent(from)}/sendMail`, {
+    method: "POST", headers: { Authorization: `Bearer ${tok.access_token}`, "Content-Type": "application/json" },
+    body: JSON.stringify({ message: { subject, body: { contentType: "HTML", content: html }, toRecipients: [{ emailAddress: { address: to } }] }, saveToSentItems: true }),
+  });
+  if (res.status !== 202) throw new Error(`Graph sendMail ${res.status}: ${(await res.text()).slice(0, 200)}`);
+}
+
+const etHour = () => Number(new Intl.DateTimeFormat("en-US", { hour: "numeric", hour12: false, timeZone: "America/New_York" }).format(new Date())) % 24;
+
+Deno.serve(async (req) => {
+  const { data: s } = await db.from("ns_settings").select("*").eq("id", 1).single();
+  if (!s || req.headers.get("x-cron-secret") !== s.cron_secret) return new Response("forbidden", { status: 403 });
+  if (!s.enabled) return new Response(JSON.stringify({ skipped: "disabled" }));
+  const body = await req.json().catch(() => ({}));
+
+  // Owner-only preview of every variant.
+  if (body.test_all) {
+    const pick = { name: "Sample Merit Scholarship", institution: "Sample University", award_amount: "Up to $25,000 per year", deadline: new Date(Date.now() + 20 * 86400000).toISOString().slice(0, 10), site_url: SITE };
+    const sent: string[] = [];
+    const variants: Array<[number, "student" | "parent", "circle" | "general"]> = [];
+    for (const role of ["student", "parent"] as const) for (let st = 1; st <= 5; st++) variants.push([st, role, "circle"]);
+    variants.push([4, "student", "general"], [4, "parent", "general"]);
+    for (const [st, role, track] of variants) {
+      const m = build(st, { first: "Alex", role, track, pick, token: "00000000-0000-0000-0000-000000000000" });
+      await sendMail(s.from_email, s.owner_email, `[TEST ${role} ${track} #${st}] ${m.subject}`, wrap(m.body, "00000000-0000-0000-0000-000000000000"));
+      sent.push(`${role}/${track}/${st}`);
+    }
+    return new Response(JSON.stringify({ sent_to: s.owner_email, sent }));
+  }
+
+  const counts = { enrolled: 0, exited: 0, sent: 0, failed: 0, would_send: 0 };
+  const preview: any[] = [];
+
+  // 1) Enroll people whose Day 0 email went out after enroll_after.
+  const { data: day0 } = await db.from("mm_matchmaking").select("intake_id,email,first_name,track,top3,updated_at").eq("status", "sent").gte("updated_at", s.enroll_after);
+  const { data: existing } = await db.from("ns_enrollments").select("email");
+  const have = new Set((existing ?? []).map((r: any) => r.email));
+  const fresh = (day0 ?? []).filter((r: any) => r.email && !have.has(String(r.email).toLowerCase()) && !/@example\.com$/i.test(r.email));
+  if (fresh.length && B44_KEY) {
+    let roles = new Map<string, string>();
+    try { roles = new Map((await b44List("IntakeForm", { completed: true })).map((i: any) => [i.id, i.completed_by])); } catch (_) { /* default to student */ }
+    for (const r of fresh) {
+      const role = roles.get(r.intake_id) === "parent" ? "parent" : "student";
+      if (s.mode === "dry") { preview.push({ enroll: r.email, role, track: r.track }); counts.enrolled++; continue; }
+      const { error } = await db.from("ns_enrollments").insert({ email: String(r.email).toLowerCase(), first_name: r.first_name, role, track: r.track === "circle" ? "circle" : "general", intake_id: r.intake_id, day0_at: r.updated_at, top3: r.top3 });
+      if (!error) counts.enrolled++;
+    }
+  }
+
+  // 2) Exit checks and sends.
+  const { data: active } = await db.from("ns_enrollments").select("*").eq("status", "active");
+  const { data: unsubs } = await db.from("ns_unsubs").select("email");
+  const { data: opt } = await db.from("mr_opt_outs").select("email");
+  const stopped = new Set([...(unsubs ?? []), ...(opt ?? [])].map((r: any) => String(r.email).toLowerCase()));
+  const { data: meetings } = await db.from("mr_meetings").select("client_email,status").in("status", ["confirmed", "completed"]);
+  const booked = new Set((meetings ?? []).map((r: any) => String(r.client_email ?? "").toLowerCase()));
+
+  const hour = etHour();
+  const sendWindow = hour >= 8 && hour < 20;
+  for (const e of active ?? []) {
+    const exit = stopped.has(e.email) ? ["unsubscribed", "unsubscribed"] : booked.has(e.email) ? ["booked", "booked a call"] : null;
+    if (exit) {
+      counts.exited++;
+      if (s.mode !== "dry") await db.from("ns_enrollments").update({ status: exit[0], exit_reason: exit[1], updated_at: new Date().toISOString() }).eq("id", e.id);
+      else preview.push({ exit: e.email, reason: exit[1] });
+      continue;
+    }
+    const step = e.step_sent + 1;
+    if (step > 5) { if (s.mode !== "dry") await db.from("ns_enrollments").update({ status: "done", updated_at: new Date().toISOString() }).eq("id", e.id); continue; }
+    const dueAt = new Date(e.day0_at).getTime() + OFFSETS[step] * 86400000;
+    const gapOk = !e.last_sent_at || Date.now() - new Date(e.last_sent_at).getTime() > 20 * 3600000;
+    if (Date.now() < dueAt || !gapOk || !sendWindow) continue;
+    if (counts.sent + counts.would_send >= s.max_per_run) break;
+    const m = build(step, { first: cap(e.first_name || "there"), role: e.role, track: e.track, pick: Array.isArray(e.top3) ? e.top3[0] : null, token: e.unsub_token });
+    if (s.mode === "dry") { preview.push({ would_send: e.email, step, role: e.role, track: e.track, subject: m.subject }); counts.would_send++; continue; }
+    try {
+      await sendMail(s.from_email, e.email, m.subject, wrap(m.body, e.unsub_token));
+      const now = new Date().toISOString();
+      await db.from("ns_enrollments").update({ step_sent: step, last_sent_at: now, status: step >= 5 ? "done" : "active", updated_at: now }).eq("id", e.id);
+      await db.from("ns_sends").insert({ email: e.email, step, status: "sent" });
+      counts.sent++;
+    } catch (err) {
+      await db.from("ns_sends").insert({ email: e.email, step, status: "failed", error: String((err as Error).message).slice(0, 300) });
+      counts.failed++;
+    }
+  }
+  return new Response(JSON.stringify({ mode: s.mode, counts, preview }, null, 2), { headers: { "Content-Type": "application/json" } });
+});
