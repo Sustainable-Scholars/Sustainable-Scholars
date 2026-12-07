@@ -63,15 +63,19 @@ const BTN = (label: string, url = BOOK_URL) => `<table role="presentation" cells
 const QUOTE = (t: string) => `<blockquote style="margin:0 0 14px;padding:10px 16px;border-left:3px solid #c4a266;background:#faf7f0;font-style:italic">${t}</blockquote>`;
 
 const STORY = (role: "student" | "parent") =>
-  P(`<b>One student's story.</b> Trinity H. is a student from Washington, D.C. who worked with Cameron in the Success Circle. She already has full ride offers from two HBCUs and is still waiting to hear from other schools she applied to. Here is how she describes the program:`) +
+  P(`<b>Trinity’s Testimony:</b> As a first-generation high school student from Washington, D.C., she always dreamed of making it out of the city to pursue her dream of becoming a Veterinary Specialist. She reached out to Sustainable Scholars and got connected with our team to walk her through the process of landing her first college offer.`) +
+  P(`After 8 weeks of our one-on-one coaching and training sessions, she’s secured <b style="color:#b03a2e">2 full ride offers</b> to pre-vet programs that aligned with her goals of graduating debt free! Here is how she describes the program:`) +
   QUOTE(`“My favorite memory would be receiving my own tracker and college plan because for me I was losing track of everything and didn’t really have the time to research colleges/universities.”`) +
-  P(`That is one student’s experience, not a promise. Every student’s results depend on their own grades, schools and applications.`);
+  (role === "student"
+    ? P(`The best part is this success story could be <b>YOU</b>! If you are ready to filter through the clutter of scholarships to find the path to securing your debt free degree, click the link below to book your call with our team:`)
+    : P(`The best part is this success story could be <b>your student’s</b>! If you are ready to find the path to securing your family’s debt free degree, click the link below to book a call with our team:`));
 
-const TIERS = `<table role="presentation" cellspacing="0" cellpadding="8" border="1" style="border-collapse:collapse;border:1px solid #d8d2c4;margin:0 0 14px;font-size:10.5pt;width:100%">
-<tr style="background:#f3efe4"><th align="left">Option</th><th align="left">What you get</th><th align="left">Choose this if</th><th align="left">You probably do not need this if</th></tr>
-<tr><td valign="top"><b>The Funded Scholar</b></td><td valign="top">A short list of merit scholarships you can actually win, a deadline tracker set up for you, and a monthly planning meeting.</td><td valign="top">You can do the applying yourself and want a clear list and plan.</td><td valign="top">You still need help choosing colleges or writing essays.</td></tr>
-<tr><td valign="top"><b>The Accepted Scholar</b></td><td valign="top">Everything above, plus a merit-based college list, essay coaching, scholarship stacking sessions and weekly coaching.</td><td valign="top">You want the college choice and the money handled together.</td><td valign="top">Your college list and essays are already finished.</td></tr>
-<tr><td valign="top"><b>The Career-Ready Scholar</b></td><td valign="top">Everything above, plus outreach to university admissions offices, network-building sessions, a 4-year plan and an internship roadmap.</td><td valign="top">You see college as a launch into a career, not only a way in.</td><td valign="top">You mainly need help paying for the first year.</td></tr></table>`;
+const NAME = (a: string, b: string) => `<td valign="top" width="130" style="white-space:nowrap;padding:8px"><b>${a}<br />${b}</b></td>`;
+const TIERS = `<table role="presentation" cellspacing="0" cellpadding="8" border="1" style="border-collapse:collapse;border:1px solid #d8d2c4;margin:0 0 16px;font-size:10.5pt;width:100%">
+<tr style="background:#f3efe4"><th align="left" width="130" style="white-space:nowrap">Option</th><th align="left">What you get</th><th align="left">Choose this if</th><th align="left">You probably don’t need this if</th></tr>
+<tr>${NAME("The Funded", "Scholar")}<td valign="top">A list of merit scholarships you can already win, a deadline tracker set up for you, and a monthly planning meeting.</td><td valign="top">You can do the applying yourself and want a clear list and plan.</td><td valign="top">You still need help choosing colleges or writing essays.</td></tr>
+<tr>${NAME("The Accepted", "Scholar")}<td valign="top">Everything in the Funded Scholar, plus a merit-based college list, essay coaching, scholarship stacking sessions and bi-weekly coaching.</td><td valign="top">You want the college choice and the money handled together.</td><td valign="top">Your college list and essays are already finished.</td></tr>
+<tr>${NAME("The Career-Ready", "Scholar")}<td valign="top">Everything in the Funded Scholar and Accepted Scholar, plus outreach to university admissions offices, network-building sessions, a 4-year plan with internship roadmaps.</td><td valign="top">You see college as a launch into a career, not only a way in.</td><td valign="top">You mainly need help paying for the first year.</td></tr></table>`;
 
 function build(step: number, c: Ctx): { subject: string; body: string } {
   const f = esc(c.first);
@@ -79,69 +83,77 @@ function build(step: number, c: Ctx): { subject: string; body: string } {
   const pickLine = `<a href="${pb.url}" style="color:#1c2d4a">${esc(pb.name)}</a>${pb.inst ? ` at ${esc(pb.inst)}` : ""}`;
   const under18 = P(`<i>Students under 18 need a parent or guardian’s approval before signing any agreement with us.</i>`);
   const free1 = `Your first one-on-one with us is free.`;
-  const sig = `<p style="margin:0 0 4px">Cameron Cary<br />Sustainable Scholars</p>`;
-  void sig;
+  const B = BTN("BOOK CALL"); // every email ends with the green Book Call button
 
   if (c.role === "student") {
     switch (step) {
       case 1: return { subject: `${c.first}, did you see your #1 pick?`, body:
         P(`Hi ${f},`) + P(`If the price tag vanished tomorrow, which college would you pick?`) +
-        P(`We started Sustainable Scholars to connect high-achieving students with the academic and leadership scholarships that make that school possible. Our goal is to help students avoid $1 million in student debt through the Sustainable System.`) +
-        P(`Your top 3 sheet is a first look. ${pickLine} is ${pb.amount}. ${pb.deadline}`) +
-        P(`Hit reply with the school you would choose if cost were not a factor. Not sure yet? Tell us what you want in a college.`) };
+        P(`We started Sustainable Scholars to connect high-achieving students with the academic and leadership scholarships that make college graduation possible!`) +
+        P(`Our goal this year is to <b>eliminate $1 million</b> in student debt with the Sustainable System.`) +
+        P(`Reviewing your top 3 sheet is the first step. ${pickLine} is ${pb.amount}. ${pb.deadline}`) +
+        P(`If you would like to be a part of this $1 million journey to lock in your debt free degree, click the link below to book your first call with our team!`) + B };
       case 2: return { subject: `Why we only picked 3 for you`, body:
-        P(`Hi ${f},`) + P(`A list of 100 scholarships is not help. You cannot tell which five are worth your time.`) +
-        P(`We pick the few that fit your grades, your state, and what you have actually done. Say you spent two years tutoring younger students. A leadership scholarship that asks how you helped others gives you a real story to tell. An award with a residency rule you do not meet should not take another minute.`) +
-        P(`Try this on one scholarship you saved: do we know it fits my eligibility, my experience, and my timeline? If one answer is missing, that is your next thing to check.`) + STORY("student") };
+        P(`Hi ${f},`) + P(`A list of 1,000 random scholarships is not help.`) +
+        P(`With Sustainable Scholars we pick the few that fit your grades, your state, and who you are becoming. Say you spent two years tutoring younger students. A leadership scholarship that asks how you helped others gives you a real story to tell.`) +
+        P(`Try this on a scholarship you have saved:`) +
+        UL([`Does it fit my eligibility?`, `Does it match my experience?`, `Does the program align with my vision?`]) + STORY("student") + B };
       case 3: return { subject: `What we will tell you if the numbers do not work`, body:
-        P(`Hi ${f},`) + P(`Say you get into your first choice, and a gap is still there between your aid and what your family can pay. We will not tell you to count on a scholarship that has not come through.`) +
-        P(`That is what we mean when we say we ACT:`) +
-        UL([`<b>Authenticity:</b> we tell you when the numbers do not work yet.`, `<b>Communication:</b> we separate what is confirmed from what is still uncertain.`, `<b>Technique:</b> we turn the next decision into specific steps.`]) +
-        P(`Try it now. Pick one school on your list and write down one cost you know and one you still need to confirm.`) };
+        P(`Hi ${f},`) + P(`Here at Sustainable Scholars, at our core we value how we A.C.T. as we guide you through your scholarship journey.`) +
+        P(`But we aren’t talking about Hollywood acting, we are talking about:`) +
+        UL([`<b>Authenticity:</b> we work with you directly to highlight the best parts of your unique identity`, `<b>Communication:</b> we empower you to clearly communicate your dreams and aspirations`, `<b>Technique:</b> we share the tools and winning strategies that unlock new ways of thinking`]) +
+        P(`Now it’s your turn! If you are ready to A.C.T. with intentionality and take the next step to securing your debt-free degree, then click the link below to schedule your first meeting!`) + B };
       case 4:
         if (c.track === "general") return { subject: `What we can do for you, and what we cannot`, body:
-          P(`Hi ${f},`) + P(`We want to be straight with you. Our paid advising options are built for students with a certain profile, and based on what you told us, they are probably not the right fit for you right now. We would rather say that than sell you something that will not move the needle.`) +
+          P(`Hi ${f},`) + P(`We want to be straight with you.`) +
+          P(`Our paid advising options are built for students with a certain profile, and based on what you told us, they are probably not the right fit for you right now. We would rather say that than sell you something that will not move the needle.`) +
           P(`Here is what we can do for free:`) +
-          UL([`You already have your top 3. Open each one and check the requirements and deadlines.`, `Search our database of more than 10,000 scholarships at <a href="${SITE}/all-scholarships" style="color:#1c2d4a">sustainable-scholars.org</a> and save the ones that fit.`, `Book a free one-on-one. We will tell you honestly what to focus on next, even if that does not involve us.`]) +
-          BTN("BOOK A FREE ONE-ON-ONE") };
+          UL([`You already have your top 3. Open each one and check the requirements and deadlines.`, `Search our database of more than 10,000 scholarships at <a href="${SITE}/all-scholarships" style="color:#1c2d4a">sustainable-scholars.org</a> and save the ones that fit.`, `Book a free one-on-one. We will tell you honestly what to focus on next, even if that doesn’t require payment.`]) + B };
         return { subject: `How much help do you actually want?`, body:
           P(`Hi ${f},`) + P(`Some students only need a clear list and a plan, and can do the work themselves. Others want someone beside them for every school, scholarship and deadline. Those are different needs and should not cost the same.`) +
           P(`The Success Circle has three paid advisory options, plus access to the Sustainable Scholars platform:`) + TIERS +
-          P(`Fees and terms are covered on your call and put in writing before you sign anything. ${free1} If someone else is helping pay, forward them this email.`) + STORY("student") + under18 + BTN("BOOK YOUR FREE ONE-ON-ONE") };
+          P(`Fees and terms are covered on your call and put in writing before you sign anything. ${free1} If someone else is helping pay, forward them this email.`) + under18 + B };
       default: return { subject: `Your next step, ${c.first}`, body:
         P(`Hi ${f},`) + P(`You have already done step one: you told us where you are starting. Here is how we use it.`) +
-        OL([`<b>We talk with you.</b> In a one-on-one we cover your goals, your timeline and your biggest college funding question. ${free1} A parent or guardian is welcome.`, `<b>We research what fits.</b> If we work together, we look at university scholarship programs, eligibility and deadlines, within the package you choose.`, `<b>We plan past the acceptance letter.</b> The Sustainable System connects your funding decisions to a four-year roadmap: staying on track academically, building your network, working through setbacks, and preparing for what comes after graduation.`]) +
-        BTN("BOOK YOUR FREE ONE-ON-ONE") + P(`Bring the one question you most want answered. You do not need to have the rest figured out.`) + under18 };
+        OL([`<b>We talk with you.</b> In our first one-on-one we cover your goals, your timeline, and your biggest college funding question. ${free1} A parent or guardian is welcome.`, `<b>We research what fits.</b> If we work together, we look at university scholarship programs, eligibility, and deadlines, within the package you choose.`, `<b>We plan past the acceptance letter.</b> The Sustainable System connects your funding decisions to a four-year roadmap: staying on track academically, building your network, working through setbacks, and preparing for what comes after graduation.`]) +
+        P(`Bring the one question you most want answered. You do not need to have the rest figured out.`) + under18 + B };
     }
   }
 
   // parent
   switch (step) {
     case 1: return { subject: `What would make your student's first choice affordable?`, body:
-      P(`Hello ${f},`) + P(`Your student is working to get into college. You are working out how to pay for it.`) +
-      P(`Our mission is to connect high-achieving students with academic and leadership scholarships, and our goal is to help students avoid $1 million in student debt through the Sustainable System. For your family, that starts with which colleges are within reach, which scholarships are worth pursuing, and what costs would still be yours.`) +
-      P(`Reply with the one college cost question your family most wants answered.`) };
+      P(`Hello ${f},`) + P(`Your student is working to get into college, and you are working out <b>how to pay for it</b>.`) +
+      P(`Our mission is to connect high-achieving students with academic and leadership scholarships, and our goal is to eliminate $1 million in student debt through the Sustainable System.`) +
+      P(`For your family, that starts with which colleges are within reach, which scholarships are worth pursuing, and what costs would still be yours.`) +
+      P(`Figuring out how to pay for college should be a full-time job alone, so tag us in when you are ready for guidance!`) + B };
     case 2: return { subject: `What makes a scholarship worth your student's time?`, body:
       P(`Hello ${f},`) + P(`A scholarship can sound perfect and still be a poor use of time. For example, your student may meet an award’s academic rules while the award needs a separate application.`) +
-      P(`Pick one college on your student’s list together and check whether its merit scholarships have a separate application or deadline.`) + STORY("parent") };
+      P(`Pick one college on your student’s list together and check whether its merit scholarships have a separate application or deadline.`) + STORY("parent") + B };
     case 3: return { subject: `What we tell you when the funding is not there yet`, body:
-      P(`Hello ${f},`) + P(`If your student’s favorite college still leaves a gap after confirmed aid, we will say so. That is how we ACT:`) +
-      UL([`<b>Authenticity:</b> we do not treat a possible award as money you can count on.`, `<b>Communication:</b> what is confirmed, what is pending, who does what.`, `<b>Technique:</b> we help your student compare options and take the next step.`]) +
-      P(`Try this question together: which costs and awards are confirmed, and which are we still waiting on?`) };
+      P(`Hello ${f},`) + P(`Here at Sustainable Scholars, at our core we value how we A.C.T. as we guide your student through their scholarship journey.`) +
+      P(`But we aren’t talking about Hollywood acting, we are talking about:`) +
+      UL([`<b>Authenticity:</b> we work with your student to highlight the best parts of their unique identity`, `<b>Communication:</b> we empower your student to clearly communicate their dreams and aspirations`, `<b>Technique:</b> we share the tools and winning strategies that unlock new ways of thinking`]) +
+      P(`Now it’s your turn! If you are ready to A.C.T. with intentionality and take the next step to securing your family’s debt-free degree, then click the link below to schedule your first meeting!`) + B };
     case 4:
       if (c.track === "general") return { subject: `What we can do for your family, and what we cannot`, body:
-        P(`Hello ${f},`) + P(`We want to be transparent. Our paid advising options are built for students with a certain profile, and based on your student’s answers they are probably not the right fit right now. We would rather tell you that than take your money.`) +
+        P(`Hello ${f},`) + P(`We want to be transparent.`) +
+        P(`Our paid advising options are built for students with a certain profile, and based on your student’s answers they are probably not the right fit right now.`) +
+        P(`We would rather tell you that than take your money.`) +
         P(`What we can do for free:`) +
-        UL([`Your student already has a top 3 list with requirements and deadlines.`, `Our database of more than 10,000 scholarships is searchable at <a href="${SITE}/all-scholarships" style="color:#1c2d4a">sustainable-scholars.org</a>.`, `A free one-on-one where we tell you honestly what to focus on next.`]) +
-        BTN("BOOK A FREE FAMILY ONE-ON-ONE") };
+        UL([`Your student already has a top 3 list with requirements and deadlines.`, `Our database of more than 10,000 scholarships is searchable at <a href="${SITE}/all-scholarships" style="color:#1c2d4a">sustainable-scholars.org</a>.`, `A free one-on-one where we tell you honestly what to focus on next.`]) + B };
       return { subject: `What are families paying for in the Success Circle?`, body:
-        P(`Hello ${f},`) + P(`Before paying for scholarship advising, you should be able to answer three questions: what will the team handle, what will our student handle, and what does it cost? Here is where each option starts and stops:`) + TIERS +
-        P(`Exact fees and terms, including how long platform access lasts, are covered on a call and put in writing before anything is signed. ${free1} Students under 18 need a parent or guardian’s approval before signing any agreement with us.`) + STORY("parent") +
-        BTN("BOOK A FREE FAMILY ONE-ON-ONE") };
+        P(`Hello ${f},`) + P(`Before paying for scholarship advising, you should be able to answer three questions:`) +
+        OL([`What will the team handle?`, `What will your student handle?`, `What is the value that we get from this decision?`]) +
+        P(`Here’s the Breakdown:`) + TIERS +
+        P(`Exact fees and terms, including how long platform access lasts, are covered on a call and put in writing before anything is signed. ${free1}`) +
+        STORY("parent") + under18 + B };
     default: return { subject: `Bring your student and one funding question`, body:
-      P(`Hello ${f},`) + P(`The Matchmaking Forum gives us a starting point. The one-on-one tells us what your student wants and what your family needs to know before deciding how much support makes sense. ${free1} We would like your student on the call so we hear their priorities directly.`) +
-      BTN("BOOK A FREE FAMILY ONE-ON-ONE") + P(`Bring the question that would make your next college decision easier.`) +
-      P(`<i>Students under 18 need a parent or guardian’s approval before signing any agreement with us.</i>`) };
+      P(`Hello ${f},`) + P(`The Matchmaking Forum gives us a starting point.`) +
+      P(`The one-on-one tells us what your student wants and what your family needs to know before deciding how much support makes sense.`) +
+      P(`We would like your student on the call, so we hear their priorities directly.`) +
+      P(`${free1} So what could you lose by taking a chance to explore new avenues to a debt free degree?`) + B +
+      P(`P.S. Bring the question that would make your next college decision easier!`) + under18 };
   }
 }
 
@@ -187,7 +199,7 @@ Deno.serve(async (req) => {
     variants.push([4, "student", "general"], [4, "parent", "general"]);
     for (const [st, role, track] of variants) {
       const m = build(st, { first: "Alex", role, track, pick, token: "00000000-0000-0000-0000-000000000000" });
-      await sendMail(s.from_email, s.owner_email, `[TEST ${role} ${track} #${st}] ${m.subject}`, wrap(m.body, "00000000-0000-0000-0000-000000000000"));
+      await sendMail(s.from_email, s.owner_email, `[TEST v2 ${role} ${track} #${st}] ${m.subject}`, wrap(m.body, "00000000-0000-0000-0000-000000000000"));
       sent.push(`${role}/${track}/${st}`);
     }
     return new Response(JSON.stringify({ sent_to: s.owner_email, sent }));
