@@ -77,6 +77,7 @@ const TIERS = `<table role="presentation" cellspacing="0" cellpadding="8" border
 <tr>${NAME("The Accepted", "Scholar")}<td valign="top">Everything in the Funded Scholar, plus a merit-based college list, essay coaching, scholarship stacking sessions and bi-weekly coaching.</td><td valign="top">You want the college choice and the money handled together.</td><td valign="top">Your college list and essays are already finished.</td></tr>
 <tr>${NAME("The Career-Ready", "Scholar")}<td valign="top">Everything in the Funded Scholar and Accepted Scholar, plus outreach to university admissions offices, network-building sessions, a 4-year plan with internship roadmaps.</td><td valign="top">You see college as a launch into a career, not only a way in.</td><td valign="top">You mainly need help paying for the first year.</td></tr></table>`;
 const PRICES = P(`<b>Pricing:</b>`) + UL([`<b>The Funded Scholar:</b> $297`, `<b>The Accepted Scholar:</b> $897`, `<b>The Career-Ready Scholar:</b> $1,497`]);
+const GUAR = (role: "student" | "parent") => P(`<b>Our guarantee:</b> a 10x return in scholarships secured for ${role === "student" ? "you" : "your student"}, or we will refund you all of your money.`);
 
 function build(step: number, c: Ctx): { subject: string; body: string } {
   const f = esc(c.first);
@@ -109,7 +110,7 @@ function build(step: number, c: Ctx): { subject: string; body: string } {
           UL([`You already have your top 3. Open each one and check the requirements and deadlines.`, `Search our database of more than 10,000 scholarships at <a href="${SITE}/all-scholarships" style="color:#1c2d4a">sustainable-scholars.org</a> and save the ones that fit.`, `Book a free one-on-one. We will tell you honestly what to focus on next, even if that doesn’t require payment.`]) + B };
         return { subject: `How much help do you actually want?`, body:
           P(`Hi ${f},`) + P(`Some students only need a clear list and a plan, and can do the work themselves. Others want someone beside them for every school, scholarship and deadline. Those are different needs and should not cost the same.`) +
-          P(`The Success Circle has three paid advisory options, plus access to the Sustainable Scholars platform:`) + TIERS + PRICES +
+          P(`The Success Circle has three paid advisory options, plus access to the Sustainable Scholars platform:`) + TIERS + PRICES + GUAR("student") +
           P(`Terms are covered on your call and put in writing before you sign anything. ${free1} If someone else is helping pay, forward them this email.`) + under18 + B };
       default: return { subject: `Your next step, ${c.first}`, body:
         P(`Hi ${f},`) + P(`You have already done step one: you told us where you are starting. Here is how we use it.`) +
@@ -143,7 +144,7 @@ function build(step: number, c: Ctx): { subject: string; body: string } {
       return { subject: `What are families paying for in the Success Circle?`, body:
         P(`Hello ${f},`) + P(`Before paying for scholarship advising, you should be able to answer three questions:`) +
         OL([`What will the team handle?`, `What will your student handle?`, `What is the value that we get from this decision?`]) +
-        P(`Here’s the Breakdown:`) + TIERS + PRICES +
+        P(`Here’s the Breakdown:`) + TIERS + PRICES + GUAR("parent") +
         P(`Exact terms, including how long platform access lasts, are covered on a call and put in writing before anything is signed. ${free1}`) +
         STORY("parent") + under18 + B };
     default: return { subject: `Bring your student and one funding question`, body:
@@ -199,7 +200,7 @@ Deno.serve(async (req) => {
     if (only) { for (let i = variants.length - 1; i >= 0; i--) if (variants[i][0] !== only) variants.splice(i, 1); }
     for (const [st, role, track] of variants) {
       const m = build(st, { first: "Alex", role, track, pick, token: "00000000-0000-0000-0000-000000000000" });
-      await sendMail(s.from_email, s.owner_email, `[TEST v9 ${role} ${track} #${st}] ${m.subject}`, wrap(m.body, "00000000-0000-0000-0000-000000000000"));
+      await sendMail(s.from_email, s.owner_email, `[TEST v10 ${role} ${track} #${st}] ${m.subject}`, wrap(m.body, "00000000-0000-0000-0000-000000000000"));
       sent.push(`${role}/${track}/${st}`);
     }
     return new Response(JSON.stringify({ sent_to: s.owner_email, sent }));
