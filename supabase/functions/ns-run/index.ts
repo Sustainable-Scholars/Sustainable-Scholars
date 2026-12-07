@@ -94,7 +94,7 @@ function build(step: number, c: Ctx): { subject: string; body: string } {
         P(`Reviewing your top 3 sheet is the first step. ${pickLine} is ${pb.amount}. ${pb.deadline}`) +
         P(`If you would like to be a part of this $1 million journey to lock in your debt free degree, click the link below to book your first call with our team!`) + B };
       case 2: return { subject: `Meet Trinity: 2 full ride offers after 8 weeks`, body:
-        P(`Hi ${f},`) + STORY("student") + B };
+        P(`Hi ${f},`) + P(`We know landing a scholarship for college may seem overwhelming, so we thought it would be best to share a testimony from one of our current participants.`) + STORY("student") + B };
       case 3: return { subject: `What we will tell you if the numbers do not work`, body:
         P(`Hi ${f},`) + P(`Here at Sustainable Scholars, at our core we value how we A.C.T. as we guide you through your scholarship journey.`) +
         P(`But we aren’t talking about Hollywood acting, we are talking about:`) +
@@ -198,7 +198,7 @@ Deno.serve(async (req) => {
     if (only) { for (let i = variants.length - 1; i >= 0; i--) if (variants[i][0] !== only) variants.splice(i, 1); }
     for (const [st, role, track] of variants) {
       const m = build(st, { first: "Alex", role, track, pick, token: "00000000-0000-0000-0000-000000000000" });
-      await sendMail(s.from_email, s.owner_email, `[TEST v5 ${role} ${track} #${st}] ${m.subject}`, wrap(m.body, "00000000-0000-0000-0000-000000000000"));
+      await sendMail(s.from_email, s.owner_email, `[TEST v6 ${role} ${track} #${st}] ${m.subject}`, wrap(m.body, "00000000-0000-0000-0000-000000000000"));
       sent.push(`${role}/${track}/${st}`);
     }
     return new Response(JSON.stringify({ sent_to: s.owner_email, sent }));
