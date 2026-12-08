@@ -181,6 +181,19 @@ async function sendMail(from: string, to: string, subject: string, html: string)
   if (res.status !== 202) throw new Error(`Graph sendMail ${res.status}: ${(await res.text()).slice(0, 200)}`);
 }
 
+// ---------- Approval gate ----------
+// An email variant is only sent if ns_approvals holds a row whose copy_hash matches the CURRENT wording.
+// Changing any copy changes the hash, so the variant is held back until the owner approves it again.
+const variantKey = (role: string, track: string, step: number) => `${role}/${step === 4 ? track : "circle"}/${step}`;
+async function copyHash(role: "student" | "parent", track: "circle" | "general", step: number) {
+  const m = build(step, { first: "Sample", role, track, pick: null, token: "t" });
+  const d = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(`${m.subject}\n${m.body}`));
+  return Array.from(new Uint8Array(d)).map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+const ALL_VARIANTS: Array<[number, "student" | "parent", "circle" | "general"]> = [];
+for (const role of ["student", "parent"] as const) for (let st = 1; st <= 5; st++) ALL_VARIANTS.push([st, role, "circle"]);
+ALL_VARIANTS.push([4, "student", "general"], [4, "parent", "general"]);
+
 const etHour = () => Number(new Intl.DateTimeFormat("en-US", { hour: "numeric", hour12: false, timeZone: "America/New_York" }).format(new Date())) % 24;
 
 Deno.serve(async (req) => {
@@ -188,6 +201,25 @@ Deno.serve(async (req) => {
   if (!s || req.headers.get("x-cron-secret") !== s.cron_secret) return new Response("forbidden", { status: 403 });
   if (!s.enabled) return new Response(JSON.stringify({ skipped: "disabled" }));
   const body = await req.json().catch(() => ({}));
+
+  // Approval admin: {"approvals": true} lists status; {"approve_all_current": true} approves the wording as it is now deployed;
+  // {"approve": ["student/circle/4"]} approves only those; {"revoke": ["student/circle/4"]} withdraws approval.
+  if (body.approvals || body.approve_all_current || body.approve || body.revoke) {
+    const keys = (body.approve_all_current ? ALL_VARIANTS.map(([st, r, t]) => variantKey(r, t, st)) : (body.approve ?? [])) as string[];
+    for (const [st, role, track] of ALL_VARIANTS) {
+      const k = variantKey(role, track, st);
+      if (keys.includes(k)) await db.from("ns_approvals").upsert({ variant_key: k, copy_hash: await copyHash(role, track, st), approved_at: new Date().toISOString(), note: body.note ?? null });
+    }
+    for (const k of (body.revoke ?? []) as string[]) await db.from("ns_approvals").delete().eq("variant_key", k);
+    const { data: rows } = await db.from("ns_approvals").select("variant_key,copy_hash,approved_at");
+    const m = new Map((rows ?? []).map((r: any) => [r.variant_key, r]));
+    const status = [];
+    for (const [st, role, track] of ALL_VARIANTS) {
+      const k = variantKey(role, track, st); const r: any = m.get(k);
+      status.push({ variant: k, state: !r ? "not approved" : r.copy_hash === await copyHash(role, track, st) ? "approved" : "wording changed since approval", approved_at: r?.approved_at ?? null });
+    }
+    return new Response(JSON.stringify({ status }, null, 2), { headers: { "Content-Type": "application/json" } });
+  }
 
   // Owner-only preview of every variant.
   if (body.test_all) {
@@ -200,13 +232,13 @@ Deno.serve(async (req) => {
     if (only) { for (let i = variants.length - 1; i >= 0; i--) if (variants[i][0] !== only) variants.splice(i, 1); }
     for (const [st, role, track] of variants) {
       const m = build(st, { first: "Alex", role, track, pick, token: "00000000-0000-0000-0000-000000000000" });
-      await sendMail(s.from_email, s.owner_email, `[TEST v10 ${role} ${track} #${st}] ${m.subject}`, wrap(m.body, "00000000-0000-0000-0000-000000000000"));
+      await sendMail(s.from_email, s.owner_email, `[TEST v12 ${role} ${track} #${st}] ${m.subject}`, wrap(m.body, "00000000-0000-0000-0000-000000000000"));
       sent.push(`${role}/${track}/${st}`);
     }
     return new Response(JSON.stringify({ sent_to: s.owner_email, sent }));
   }
 
-  const counts = { enrolled: 0, exited: 0, sent: 0, failed: 0, would_send: 0 };
+  const counts = { enrolled: 0, exited: 0, sent: 0, failed: 0, would_send: 0, blocked_unapproved: 0 };
   const preview: any[] = [];
 
   // 1) Enroll people whose Day 0 email went out after enroll_after.
@@ -249,6 +281,8 @@ Deno.serve(async (req) => {
   } catch (_) { liveOk = false; }
   const exitFor = (e: any) => stopped.has(e.email) ? ["unsubscribed", "unsubscribed"] : (booked.has(e.email) || (e.intake_id && bookedIntakes.has(String(e.intake_id)))) ? ["booked", "booked a call"] : null;
 
+  const { data: apprRows } = await db.from("ns_approvals").select("variant_key,copy_hash");
+  const approved = new Map((apprRows ?? []).map((r: any) => [r.variant_key, r.copy_hash]));
   const hour = etHour();
   const sendWindow = hour >= 8 && hour < 20;
   for (const e of active ?? []) {
@@ -265,6 +299,8 @@ Deno.serve(async (req) => {
     const gapOk = !e.last_sent_at || Date.now() - new Date(e.last_sent_at).getTime() > 20 * 3600000;
     if (Date.now() < dueAt || !gapOk || !sendWindow || !liveOk) continue;
     if (counts.sent + counts.would_send >= s.max_per_run) break;
+    const vk = variantKey(e.role, e.track, step);
+    if (approved.get(vk) !== await copyHash(e.role, e.track, step)) { counts.blocked_unapproved++; preview.push({ blocked_unapproved: e.email, variant: vk }); continue; }
     const m = build(step, { first: cap(e.first_name || "there"), role: e.role, track: e.track, pick: Array.isArray(e.top3) ? e.top3[0] : null, token: e.unsub_token });
     if (s.mode === "dry") { preview.push({ would_send: e.email, step, role: e.role, track: e.track, subject: m.subject }); counts.would_send++; continue; }
     try {
