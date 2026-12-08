@@ -63,10 +63,14 @@ Full playbook: `caption-selling-playbook`. Core in five lines:
 5. Instagram's top ranking signals, as reported from its head Adam Mosseri: watch time, likes, sends. Track sends per reach (shares/reach as proxy), likes per reach and average watch time against our own baseline.
 
 ## Part 4. Edit and caption craft
+
+### Tight-cut standard (user rule, 2026-12-08)
+No audible breath, gap or room tone between one clip and the next, and none inside a clip either. Spec in `references/tight-cut-spec.md`: cut on the last consonant, start on the attack of the next word, zero gap, micro audio crossfade to stop pops, then verify by measurement.
+
 Sources: `video-editing` (HyperFrames editorial look), `reel-framework`, reels in `research/reel-styles.md`, the caption-selling style pack. Choose a **style pack by job**: calm editorial look (`vibe-life`) for teaching; `caption-selling` pack for conversion.
 
 ### Rhythm ladder
-`reel-framework`: a new visual or line every 3 to 5 seconds. `video-editing`: cuts as fast as 0.2 s when the energy demands, never metronomic 1 s cuts. Caption-selling source reel (measured from the MP4, 2026-12-08): hard cuts about every 5 to 6 s, but a graphic, mockup or caption change every 1.5 to 3 s; captions 3 to 5 words, 0.8 to 1.6 s each. My synthesis, now consistent with that measurement: count visual changes (graphic, caption, mockup, cut), not just face cuts, and default to one every 2 to 3 s; speed up on claims and numbers, slow only for a story beat or emotion; never hold one frame past about 3 s; never a perfectly even rhythm. Verify with retention data, not feel.
+`reel-framework`: a new visual or line every 3 to 5 seconds. `video-editing`: cuts as fast as 0.2 s when the energy demands, never metronomic 1 s cuts. Caption-selling source reel (measured from the MP4, 2026-12-08): hard cuts about every 5 to 6 s, but a graphic, mockup or caption change every 1.5 to 3 s; captions 3 to 5 words, 0.8 to 1.6 s each. My synthesis, now consistent with that measurement: count visual changes (graphic, caption, mockup, cut), not just face cuts, and default to one every 2 to 3 s; speed up on claims and numbers, slow only for a story beat or emotion; never hold one frame past about 3 s while nothing is changing, EXCEPT while the speaker is talking: clips may run longer when the speech carries the moment, as long as captions, punch-zooms or sound keep changing; never a perfectly even rhythm. Verify with retention data, not feel.
 
 ### Craft rules (from `video-editing`)
 - **Engineered hook (first 1 to 3 s):** text supers on top, a pattern interrupt, then a move into frame. Never open on a static talking head.
@@ -81,7 +85,7 @@ Sources: `video-editing` (HyperFrames editorial look), `reel-framework`, reels i
 ### Sound (from `sound-effects`, `video-editing`)
 - Voice dominant; SFX quiet under it. A whoosh on a move starts about 2 frames early; a pop or click lands on the frame; a riser ends on the next hit; one impact for the biggest reveal.
 - Use recorded sounds (the vault's `sound-effects` default kit is CC0), not oscillator beeps. Note: `video-editing`'s appendix teaches ffmpeg synthesis for SFX and `sound-effects` says never synthesize; prefer real recorded files and flag the conflict if a synthesized sound is used.
-- **Meme sounds are approved** (user decision, 2026-12-08): use the cue map in `references/sound-cue-library.md`: functional cues by default, meme cues as punctuation (max 2 per reel, never on sensitive subjects, fewer for parent-facing reels). Licence is unverified: keep `CREDITS.txt`, test the first reel per platform for muting or flags, log any flag. Music still needs a confirmed source.
+- **Meme sounds are approved** (user decision, 2026-12-08): meme sounds may be used throughout, including the first 7 seconds, wherever a clip genuinely matches the moment. Use the cue map and the hook-window plan in `references/sound-cue-library.md`. Licence is unverified: keep `CREDITS.txt`, test the first reel per platform for muting or flags, log any flag. Music still needs a confirmed source.
 - Claude cannot hear: measure the exported file, then give the user 5 timestamps to check with headphones.
 
 ## Part 5. Choosing the engine
@@ -96,7 +100,7 @@ Do not mix two render engines in one edit without a reason. Whichever engine: pr
 ## Part 6. Quality gates (before anything is called done)
 Full rubric: `references/qa-rubric.md`. Summary:
 1. **Script gate:** Part 1 answered for this idea; beats present; open loop and payoff written; every line passes the fluff and 10-year-old tests; claims verified or labelled; objection disarmed.
-2. **Edit gate:** first 3 seconds checked on a frame; no static frame longer than about 3 s; faces safe; captions legible at phone size and inside the safe area; loops closed only in the right place; sound checked at 5 timestamps; render verified with ffprobe (9:16, duration, codec) and spot-check frames.
+2. **Edit gate:** first 3 seconds checked on a frame; tight-cut check passed (no breaths or gaps); no static frame longer than about 3 s unless the speaker is talking and something else (caption, zoom, sound) still changes; faces safe; captions legible at phone size and inside the safe area; loops closed only in the right place; sound checked at 5 timestamps; render verified with ffprobe (9:16, duration, codec) and spot-check frames.
 3. **Independent watch:** run the finished render through `watch` with the rubric as the question. It is an outside reading, not proof.
 4. **Truth gate:** deadlines, amounts and results only from verified sources; no invented proof; no fake urgency.
 
@@ -114,6 +118,7 @@ Same rule as the `offer-packaging-positioning` playbook, section 8. First read `
 - `references/script-and-shotlist-template.md`: fill-in script and shot list (beats, time budget, edit decision list).
 - `references/remotion-path.md`: the Remotion route end to end.
 - `references/qa-rubric.md`: gates A to F with handoff block.
+- `references/tight-cut-spec.md`: zero-gap cutting, breath removal, how to verify.
 - `references/sound-cue-library.md`: functional and meme sound cue map, rules, licence handling.
 - `references/diagnosis-and-testing.md`: 3-hook A/B, retention-curve diagnosis table, post-mortem, hook bank.
 - `references/production-and-delivery.md`: shoot, audio, delivery, cover frame, publish and repurposing checklists.

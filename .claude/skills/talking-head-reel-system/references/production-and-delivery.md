@@ -14,7 +14,7 @@ An editor cannot fully fix weak footage or flat delivery. Use this before record
 ## Delivery
 - **Energy up one notch** from normal conversation; cameras flatten.
 - **Pace:** about 2.5 words per second is a starting point; speed up through lists, slow on the key number.
-- **Pauses:** a short deliberate pause before the key number or payoff, a beat after it. Cut dead air elsewhere.
+- **Pauses:** the edit removes every breath and gap, so build emphasis with delivery (stress, pitch, a slower word) and with a sound cue or punch-zoom, not with silence. Do not rely on pausing; it will be cut. Record each line cleanly so cut points are clear.
 - **Emphasis:** stress the one word that carries the meaning (the number, the deadline, the surprising word).
 - **Open on the value, not on "hey guys".** No greeting, no throat-clearing.
 - **Say the line like you mean it:** a viewer decides in under three seconds whether you are interesting; confidence and clarity read before content does.

@@ -20,15 +20,16 @@ SHOULD
 ## B. Edit
 MUST
 - [ ] First 3 seconds: engineered hook (text super, pattern interrupt, motion); frame 0 checked as an image.
-- [ ] No frame held static longer than about 3 seconds; no perfectly even rhythm.
+- [ ] No frame held static longer than about 3 seconds unless the speaker is talking and a caption, zoom or sound keeps changing; no perfectly even rhythm.
+- [ ] Tight-cut check passed: no audible breath or gap between clips or inside clips (`tight-cut-spec.md` verification).
 - [ ] Faces safe: eyes in the upper third, no graphic over the mouth or eyes during speech.
 - [ ] All text inside the safe area (about 80 px sides, 100 px top/bottom at 1080 wide; middle ~75% vertically).
 - [ ] Captions match the script word for word (names and numbers hand-checked) and are readable at phone size.
 - [ ] Only real numbers on counters or proof graphics.
-- [ ] Voice is the loudest element; SFX and music sit under it; meme cues at most 2, none on sensitive subjects.
+- [ ] Voice is the loudest element; SFX and music sit under it; meme cues allowed throughout including the first 7 seconds when they match; none on sensitive subjects; none that mask a hook word.
 - [ ] Footage passes the shoot checklist (light, clean audio, eye-level framing, no personal info visible).
 SHOULD
-- [ ] A-roll is cut tighter than speech (silences over about 0.4 s removed except deliberate beats).
+- [ ] A-roll has zero audible gaps (see tight-cut standard); no deliberate silent beats.
 - [ ] B-roll or graphic cutaway lands on the spoken word it illustrates.
 - [ ] Ending reads as a loop or a clean payoff; the final frame works as a thumbnail or loop point.
 

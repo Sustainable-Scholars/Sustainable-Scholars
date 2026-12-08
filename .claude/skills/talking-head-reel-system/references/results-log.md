@@ -18,7 +18,7 @@ A pattern is CONFIRMED only after 3 consistent entries. Review every 10 entries 
 - H-TH3: A fresh loop at 60 to 70 percent of runtime raises average watch time.
 - H-TH4: Stacked split (B-roll top, face bottom) retains better than full-frame face.
 - H-TH5: Ending on a caption-pointing open loop raises keyword comments versus a plain CTA, without lowering sends per reach.
-- H-TH7: Reels with 1 to 2 meme cues versus functional-only cues: effect on average watch time and sends, split by audience (student vs parent).
+- H-TH7: Reels with meme cues (including in the first 7 seconds) versus functional-only cues, and light versus heavy meme density: effect on average watch time and sends, split by audience (student vs parent).
 - H-TH8: Recording three hook variants per script and re-posting the best improves 3-second hold over single-hook posting.
 - H-TH6: Teaching reels in the calm `vibe-life` look versus `caption-selling` look: which wins per job.
 

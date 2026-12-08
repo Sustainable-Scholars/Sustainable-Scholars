@@ -30,7 +30,7 @@ Fluff pass: strike every line that does not serve what the hook promised. 10-yea
 ## 2. Shot list / edit decision list
 | # | Time in | Time out | Words spoken | A-roll or B-roll | Layout (full face / stacked split / full B-roll) | Graphic or caption | SFX | Why this cut (new info / emphasis / reset) |
 |---|---|---|---|---|---|---|---|---|
-Rules while filling: a change at least every 2 to 3 s; never one frame past about 3 s; speed up on claims and numbers; a hold only for a story beat or emotion; text inside the safe area; real numbers only.
+Rules while filling: a change at least every 2 to 3 s; never one frame past about 3 s unless the speaker is talking and something still changes; zero breaths between clips; speed up on claims and numbers; a hold only for a story beat or emotion; text inside the safe area; real numbers only.
 
 ## 3. Caption and CTA (LEAD only)
 - Loop-closing answer with the keyword in the first ~125 characters:

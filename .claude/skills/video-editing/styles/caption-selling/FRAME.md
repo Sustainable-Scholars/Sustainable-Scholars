@@ -104,6 +104,7 @@ A conversion-reel look for talking-head videos whose job is comments, DMs or lea
 
 - **Squint test:** the caption or the one graphic dominates; never two competing graphics.
 - **Rhythm test:** a visual change (cut, zoom change, graphic or caption block) every 1.2 to 2.2 s; nothing static longer than about 2.5 s.
+- **House rules (user, 2026-12-08):** clips may run past 2.5 s while the speaker is talking, but cuts are zero-gap with no audible breaths (see `talking-head-reel-system/references/tight-cut-spec.md`); meme sounds are allowed throughout, including the first 7 seconds, when they match.
 - **Restraint test:** one highlight color per reel; the glitch layer fires 1 to 2 times at most.
 
 ## Colors
