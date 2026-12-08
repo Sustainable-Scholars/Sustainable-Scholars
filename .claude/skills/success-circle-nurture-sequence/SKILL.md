@@ -5,7 +5,7 @@ description: The 5-email, 7-day nurture sequence sent after a student or parent 
 
 # Success Circle nurture sequence (Matchmaking Forum to booked call)
 
-Status 2026-12-08: **sender built (`ns-run` v12, `ns-unsub`), all 12 email variants approved by the owner, running in `dry` mode: nothing is sent to students until `ns_settings.mode` is set to `live`.** The top-3 matchmaking email (`matchmaking-pdf-template`) is Day 0 and is already live. This sequence starts the day after it.
+Status 2026-12-08: **LIVE. `ns_settings.mode` = `live`, `enroll_after` = 2026-12-01 00:00 ET, max 10 sends per 10-minute run.** Owner said "go live" and to email everyone who submitted a matchmaking form since 12/1/26, except the owner test account elite.life.7777@gmail.com (held out via an `ns_enrollments` row with status `enrolled` and an EXCLUDED note). 66 people enrolled at go-live; first emails go out at 8 AM ET the next morning (send window is 8 AM to 8 PM ET). Later steps follow the normal Day 0 schedule with at least 20 hours between emails, so earlier submitters get their emails on consecutive days until caught up. All 12 variants approved; `ns-run` v13, `ns-unsub`. The top-3 matchmaking email (`matchmaking-pdf-template`) is Day 0.
 Source brief: the Perplexity chat the owner uploaded on 2026-12-07 (5 emails over 7 days, "we" voice, student track about 90%, parent track about 10%, Markdown deliverable). This file keeps that brief and fixes what the council found.
 
 ## Council review
