@@ -232,11 +232,27 @@ Deno.serve(async (req) => {
   const stopped = new Set([...(unsubs ?? []), ...(opt ?? [])].map((r: any) => String(r.email).toLowerCase()));
   const { data: meetings } = await db.from("mr_meetings").select("client_email,status").in("status", ["confirmed", "completed"]);
   const booked = new Set((meetings ?? []).map((r: any) => String(r.client_email ?? "").toLowerCase()));
+  const bookedIntakes = new Set<string>();
+
+  // Live check straight from the site (the mr_meetings copy can lag up to 5 min, and a parent may book under a different email).
+  // Fail closed: if this cannot be read, nothing is sent this run.
+  let liveOk = true;
+  try {
+    for (const b of await b44List("Booking", {}, 5000)) {
+      if (b.status === "cancelled") continue;
+      if (b.user_email) booked.add(String(b.user_email).trim().toLowerCase());
+      if (b.intake_form_id) bookedIntakes.add(String(b.intake_form_id));
+    }
+    for (const c of await b44List("Contact", { email_opt_out: true }, 5000)) {
+      for (const em of [c.primary_email, ...(c.emails ?? [])]) if (em) stopped.add(String(em).trim().toLowerCase());
+    }
+  } catch (_) { liveOk = false; }
+  const exitFor = (e: any) => stopped.has(e.email) ? ["unsubscribed", "unsubscribed"] : (booked.has(e.email) || (e.intake_id && bookedIntakes.has(String(e.intake_id)))) ? ["booked", "booked a call"] : null;
 
   const hour = etHour();
   const sendWindow = hour >= 8 && hour < 20;
   for (const e of active ?? []) {
-    const exit = stopped.has(e.email) ? ["unsubscribed", "unsubscribed"] : booked.has(e.email) ? ["booked", "booked a call"] : null;
+    const exit = exitFor(e);
     if (exit) {
       counts.exited++;
       if (s.mode !== "dry") await db.from("ns_enrollments").update({ status: exit[0], exit_reason: exit[1], updated_at: new Date().toISOString() }).eq("id", e.id);
@@ -247,11 +263,14 @@ Deno.serve(async (req) => {
     if (step > 5) { if (s.mode !== "dry") await db.from("ns_enrollments").update({ status: "done", updated_at: new Date().toISOString() }).eq("id", e.id); continue; }
     const dueAt = new Date(e.day0_at).getTime() + OFFSETS[step] * 86400000;
     const gapOk = !e.last_sent_at || Date.now() - new Date(e.last_sent_at).getTime() > 20 * 3600000;
-    if (Date.now() < dueAt || !gapOk || !sendWindow) continue;
+    if (Date.now() < dueAt || !gapOk || !sendWindow || !liveOk) continue;
     if (counts.sent + counts.would_send >= s.max_per_run) break;
     const m = build(step, { first: cap(e.first_name || "there"), role: e.role, track: e.track, pick: Array.isArray(e.top3) ? e.top3[0] : null, token: e.unsub_token });
     if (s.mode === "dry") { preview.push({ would_send: e.email, step, role: e.role, track: e.track, subject: m.subject }); counts.would_send++; continue; }
     try {
+      // Last-second re-check: someone may have unsubscribed seconds ago.
+      const [{ data: u1 }, { data: u2 }] = await Promise.all([db.from("ns_unsubs").select("email").eq("email", e.email).limit(1), db.from("mr_opt_outs").select("email").ilike("email", e.email).limit(1)]);
+      if ((u1 ?? []).length || (u2 ?? []).length) { await db.from("ns_enrollments").update({ status: "unsubscribed", exit_reason: "unsubscribed", updated_at: new Date().toISOString() }).eq("id", e.id); counts.exited++; continue; }
       await sendMail(s.from_email, e.email, m.subject, wrap(m.body, e.unsub_token));
       const now = new Date().toISOString();
       await db.from("ns_enrollments").update({ step_sent: step, last_sent_at: now, status: step >= 5 ? "done" : "active", updated_at: now }).eq("id", e.id);
@@ -262,5 +281,5 @@ Deno.serve(async (req) => {
       counts.failed++;
     }
   }
-  return new Response(JSON.stringify({ mode: s.mode, counts, preview }, null, 2), { headers: { "Content-Type": "application/json" } });
+  return new Response(JSON.stringify({ mode: s.mode, live_check_ok: liveOk, counts, preview }, null, 2), { headers: { "Content-Type": "application/json" } });
 });

@@ -255,7 +255,8 @@ Strategy: Explain what the form started and what the call adds. Invite the stude
 
 ## Built system
 - Tables: `ns_settings` (mode dry|live, enroll_after, max_per_run), `ns_enrollments`, `ns_sends`, `ns_unsubs`.
-- `ns-run` (pg_cron `ns-run`, every 10 min): enrolls people whose Day 0 email has status `sent` after `enroll_after`, sends due emails (days 1,2,4,6,7; 8 AM to 8 PM ET; 20+ hours apart; max 10 per run), exits on unsubscribe, `mr_opt_outs`, or a confirmed/completed booking in `mr_meetings`.
+- `ns-run` (pg_cron `ns-run`, every 10 min): enrolls people whose Day 0 email has status `sent` after `enroll_after`, sends due emails (days 1,2,4,6,7; 8 AM to 8 PM ET; 20+ hours apart; max 10 per run), stops a person for good on unsubscribe, `mr_opt_outs`, a Base44 Contact marked Do Not Email, or any non-cancelled booking.
+  - **Stop rules (v11, 2026-12-08):** every run re-reads live Base44 `Booking` (not only the `mr_meetings` copy, which lags up to 5 min) and `Contact.email_opt_out`. A booking counts if its email matches the enrollment OR its `intake_form_id` matches the enrollment's `intake_id` (so a parent booking under a different email still stops the student's emails, and the reverse). Unsubscribes are re-checked again immediately before each send. If the live check cannot be read, nothing is sent that run (fails closed). Tested in dry mode 2026-12-08: unsubscribed and booked enrollments both exited.
 - `ns-unsub`: one-click unsubscribe link in every footer.
 - Owner preview: POST `{"test_all": true}` to `ns-run` sends all 12 variants to the owner only.
 - Not detected automatically: replies and enrollment. Set `ns_enrollments.status` to `replied` or `enrolled` by hand.
