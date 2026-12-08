@@ -23,6 +23,7 @@ defaults to `vibe-life`.
 | Style        | Path                          | Use                                            |
 |--------------|-------------------------------|------------------------------------------------|
 | `vibe-life`  | `styles/vibe-life/FRAME.md`   | Worked example: warm editorial — cream paper, ink outline, one italic-serif accent word, peach/butter accents. |
+| `caption-selling` | `styles/caption-selling/FRAME.md` | Conversion talking-head: white stroke captions with one highlight color, punch zooms, phone mockups and fake-UI cards, ~2 s rhythm, open-loop ending. Values are from an AI description of one reel and need calibration. Pairs with the vault skill `caption-selling-playbook`. |
 | `_template`  | `styles/_template/FRAME.md`   | Starting point for your own style — copy it and fill in your tokens. |
 
 ## Add your own style

@@ -76,6 +76,10 @@ Each item below is a quality gate, not a suggestion.
 
 Derive the visual identity from the style pack first — colors, type, motion personality, and graphic language all come from `styles/<style>/FRAME.md`. **Different style → different look.** See "style-theming" below for turning `FRAME.md` into a concrete `frame.md` design spec (palette tokens, `@font-face` for local fonts, motion personality → easing/cut choices). The shipped `vibe-life` example uses a cream/ink/peach/butter palette; Space Grotesk + Instrument Serif italic + JetBrains Mono; paper-cut motion (hard cuts masked by SFX, not crossfades); one italic-serif accent word per frame in a pill; flat hard ink shadows. Your own style fills the same roles with its own tokens.
 
+## Conversion reels: the `caption-selling` style (vault addition)
+
+For talking-head reels whose job is comments, DMs or leads, use `styles/caption-selling/FRAME.md` instead of `vibe-life`. It adds a fast, graphic-heavy look (one highlight color, punch zooms, phone mockups and fake-UI cards, ~2 s rhythm, an open-loop ending) and its own build notes, guardrails and edit log. Write the copy first with the vault skill `caption-selling-playbook` (open-loop ending plus a 3-part caption), then edit with this style. Its values come from an AI description of one reel and must be calibrated before they are treated as the house style. Log every reel in `styles/caption-selling/edit-log.md` (mandatory success and pattern-recognition rule).
+
 ## HyperFrames hard rules (break these and the render breaks)
 
 1. Every timed element needs `data-start`, `data-duration`, `data-track-index` **and** `class="clip"` (the framework controls visibility via `clip`).

@@ -1,4 +1,4 @@
-# Edit-style results log (append-only)
+# Edit-style results log: caption-selling (append-only)
 
 One row per reel. Define success and failure signals before posting. Outcome: SUCCESS / FAILURE / MIXED / UNKNOWN. Copy each row to `.claude/skills/offer-packaging-positioning/references/results-log.md`. No invented numbers; no personal data.
 
