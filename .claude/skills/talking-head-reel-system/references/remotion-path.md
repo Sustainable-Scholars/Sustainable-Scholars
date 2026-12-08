@@ -69,7 +69,7 @@ One theme file at the top (colors, easings, spring presets, fonts); never inline
 ## 9. Sound in Remotion
 - Use `<Audio>` from `@remotion/media`; whoosh/click starts 2 to 3 frames before the visual lands; bass hit ON the cut; music bed at about 0.2 to 0.3, ducked under voice.
 - Prefer recorded CC0 files from the vault's `sound-effects` kit saved into `public/sfx/`. The `remotion-motion-graphics` skill suggests synthesizing a kit with a Node script when none exist, while `sound-effects` says never synthesize; resolve by using the vault kit first and flagging any synthesized fallback to the user.
-- `remotion-markup/sfx.md` lists `remotion.media` hosted clips, including meme sounds (bruh, vine-boom, wilhelm-scream). Their licensing is not stated in our copy: do not use them in published scholarship content until the licence is confirmed. Keep a `CREDITS.txt`.
+- `remotion-markup/sfx.md` lists `remotion.media` hosted clips, including meme sounds. The user approved meme sounds on 2026-12-08; use the cue map in `sound-cue-library.md`. Licence is still unverified: keep `CREDITS.txt` and test for platform muting.
 - Silence removal: `remotion-markup/silence-detection.md` measures loudness with `loudnorm`, then runs `silencedetect` at the gating threshold (`d=0.5`); use it to find dead air. Cuts that tighten speech are my addition (synthesis): remove silences over about 0.4 s except deliberate beats.
 
 ## 10. Verification loop (mandatory)

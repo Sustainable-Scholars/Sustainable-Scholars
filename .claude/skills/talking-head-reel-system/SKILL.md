@@ -9,7 +9,7 @@ One file that carries the foundations, not just the formulas: how a viewer's min
 
 ## How to use this (read first)
 1. **Hierarchy when rules clash:** viewer principles beat formulas; formulas beat taste; the conversion layer sits on top of a video that already holds attention; the engine only executes the plan. A script that breaks a formula and is genuinely compelling beats one that ticks every box and isn't (`content-principles`).
-2. **Order of work:** Part 1 pre-flight, then Part 2 script, then Part 3 conversion layer, then Part 4 and 5 edit, then Part 6 gates, then Part 7 log.
+2. **Order of work:** Part 1 pre-flight, then Part 2 script (write 3 hook variants, `references/diagnosis-and-testing.md`), then `references/production-and-delivery.md` before recording, then Part 3 conversion layer, then Part 4 and 5 edit, then Part 6 gates, then Part 7 log and the post-mortem.
 3. **The formulas are scaffolds for checking a draft, not templates to fill.** If the script would still work with the subject swapped out, it is formula mode: throw it out and restart from the viewer.
 4. **Be honest about what you could not check.** Claude cannot hear or truly feel pacing. Measure what can be measured (frames, durations, word counts, audio levels) and hand the user specific timestamps to check by eye and ear.
 
@@ -80,7 +80,7 @@ Sources: `video-editing` (HyperFrames editorial look), `reel-framework`, reels i
 ### Sound (from `sound-effects`, `video-editing`)
 - Voice dominant; SFX quiet under it. A whoosh on a move starts about 2 frames early; a pop or click lands on the frame; a riser ends on the next hit; one impact for the biggest reveal.
 - Use recorded sounds (the vault's `sound-effects` default kit is CC0), not oscillator beeps. Note: `video-editing`'s appendix teaches ffmpeg synthesis for SFX and `sound-effects` says never synthesize; prefer real recorded files and flag the conflict if a synthesized sound is used.
-- Check each sound's licence and the publish platform before export; keep a `CREDITS.txt`. Music needs a confirmed source.
+- **Meme sounds are approved** (user decision, 2026-12-08): use the cue map in `references/sound-cue-library.md`: functional cues by default, meme cues as punctuation (max 2 per reel, never on sensitive subjects, fewer for parent-facing reels). Licence is unverified: keep `CREDITS.txt`, test the first reel per platform for muting or flags, log any flag. Music still needs a confirmed source.
 - Claude cannot hear: measure the exported file, then give the user 5 timestamps to check with headphones.
 
 ## Part 5. Choosing the engine
@@ -113,6 +113,9 @@ Same rule as the `offer-packaging-positioning` playbook, section 8. First read `
 - `references/script-and-shotlist-template.md`: fill-in script and shot list (beats, time budget, edit decision list).
 - `references/remotion-path.md`: the Remotion route end to end.
 - `references/qa-rubric.md`: gates A to F with handoff block.
+- `references/sound-cue-library.md`: functional and meme sound cue map, rules, licence handling.
+- `references/diagnosis-and-testing.md`: 3-hook A/B, retention-curve diagnosis table, post-mortem, hook bank.
+- `references/production-and-delivery.md`: shoot, audio, delivery, cover frame, publish and repurposing checklists.
 - `references/results-log.md`: log, signals, hypotheses H-TH1 to H-TH6.
 
 ## Source map and confidence

@@ -25,7 +25,8 @@ MUST
 - [ ] All text inside the safe area (about 80 px sides, 100 px top/bottom at 1080 wide; middle ~75% vertically).
 - [ ] Captions match the script word for word (names and numbers hand-checked) and are readable at phone size.
 - [ ] Only real numbers on counters or proof graphics.
-- [ ] Voice is the loudest element; SFX and music sit under it.
+- [ ] Voice is the loudest element; SFX and music sit under it; meme cues at most 2, none on sensitive subjects.
+- [ ] Footage passes the shoot checklist (light, clean audio, eye-level framing, no personal info visible).
 SHOULD
 - [ ] A-roll is cut tighter than speech (silences over about 0.4 s removed except deliberate beats).
 - [ ] B-roll or graphic cutaway lands on the spoken word it illustrates.
