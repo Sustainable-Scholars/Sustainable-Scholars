@@ -77,7 +77,7 @@ const TIERS = `<table role="presentation" cellspacing="0" cellpadding="8" border
 <tr>${NAME("The Accepted", "Scholar")}<td valign="top">Everything in the Funded Scholar, plus a merit-based college list, essay coaching, scholarship stacking sessions and bi-weekly coaching.</td><td valign="top">You want the college choice and the money handled together.</td><td valign="top">Your college list and essays are already finished.</td></tr>
 <tr>${NAME("The Career-Ready", "Scholar")}<td valign="top">Everything in the Funded Scholar and Accepted Scholar, plus outreach to university admissions offices, network-building sessions, a 4-year plan with internship roadmaps.</td><td valign="top">You see college as a launch into a career, not only a way in.</td><td valign="top">You mainly need help paying for the first year.</td></tr></table>`;
 const PRICES = P(`<b>Pricing:</b>`) + UL([`<b>The Funded Scholar:</b> $297`, `<b>The Accepted Scholar:</b> $897`, `<b>The Career-Ready Scholar:</b> $1,497`]);
-const GUAR = (role: "student" | "parent") => P(`<b>Our guarantee:</b> a 10x return in scholarships secured for ${role === "student" ? "you" : "your student"}, or we will refund you all of your money.`);
+const GUAR = (role: "student" | "parent") => P(`<b>Our guarantee:</b> a 10x return in scholarships secured for ${role === "student" ? "you" : "your student"}, or we will refund you all of your money.`) + P(`<i>Terms apply, including session attendance and school application requirements. They are put in writing before you sign anything.</i>`);
 
 function build(step: number, c: Ctx): { subject: string; body: string } {
   const f = esc(c.first);
@@ -232,7 +232,7 @@ Deno.serve(async (req) => {
     if (only) { for (let i = variants.length - 1; i >= 0; i--) if (variants[i][0] !== only) variants.splice(i, 1); }
     for (const [st, role, track] of variants) {
       const m = build(st, { first: "Alex", role, track, pick, token: "00000000-0000-0000-0000-000000000000" });
-      await sendMail(s.from_email, s.owner_email, `[TEST v12 ${role} ${track} #${st}] ${m.subject}`, wrap(m.body, "00000000-0000-0000-0000-000000000000"));
+      await sendMail(s.from_email, s.owner_email, `[TEST v13 ${role} ${track} #${st}] ${m.subject}`, wrap(m.body, "00000000-0000-0000-0000-000000000000"));
       sent.push(`${role}/${track}/${st}`);
     }
     return new Response(JSON.stringify({ sent_to: s.owner_email, sent }));

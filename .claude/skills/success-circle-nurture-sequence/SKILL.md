@@ -57,7 +57,7 @@ Source brief: the Perplexity chat the owner uploaded on 2026-12-07 (5 emails ove
 - **Parent and student for the same student:** the student stays the primary advising contact; the parent gets the parent track at their own address.
 - **Sending limits:** 5 emails maximum per person, at least 20 hours apart, only between 8 AM and 8 PM Eastern. Email 1 is due 24 hours after the Day 0 top-3 email.
 
-## Approved email copy (live in `ns-run` v12)
+## Approved email copy (live in `ns-run` v13)
 The owner replied "Good" to every variant below on 2026-12-07. This is the exact wording in the code; if you change it, the approval gate holds that email until it is re-approved. Every email ends with the green **BOOK CALL** button (sustainable-scholars.org/book-call), then "Best regards," the Cameron Cary signature block with the logo, and the footer. Placeholders: `{{first_name}}` and, in Email 1, the recipient's own #1 pick from their top 3 (`pick1`). If no pick exists, it falls back to "your #1 pick"; if the deadline has passed, it says "Check its page for the current deadline."
 
 Shared blocks used below:
@@ -69,6 +69,7 @@ Shared blocks used below:
 - **PRICES:** "**Pricing:**" then The Funded Scholar: $297; The Accepted Scholar: $897; The Career-Ready Scholar: $1,497.
 - **GUARANTEE:** "**Our guarantee:** a 10x return in scholarships secured for you [parent: your student], or we will refund you all of your money." **Owner definition of "10x" (2026-12-08):** we find a school or nonprofit willing to fund 10 times the amount the family paid, as total value over the college years. Minimums: Funded Scholar $297 -> $2,970; Accepted Scholar $897 -> $8,970; Career-Ready Scholar $1,497 -> $14,970 (about $3,750 a year over 4 years). Still to write into the contract: whether the minimum counts offers made or offers accepted, whether a multi-year award counts at full four-year value, how long we have to deliver, what the student must do to stay eligible for the refund (apply, respond, accept), what happens if the family declines a qualifying offer, and how and when the refund is paid. **Owner answers 2026-12-08:** offers made count (acceptance not required); multi-year awards count at full value; deadline is before the first day of college; refund requires 80% session attendance (miss at most 2 of 10), applications to at least 5 schools with the steps documented in writing; full amount refunded promptly, no longer holding than necessary; a declined offer does not void the guarantee. Full summary and open questions: `guarantee-terms-draft.md` in this folder. Have an attorney review the contract wording before live sends.
 - **Under-18 line (italic):** "Students under 18 need a parent or guardian’s approval before signing any agreement with us."
+- **Terms line (v13, 2026-12-08, owner confirmed, no test resend):** directly under the guarantee, italic: "Terms apply, including session attendance and school application requirements. They are put in writing before you sign anything." Added to student circle 4 and parent circle 4. There is no link yet; add one once the terms page exists (that will need re-approval).
 - **Free first call:** "Your first one-on-one with us is free."
 
 ## Student track (primary)
