@@ -4,8 +4,10 @@
 # Added in the Sustainable Scholars vault. Source: Instagram reel
 # https://www.instagram.com/reel/Dgf5ciHoV_q/ ("Caption Selling", ~61 s),
 # described scene by scene by vidIQ's AI watcher on 2026-12-08.
-# EVERY VALUE BELOW IS FROM THAT AI DESCRIPTION, NOT MEASURED FROM FRAMES.
-# Treat as a starting point; calibrate (see "Calibrate before you trust it").
+# TOKENS BELOW STARTED FROM THAT AI DESCRIPTION. On 2026-12-08 the actual MP4 was
+# downloaded and measured; see "Measured calibration (2026-12-08)" at the end of
+# this file, which OVERRIDES any conflicting value above (caption size, weight,
+# stroke, position, accent use, rhythm). Remaining unmeasured items are marked there.
 # Sizes are authored in cqw/cqh against the frame (1cqw = 10.8px at 1080 wide).
 # ============================================================================
 
@@ -27,7 +29,7 @@ colors:
 typography:
   caption:
     fontFamily: "Montserrat, Futura, system-ui, sans-serif"
-    fontSize: "7.5cqw"       # centered caption block; tune on preview
+    fontSize: "7.5cqw"       # SUPERSEDED: measured source is about 4.8cqw, semibold, no stroke (see Measured calibration)
     fontWeight: 900
     lineHeight: 1.0
     textShadow: "0 0.3cqw 0.8cqw rgba(0,0,0,0.15)"
@@ -149,9 +151,29 @@ Last 3 to 5 seconds: say the gap line from the script ("it's in the caption"); s
 
 9:16 first. In 16:9 and 1:1 keep captions inside the safe area and the 1.4cqw floor.
 
-## Calibrate before you trust it
+## Measured calibration (2026-12-08)
 
-The values above were not measured. Before locking this as a house style: (1) get the reel's MP4 (Instagram blocks downloads from this cloud environment, so the user must upload it); (2) run the `watch` skill with `--engine local --timestamps 0:03,0:16,0:31,0:45,0:51` and compare to this file; (3) count cuts over 15 s to confirm the 1.2 to 2.2 s rhythm; (4) correct any wrong value here.
+Source file: the reel downloaded directly (yt-dlp worked this time), 1080x1920, 30 fps, VP9 + AAC, 60.9 s. Measured with ffprobe, ffmpeg scene detection, 1 fps frame sheets, a full-resolution frame, loudnorm and a faster-whisper transcript. Eyeballed values are marked (approx). One reel only: one example, not a standard.
+
+**Confirmed from the file**
+- **Captions:** white, UPPERCASE, clean geometric sans at semibold weight (not Montserrat Black), no visible stroke or box. Cap height about 38 px (approx font size 52 px, about 4.8cqw). Block width about 570 px (about 52% of frame). Placed over the chest at about 46% of frame height (y about 885 of 1920), not bottom-third. 3 to 5 words per phrase, changing about every 0.8 to 1.6 s following speech.
+- **No accent color on caption words** in the source. The yellow appears as a **marker highlight on the example caption text inside the phone mockup**, and as a small yellow "PROOF" tag. The "one accent word per caption" idea in the first draft was not observed: treat it as optional, not as part of this style.
+- **Rhythm:** about 11 hard cuts (ffmpeg scene > 0.25) in 61 s, plus a graphic or mockup state change roughly every 1.5 to 3 s (from the 1 fps sheets). So hard cuts are about every 5 to 6 s; the speed comes from graphics, caption changes and mockup states, not from cutting the face. This is slower than the 1.2 to 2.2 s in the first draft for hard cuts.
+- **Structure (timestamps approx):** 0 to 8 s hook with a title card "CAPTION [Instagram icon] SELLING" over a collage of creator faces; 8 to 16 s proof stack (Instagram caption mockup with floating "+$1,240 / +$3,415 / +$860", follower counter +1,746 then +10,000, "920K" view badge); 16 to 29 s step 1 (open loop): script-doc graphic with colored bars [HOOK] [BODY] [PROOF] [OPEN LOOP] [CTA] and an infinity icon, then a phone mockup showing the reel looping while the caption scrolls, "Average watch time 15s then 40s" cards; 29 to 33 s turn: "MORE REACH DOES NOT = MORE BUYERS" with a glitchy icon equation, then a **joke beat** (sombrero on the speaker, "EL CAPTION" in red/green); 33 to 56 s caption mockup built live: loop closure highlighted, a "90 DAYS" proof element, "I've taught this to over 300 students 1:1 <- PROOF" tag, the CTA line "Comment SPANISH and I'll send it to you" with a comment sheet typing the keyword; 56 to 61 s back to the speaker with captions, last line "check the caption", cut to end on the open loop.
+- **The core device:** the reel **shows the caption it is teaching, on screen, as a phone mockup**, and highlights each part as the speaker names it. The mockup is the visual proof. When the background shows a graphic, the face footage is dimmed and blurred to about 30% so the card is the focus.
+- **Audio:** integrated loudness about -14.3 LUFS, true peak about -0.7 dBTP, loudness range about 4.4 LU. Use as a mastering target.
+- **Spoken pace:** about 160 words in 61 s (about 2.6 words per second).
+- **Transcript on file:** matches the lessons already in the playbook (open loop, caption closes it with value, 2 to 3 proof lines, end on a second loop that needs a comment).
+
+**New tricks worth adding to this style (hypotheses until our log confirms)**
+1. **Show the real artifact on screen:** put the caption (or the deliverable) in a phone mockup and highlight it line by line as the beat is spoken.
+2. **Dim and blur the face behind graphics** (about 30% brightness) so there is one focus.
+3. **A single humour beat around the midpoint** (sombrero, "EL CAPTION") as a pattern interrupt before the final stretch. Keep it on brand.
+4. **Proof stack early** (follower counter, view badge) within the first 16 s. For us, only real numbers, from our own accounts or verified sources.
+5. **Slower hard cuts, faster graphics:** judge rhythm by visual changes, not face cuts.
+
+**Still unmeasured**
+- Exact fonts (identification needs the creator's template), exact colors of overlay cards, shadow values, easing curves and exact SFX files. Sample colors from the file when building the template; compare SFX by ear.
 
 ## Mandatory: success interactions and pattern recognition
 

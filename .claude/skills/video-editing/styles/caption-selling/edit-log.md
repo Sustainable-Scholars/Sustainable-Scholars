@@ -7,6 +7,7 @@ One row per reel. Define success and failure signals before posting. Outcome: SU
 | (example) | "No-essay scholarship due this month" | 2.0 | 112 | yellow | 4 | low | (fill in) | (fill in) | (fill in) | (fill in) | UNKNOWN | Not posted yet |
 
 ## Hypotheses (not confirmed; need 3 consistent entries)
+- E0 (measured 2026-12-08 from the source reel): hard cuts about every 5 to 6 s, graphic state changes about every 1.5 to 3 s, captions 3 to 5 words changing every 0.8 to 1.6 s.
 - E1: a change about every 2 s raises average watch time vs slower edits.
 - E2: one highlight color on the key word raises retention vs plain captions.
 - E3: the glitch layer helps only when used on 1 to 2 moments.

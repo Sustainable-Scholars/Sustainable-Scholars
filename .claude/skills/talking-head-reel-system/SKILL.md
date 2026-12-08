@@ -66,7 +66,7 @@ Full playbook: `caption-selling-playbook`. Core in five lines:
 Sources: `video-editing` (HyperFrames editorial look), `reel-framework`, reels in `research/reel-styles.md`, the caption-selling style pack. Choose a **style pack by job**: calm editorial look (`vibe-life`) for teaching; `caption-selling` pack for conversion.
 
 ### Rhythm ladder
-`reel-framework`: a new visual or line every 3 to 5 seconds. `video-editing`: cuts as fast as 0.2 s when the energy demands, never metronomic 1 s cuts. Caption-selling reel (AI description, unmeasured): a change every 1.2 to 2.2 s. My synthesis: default to a visual or line change every 2 to 3 s; speed up on claims and numbers, slow only for a story beat or emotion; never hold one frame past about 3 s; never a perfectly even rhythm. Verify with retention data, not feel.
+`reel-framework`: a new visual or line every 3 to 5 seconds. `video-editing`: cuts as fast as 0.2 s when the energy demands, never metronomic 1 s cuts. Caption-selling source reel (measured from the MP4, 2026-12-08): hard cuts about every 5 to 6 s, but a graphic, mockup or caption change every 1.5 to 3 s; captions 3 to 5 words, 0.8 to 1.6 s each. My synthesis, now consistent with that measurement: count visual changes (graphic, caption, mockup, cut), not just face cuts, and default to one every 2 to 3 s; speed up on claims and numbers, slow only for a story beat or emotion; never hold one frame past about 3 s; never a perfectly even rhythm. Verify with retention data, not feel.
 
 ### Craft rules (from `video-editing`)
 - **Engineered hook (first 1 to 3 s):** text supers on top, a pattern interrupt, then a move into frame. Never open on a static talking head.
@@ -75,6 +75,7 @@ Sources: `video-editing` (HyperFrames editorial look), `reel-framework`, reels i
 - **Eased camera motion only:** never linear, never jittery.
 - **Captions:** kinetic, timed to the voice, one accent word per frame; one-word-at-a-time captions and a pinned headline banner for the whole video were used by the S.T.O.R.E. reel.
 - **Visuals that carried studied reels** (`research/reel-styles.md`, frame review): fake story or phone UI as the screen graphics live in; callout arrows drawn on; label pills with the key word in an accent colour; checklist panels that type in line by line; big number counters; cutaways every 2 to 3 seconds back to the face; a persistent title with a checklist HUD that highlights the current item; an infographic curve drawn live over a small picture-in-picture face with full-screen face for emotional lines; stamps and word-by-word kinetic type.
+- **Show the real artifact** (the caption or deliverable as a phone mockup, highlighted line by line as it is named), dim and blur the face to about 30% behind graphics, and place one humour beat around the midpoint (measured pattern from the caption-selling reel; test it).
 - **Real numbers only on any counter, metric card or proof graphic.** No fake earnings, followers or comments presented as ours.
 
 ### Sound (from `sound-effects`, `video-editing`)
