@@ -67,7 +67,7 @@ Shared blocks used below:
   - The Accepted Scholar: everything in the Funded Scholar, plus a merit-based college list, essay coaching, scholarship stacking sessions and bi-weekly coaching. / You want the college choice and the money handled together. / Your college list and essays are already finished.
   - The Career-Ready Scholar: everything in the Funded Scholar and Accepted Scholar, plus outreach to university admissions offices, network-building sessions, a 4-year plan with internship roadmaps. / You see college as a launch into a career, not only a way in. / You mainly need help paying for the first year.
 - **PRICES:** "**Pricing:**" then The Funded Scholar: $297; The Accepted Scholar: $897; The Career-Ready Scholar: $1,497.
-- **GUARANTEE:** "**Our guarantee:** a 10x return in scholarships secured for you [parent: your student], or we will refund you all of your money." (The written contract terms, meaning what counts as 10x, the timeframe and refund conditions, are still to be defined.)
+- **GUARANTEE:** "**Our guarantee:** a 10x return in scholarships secured for you [parent: your student], or we will refund you all of your money." **Owner definition of "10x" (2026-12-08):** we find a school or nonprofit willing to fund 10 times the amount the family paid, as total value over the college years. Minimums: Funded Scholar $297 -> $2,970; Accepted Scholar $897 -> $8,970; Career-Ready Scholar $1,497 -> $14,970 (about $3,750 a year over 4 years). Still to write into the contract: whether the minimum counts offers made or offers accepted, whether a multi-year award counts at full four-year value, how long we have to deliver, what the student must do to stay eligible for the refund (apply, respond, accept), what happens if the family declines a qualifying offer, and how and when the refund is paid. Have an attorney review the contract wording before live sends.
 - **Under-18 line (italic):** "Students under 18 need a parent or guardian’s approval before signing any agreement with us."
 - **Free first call:** "Your first one-on-one with us is free."
 
@@ -272,7 +272,7 @@ Signature: "Best regards," Cameron Cary, Sustainable Scholars Founder, with the 
 ## Before this can send
 | Item | Who | Notes |
 |---|---|---|
-| Written terms for the 10x guarantee (what counts as 10x, timeframe, refund conditions) and billing terms | Owner, advisor | Prices are in Email 4; the guarantee promise needs contract language before sending. |
+| Written contract terms for the 10x guarantee (definition now set, see GUARANTEE block; timeframe, offer-vs-accepted and refund conditions still open) and billing terms | Owner, attorney | Prices are in Email 4; the guarantee promise needs contract language before sending. |
 | Winner story | Done | Trinity, approved wording in Emails 2 and 4 (parent). |
 | Does the Matchmaking Forum record student vs parent? | Owner / Base44 | Without it the parent track cannot route. |
 | Is the one-on-one free, how long, bookable from the confirmation page? | Owner | Email 5 and Day 0 page. |
