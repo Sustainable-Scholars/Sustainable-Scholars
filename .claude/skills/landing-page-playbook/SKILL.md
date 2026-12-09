@@ -10,6 +10,7 @@ Sources (claims are the speakers' own and unverified; see `references/source-bre
 2. A shared "Landing Page Guide" 8-point checklist (screenshot from TikTok, author unnamed).
 3. TikTok by @dantebrunelli_2, "Increase your conversions asap" (9:07, on-screen title "Our Landing Pages Generate multiple 8 figures a year / Steal our process"; a screen-share of the creator's "Mastering Landing Pages" doc): the five landing page principles.
 4. TikTok by @adam_ha_yes (0:31): seven tools to make AI-built ("vibe coded") landing pages look good (design layer).
+6. TikTok clip on the @ahormozi account, "How to set up a landing page" (0:26): two tips for opt-in (squeeze) pages, below.
 5. GitHub repo `elayadesign/ai-design-skills` (MIT), skill `landing-page-design`: intake, page structure, conversion rules and a strict visual system, distilled in `references/elaya-landing-page-design.md`.
 Same creator as `meta-ads-playbook`: the contextual-targeting idea there and the ad-to-page congruence rule here are one system.
 
@@ -51,6 +52,17 @@ Everything on the page answers one of those three. More copy than that is usuall
 8. Confused people never buy: collect questions from ad comments and support email, build an FAQ, include shipping and refund policies.
 Note: this checklist is written for e-commerce product pages (shipping, safe checkout). Use points 1 to 5, 7 and 8 as-is; adapt 6 for education (see below).
 
+
+## Opt-in / squeeze page tips (source 6; speaker's own testing claims, unverified)
+1. **Delay the form until they click the button (two-step opt-in).** The page shows a button; clicking it pops the form. The speaker says this "almost always" converts higher than a form shown straight on the page, "in most of the tests that we run" (no numbers given).
+2. **Keep the opt-in page nearly empty.** "Most people put way too much on the opt-in page." Give visitors nothing else to do besides opt in; use **big curiosity and a big reason why** (the promise and the reason to act); "opt-in, get out of the way". He says this works "exceptionally well" for squeeze or opt-in pages.
+
+**Reconciling with the other sources:** two page types, choose by job.
+| Page type | Job | Content | Source |
+|---|---|---|---|
+| **Squeeze / opt-in page** | Get an email or sign-up for a free thing | Headline with big curiosity and reason, one button, form behind the button, little else | source 6 |
+| **VSL / book-a-call page** | Sell a call or a high-ticket offer to cold traffic | Headline, VSL, proof, steps, FAQ, CTAs | sources 1 and 3 |
+Both obey the rule: match the ad, make the next step obvious. For us: a scholarship deadline-list or checklist download is a squeeze page (two-step button then form, minimal); a masterclass or enrollment call page is the fuller structure. Test the two-step form (LP11) and the minimal squeeze page (LP12) on our traffic before treating either as true. Minors: the form still needs the privacy review.
 
 ## The five principles (source 3, same creator; claims unverified)
 1. **Spend about 80% of your effort above the fold** (the hero section). The creator says "statistically 60% of people won't go beneath it" (unverified figure) and that you must hook within about 5 seconds. Headline ties to the end outcome the visitor wants, in their language; do not spend the headline on who you are. Sub-headline elaborates the benefit. Aim for **two forms of social proof above the fold** (for example star-rating badge plus a banner of who you have worked with).

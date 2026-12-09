@@ -16,6 +16,8 @@ One row per page or test. Define success and failure signals before shipping. Ou
 - LP8: Specific proof (photo, outcome, source link) beats generic quotes.
 - LP9: FAQ of 5 real questions versus 8 to 12: effect on conversion for cold traffic.
 - LP10: The strict visual system (one typeface, flat backgrounds, token spacing) versus our current look: effect on conversion and bounce.
+- LP11: Two-step opt-in (button first, form on click) beats an always-visible form on opt-in rate.
+- LP12: A minimal squeeze page (headline, one button, little else) beats a fuller opt-in page for free offers.
 - LP5: A short page (the nine blocks) beats a long page.
 
 ## Confirmed patterns
