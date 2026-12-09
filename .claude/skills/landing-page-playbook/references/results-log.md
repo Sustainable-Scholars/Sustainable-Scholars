@@ -11,6 +11,9 @@ One row per page or test. Define success and failure signals before shipping. Ou
 - LP2: Contextual proof beats generic proof.
 - LP3: Written steps below the VSL raise conversion among people who do not watch it.
 - LP4: A 3 to 5 question FAQ raises conversion for cold traffic.
+- LP6: A named unique mechanism in the sub-headline raises VSL play rate (open loop).
+- LP7: Two proof types above the fold raise conversion versus one.
+- LP8: Specific proof (photo, outcome, source link) beats generic quotes.
 - LP5: A short page (the nine blocks) beats a long page.
 
 ## Confirmed patterns

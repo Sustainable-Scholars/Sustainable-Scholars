@@ -8,6 +8,8 @@ description: How to build a landing / opt-in page that converts cold ad traffic 
 Sources (claims are the speakers' own and unverified; see `references/source-breakdown.md`):
 1. TikTok by @dantebrunelli_2, "It took me way too long to learn this..." (7:39, on-screen title "The landing page structure we use to generate millions a month for our clients"), whiteboard walkthrough of a VSL-to-book-a-call opt-in page.
 2. A shared "Landing Page Guide" 8-point checklist (screenshot from TikTok, author unnamed).
+3. TikTok by @dantebrunelli_2, "Increase your conversions asap" (9:07, on-screen title "Our Landing Pages Generate multiple 8 figures a year / Steal our process"; a screen-share of the creator's "Mastering Landing Pages" doc): the five landing page principles.
+4. TikTok by @adam_ha_yes (0:31): seven tools to make AI-built ("vibe coded") landing pages look good (design layer).
 Same creator as `meta-ads-playbook`: the contextual-targeting idea there and the ad-to-page congruence rule here are one system.
 
 ## The one idea
@@ -47,6 +49,33 @@ Everything on the page answers one of those three. More copy than that is usuall
 7. Humanized social proof: real people, authentic images and reviews, not stock or influencer images.
 8. Confused people never buy: collect questions from ad comments and support email, build an FAQ, include shipping and refund policies.
 Note: this checklist is written for e-commerce product pages (shipping, safe checkout). Use points 1 to 5, 7 and 8 as-is; adapt 6 for education (see below).
+
+
+## The five principles (source 3, same creator; claims unverified)
+1. **Spend about 80% of your effort above the fold** (the hero section). The creator says "statistically 60% of people won't go beneath it" (unverified figure) and that you must hook within about 5 seconds. Headline ties to the end outcome the visitor wants, in their language; do not spend the headline on who you are. Sub-headline elaborates the benefit. Aim for **two forms of social proof above the fold** (for example star-rating badge plus a banner of who you have worked with).
+2. **People buy with emotion, not logic.** Use images, video and copy: state their problem better than they can, agitate it, then present the solution. The visitor should think "this person knows me, knows my problem, and has the solution".
+3. **Humans have short attention spans: make the page scannable.** Headings, sub-headings, bullets, bold or highlighted text, images that illustrate a point.
+4. **Social proof alone can sell, if used correctly.** (a) "Featured on" logos need a snippet of what that outlet actually said; put the quote under the logo. (b) Reviews without details are not believed: add a photo or video, the quote, the outcome you got them, the name and company, and a link to where it was written so it can be verified. (c) Choose proof that answers the visitor's objections and key questions (use your most common sales-call objections and your bad reviews), not random screenshots.
+5. **Visual hierarchy: less is more; simplicity beats creativity.** Too many options confuse people and confused people drop off. Bad: many banners, no top-to-bottom order, no clear CTA. Good: big bold headline, social proof, sub-headline, then the VSL or next step.
+Extra: a named **unique mechanism** in the sub-headline (the "WB4 method" example) creates an open loop ("what does that mean?") that pulls the visitor into the video. This is the same device as `caption-selling-playbook`'s open loop. Test it on our offers (hypothesis LP6).
+Note on use: the creator frames these as principles to understand and then plug into AI, not a layout to copy.
+
+## Design layer for AI-built pages (source 4, tools named in a 31-second video)
+The video lists seven tools; names below are from the transcript, verification status in brackets.
+1. 21st.dev: high-quality design components/assets [not checked].
+2. getdesign.md: reusable design systems of well-known brands as a DESIGN.md file for an AI agent [site exists; checked by search].
+3. WebGPU: for advanced web animation [a browser technology; not checked as a tool].
+4. impeccable.style: design prompting [referenced in reviews as a Claude Code design skill; not checked further].
+5. A GitHub repo to recreate any landing page [repo not named in the video; unknown].
+6. awesome-design-md (spoken as "awesome dash design"): a GitHub list of brand design systems in DESIGN.md form [repo exists under voltagent; checked by search].
+7. Taste Skill, a Claude skill that pushes coding agents toward distinctive, professional design [GitHub repo Leonxlnx/taste-skill, skill `design-taste-frontend`; exists; checked by search].
+How we could use them (my suggestion, nothing installed): when we have Claude build a landing page, load a design system file and a taste/design skill so output does not look generic, then check it in a real browser against the three questions and the 8-point checklist. Review any third-party skill or repo before installing; it runs with our access.
+
+## Updated rules (merged)
+- Above the fold = headline + sub-headline + (video) + two proofs + CTA; this is where most effort goes.
+- The three questions (source 1) and the five principles (source 3) agree: match the click, be believable, make the next step obvious.
+- Proof must be specific and verifiable (name, photo, outcome, source link) and chosen to answer objections.
+- For Sustainable Scholars: real student outcomes with permission only; verified award amounts; no stock "students"; no under-18 personal data without human review.
 
 ## How this maps to Sustainable Scholars (my translation, test it)
 - **Page the ad or reel CTA lands on:** a scholarship lead magnet opt-in (deadline list, essay checklist), a masterclass registration, or a book-a-call/enrollment page. Decide the one job per page.
