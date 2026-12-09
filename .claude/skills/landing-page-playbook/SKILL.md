@@ -10,6 +10,7 @@ Sources (claims are the speakers' own and unverified; see `references/source-bre
 2. A shared "Landing Page Guide" 8-point checklist (screenshot from TikTok, author unnamed).
 3. TikTok by @dantebrunelli_2, "Increase your conversions asap" (9:07, on-screen title "Our Landing Pages Generate multiple 8 figures a year / Steal our process"; a screen-share of the creator's "Mastering Landing Pages" doc): the five landing page principles.
 4. TikTok by @adam_ha_yes (0:31): seven tools to make AI-built ("vibe coded") landing pages look good (design layer).
+5. GitHub repo `elayadesign/ai-design-skills` (MIT), skill `landing-page-design`: intake, page structure, conversion rules and a strict visual system, distilled in `references/elaya-landing-page-design.md`.
 Same creator as `meta-ads-playbook`: the contextual-targeting idea there and the ad-to-page congruence rule here are one system.
 
 ## The one idea
@@ -71,6 +72,14 @@ The video lists seven tools; names below are from the transcript, verification s
 7. Taste Skill, a Claude skill that pushes coding agents toward distinctive, professional design [GitHub repo Leonxlnx/taste-skill, skill `design-taste-frontend`; exists; checked by search].
 How we could use them (my suggestion, nothing installed): when we have Claude build a landing page, load a design system file and a taste/design skill so output does not look generic, then check it in a real browser against the three questions and the 8-point checklist. Review any third-party skill or repo before installing; it runs with our access.
 
+## Build system from the Elaya repo (source 5; summary, details in `references/elaya-landing-page-design.md`)
+- **One offer, one audience, one primary action.** Do the intake first (action, offer, audience, three objections, traffic source, proof, guarantees); state assumptions and continue if unanswered.
+- **12-part structure:** above the fold (outcome-plus-audience headline, how-and-specific sub-headline, verb-plus-what-you-get CTA, one proof, hero visual), then problem to solution, 3 to 5 benefits, 3-step how it works, proof, FAQ, risk reversal, final CTA identical to the top.
+- **Output order before code:** outline, hero copy, benefits, steps, FAQ, SEO (noindex ad-only and expired pages), layout choice (A classic, B long story, C minimal, D comparison). Build section by section.
+- **Visual defaults (taste, not evidence):** one typeface, Tailwind type scale and named text styles, fixed spacing tokens, flat backgrounds, eased motion on transform and opacity only, full state set, 390 px mobile check, ship list (privacy, 404, validation, meta tags).
+- **No invented facts** (prices, stats, testimonials, logos) maps to our truth gate; use `{{placeholders}}`.
+- Differences from the video sources (FAQ size, CTA repetition) are reconciled in that file; FAQ size is hypothesis LP9.
+
 ## Updated rules (merged)
 - Above the fold = headline + sub-headline + (video) + two proofs + CTA; this is where most effort goes.
 - The three questions (source 1) and the five principles (source 3) agree: match the click, be believable, make the next step obvious.
@@ -104,4 +113,4 @@ How we could use them (my suggestion, nothing installed): when we have Claude bu
 Same rule as the `offer-packaging-positioning` playbook, section 8. For every page or test: define the job and success/failure signals before shipping; after data arrives append a row to `references/results-log.md` (page, ad/reel it pairs with, headline, blocks used, traffic type, visits, conversion, VSL watch %, outcome SUCCESS/FAILURE/MIXED/UNKNOWN, evidence). A pattern is CONFIRMED only after 3 consistent entries; review every 10 entries and monthly; log failures with the same care; never invent data; no student or parent personal data. Lead recommendations with confirmed patterns.
 
 ## Pairs with
-`meta-ads-playbook` (ad side), `reel-framework`, `caption-selling-playbook` (reel to DM/comment path), `offer-packaging-positioning` (what the page sells), `marketing-sales-playbook`, `talking-head-reel-system` (VSL video).
+`meta-ads-playbook` (ad side), `reel-framework`, `caption-selling-playbook` (reel to DM/comment path), `offer-packaging-positioning` (what the page sells), `marketing-sales-playbook`, `talking-head-reel-system` (VSL video), `references/elaya-landing-page-design.md` (build system).

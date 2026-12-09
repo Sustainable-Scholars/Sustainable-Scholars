@@ -14,6 +14,8 @@ One row per page or test. Define success and failure signals before shipping. Ou
 - LP6: A named unique mechanism in the sub-headline raises VSL play rate (open loop).
 - LP7: Two proof types above the fold raise conversion versus one.
 - LP8: Specific proof (photo, outcome, source link) beats generic quotes.
+- LP9: FAQ of 5 real questions versus 8 to 12: effect on conversion for cold traffic.
+- LP10: The strict visual system (one typeface, flat backgrounds, token spacing) versus our current look: effect on conversion and bounce.
 - LP5: A short page (the nine blocks) beats a long page.
 
 ## Confirmed patterns
