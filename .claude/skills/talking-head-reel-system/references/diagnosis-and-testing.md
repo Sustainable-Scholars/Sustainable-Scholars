@@ -49,3 +49,6 @@ Note: "I read N essays" and similar are valid only if true. Never invent a perso
 
 ### Added 2026-12-09: four-step hook variant
 When recording three hook variants, make one of them a four-step hook (Calibration, Paradox, Breadcrumb, Immersion; see `four-step-hook-formula.md`). Log which variant wins and the 3-second hold for each in `results-log.md`.
+
+### Owner-approved hook (2026-12-09)
+Parent audience, four-step structure: "If you've spent your weekends on scholarship websites and still have nothing to show for it, don't search for more scholarships. Look at which colleges already pay students like yours." Owner liked it. Status: approved to script, NOT yet posted or tested. Verify the underlying claim and avoid guarantee wording before use. Log its 3-second hold in `results-log.md` once posted.
