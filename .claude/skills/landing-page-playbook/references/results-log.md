@@ -1,0 +1,17 @@
+# Results log: landing page playbook (append-only)
+
+One row per page or test. Define success and failure signals before shipping. Outcome: SUCCESS / FAILURE / MIXED / UNKNOWN. Never invent data. No student or parent personal data. CONFIRMED needs 3 consistent entries.
+
+| Date | Page / URL | Paired ad or reel | Headline | Blocks used | Traffic (cold/warm) | Visits | Conversion | VSL watch % / drop-off | Outcome | Evidence / pattern note |
+|---|---|---|---|---|---|---|---|---|---|---|
+| (example) | Scholarship deadline list opt-in | Reel "3 due Friday" | "3 scholarships due Friday" | headline, sub, proof, FAQ | cold | (fill in) | (fill in) | n/a | UNKNOWN | Not shipped yet |
+
+## Hypotheses (unverified)
+- LP1: Headline congruent with the ad beats a generic headline on conversion.
+- LP2: Contextual proof beats generic proof.
+- LP3: Written steps below the VSL raise conversion among people who do not watch it.
+- LP4: A 3 to 5 question FAQ raises conversion for cold traffic.
+- LP5: A short page (the nine blocks) beats a long page.
+
+## Confirmed patterns
+(none yet)
