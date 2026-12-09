@@ -25,3 +25,5 @@ One row per page or test. Define success and failure signals before shipping. Ou
 
 ## Confirmed patterns
 (none yet)
+- LP16: A parent-facing page that names the free-site overwhelm and shows a curated shortlist example converts better than a feature list.
+- LP17: An optional parent email field with a clear reason raises parent reach without hurting intake completion.
