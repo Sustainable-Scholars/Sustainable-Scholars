@@ -59,3 +59,23 @@ School counselors, doing it themselves, free scholarship websites (the main loss
 ## Hypotheses to log (unverified)
 - LP16: A parent-facing page that names the free-site overwhelm and shows a curated shortlist example converts better than a feature list.
 - LP17: Adding an optional parent email field with a clear reason raises parent reach without hurting intake completion.
+
+## Owner answers, 2026-12-09 (supersede the open items above where stated)
+- Admission minimums: **3.3 GPA and 1100 SAT or 27 ACT**.
+- Tiers: **$1,497 (highest), $897, $297**. Payment plan: 3 installments.
+- Guarantee, owner terms: refund of the program price if the student does not land **accepted** scholarship awards totaling **10x the price paid**, **provided the family followed all program rules**. Merit aid counts; need-based does not necessarily count. The window runs to the **start of the student's freshman year**. It is a **refund**, not covering a full ride. **Sustainable Scholars decides.** Still needs plain-language written terms and legal review; "we decide" and "followed all rules" must be spelled out on the page and in the contract.
+- Survey: lead with qualitative feedback (4 responses, so no statistics).
+- Income data: never report or display.
+- Age: **no students under 13.** Add an age gate to the intake form.
+- Testimonials: all student testimonials approved. Feature **Trinity** (2 full rides to HBCUs; praised the realistic advice). Exact quote text still needed.
+- Pricing on page: **hidden**; price is shared on the call.
+- Look: dark and gold, with the crest logo.
+- One core page with source-matched headline variants: approved.
+- Tools: Figma and Canva connectors are active.
+
+## September 2026 social posts (read via vidIQ, TikTok @sustainable_scholars)
+- Sept 15-16 carousels: launch of "The Success Circle" / "Success Cohort", **10 spots, applications closed Oct 1**. Bullets: curated matchmaking to full-ride programs, FAFSA + CSS Profile support done with you, a 4-year roadmap, a network built for success, workbook for the 2027 FAFSA, access to premier scholarships, 1-on-1 and group coaching.
+- Sept 20 video: "scholarship search is Target with no signs; the Success Circle points you to the aisle." Components shown: Personal Match Engine, 1-on-1 Strategy, deadline accountability until you win.
+- Sept 23 video: "paying for college alone is hard mode; the Success Circle is easy mode."
+- Sept 20 founder story: left money on the table; a classmate with a lower GPA got nearly a full ride by being matched to the right schools first. **Confirm it is true before reusing it on the page.**
+- Consistency flags: the September on-screen text said "FOUNDING CYCLE, 10 SEATS, FREE." The current offer is paid. Do not reuse "free", "10 seats" or Oct 1 language. Any scarcity claim must be true for the current cohort.
