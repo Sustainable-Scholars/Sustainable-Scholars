@@ -11,6 +11,7 @@ Sources (claims are the speakers' own and unverified; see `references/source-bre
 3. TikTok by @dantebrunelli_2, "Increase your conversions asap" (9:07, on-screen title "Our Landing Pages Generate multiple 8 figures a year / Steal our process"; a screen-share of the creator's "Mastering Landing Pages" doc): the five landing page principles.
 4. TikTok by @adam_ha_yes (0:31): seven tools to make AI-built ("vibe coded") landing pages look good (design layer).
 6. TikTok clip on the @ahormozi account, "How to set up a landing page" (0:26): two tips for opt-in (squeeze) pages, below.
+7. TikTok by @adam_ha_yes (4:28), "seven steps to a high converting landing page": a 7-check pre-launch test, below.
 5. GitHub repo `elayadesign/ai-design-skills` (MIT), skill `landing-page-design`: intake, page structure, conversion rules and a strict visual system, distilled in `references/elaya-landing-page-design.md`.
 Same creator as `meta-ads-playbook`: the contextual-targeting idea there and the ad-to-page congruence rule here are one system.
 
@@ -52,6 +53,17 @@ Everything on the page answers one of those three. More copy than that is usuall
 8. Confused people never buy: collect questions from ad comments and support email, build an FAQ, include shipping and refund policies.
 Note: this checklist is written for e-commerce product pages (shipping, safe checkout). Use points 1 to 5, 7 and 8 as-is; adapt 6 for education (see below).
 
+
+## Pre-launch 7 checks (source 7; speaker's claims unverified; startup/SaaS context)
+Run before sending traffic. If it does not pass, fix it first.
+1. **Fast?** Target about 1 to 1.5 s load, not 2 s plus; he claims each extra second loses 10 to 15% of traffic (unverified figure). Test with Google Lighthouse; drop heavy assets that slow the page.
+2. **Low-friction CTA?** Ask for a small step first (try free, newsletter, look around), not payment immediately; give people a reason or incentive to book a demo.
+3. **Top-of-fold test:** can someone tell what you do without scrolling? Header in one or two plain sentences, body copy with a hint of who it is for, the low-friction CTA, and a product image or context visual.
+4. **Social proof, even when new:** quotes from relevant people in your field, investors if you have them, then collect text and video testimonials as users arrive; more is better. (For us: only real, permissioned quotes, and never imply an endorsement that was not given.)
+5. **A demo or walkthrough:** a simple screen-share or "hi, I'm X, I built this because..." video builds trust; it need not be expensive.
+6. **Branding that looks current and fits the audience:** not dated, not clip art; templates (Framer, WordPress) are fine if design is not a strength.
+7. **"Is it for me?" test:** it is obvious who the page is for and who it is not for; use the audience's own lingo; "everything for everyone" does not convert; the more specific, the better.
+Speaker's results claim ("5% to 40 to 60% in two leads") is unclear and unverified; do not use it as a benchmark.
 
 ## Opt-in / squeeze page tips (source 6; speaker's own testing claims, unverified)
 1. **Delay the form until they click the button (two-step opt-in).** The page shows a button; clicking it pops the form. The speaker says this "almost always" converts higher than a form shown straight on the page, "in most of the tests that we run" (no numbers given).

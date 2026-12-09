@@ -18,6 +18,9 @@ One row per page or test. Define success and failure signals before shipping. Ou
 - LP10: The strict visual system (one typeface, flat backgrounds, token spacing) versus our current look: effect on conversion and bounce.
 - LP11: Two-step opt-in (button first, form on click) beats an always-visible form on opt-in rate.
 - LP12: A minimal squeeze page (headline, one button, little else) beats a fuller opt-in page for free offers.
+- LP13: Page load under about 1.5 s (Lighthouse) raises conversion versus slower loads, on our traffic.
+- LP14: A short founder/host intro or walkthrough video raises conversion for cold traffic.
+- LP15: A small first ask (free checklist) before a paid or call CTA raises overall funnel conversion.
 - LP5: A short page (the nine blocks) beats a long page.
 
 ## Confirmed patterns
