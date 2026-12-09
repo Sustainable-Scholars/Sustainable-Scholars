@@ -20,6 +20,9 @@ A pattern is CONFIRMED only after 3 consistent entries. Review every 10 entries 
 - H-TH5: Ending on a caption-pointing open loop raises keyword comments versus a plain CTA, without lowering sends per reach.
 - H-TH7: Reels with meme cues (including in the first 7 seconds) versus functional-only cues, and light versus heavy meme density: effect on average watch time and sends, split by audience (student vs parent).
 - H-TH8: Recording three hook variants per script and re-posting the best improves 3-second hold over single-hook posting.
+- H-TH9: Hooks built with the four-step formula (Calibration, Paradox, Breadcrumb, Immersion) hold more viewers at 3 seconds than our current hooks, compared on matched topics.
+- H-TH10: A loop ending (last line points back to the start, final frame matches the first) raises average watch time and replays versus a standard CTA ending; check it does not lower keyword comments.
+- H-TH11: On a single continuous take, an overlay graphic every 2 to 3 seconds retains as well as hard cuts every 2 to 3 seconds, at lower edit time.
 - H-TH6: Teaching reels in the calm `vibe-life` look versus `caption-selling` look: which wins per job.
 
 ## Entries

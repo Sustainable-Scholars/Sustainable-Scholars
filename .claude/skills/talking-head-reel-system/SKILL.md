@@ -47,6 +47,7 @@ Time budget for a 45 to 60 second reel (my adaptation, test it): hook 0 to 3 s; 
 ### Hook toolkit (all hypotheses from the speakers; test them)
 - **Super hook, three lines as one hook inside about 5 to 10 s** (source: TikTok coaching reel in `reel-framework/references/super-hook-formula.md`): (1) pain point that calls out the ideal viewer, (2) social proof or a named authority group the viewer trusts, (3) a rehook that is a small flaw or catch, not a big claim ("but there is one annoying thing about it").
 - **S.T.O.R.E.** (talking-head "yap" reel, `references/store-method.md` in `reel-framework`): Shocking opener, Text hook that complements it, Order (most to least interesting so early viewers stay), Retention (every cut earns its place), Element (an ending worth rewatching). It has no super hook or open loop; keep those.
+- **Four-step hook: Calibration, Paradox, Breadcrumb, Immersion** (Instagram hook-teaching reel by a content agency owner; speaker's claim, unverified, see `references/four-step-hook-formula.md`): zoom the topic to a problem the viewer already has, remove the fixes they reach for so the solution sounds impossible, hint at the answer without giving it, then swap plain words for pictureable ones ("lying awake at 3am"). Fill-in template and Sustainable Scholars draft hooks are in the reference. Use it as one of the three hook variants in the A/B plan.
 - **3-Yes** (Instagram growth 3-step reel): pain and problem in 1 to 3 seconds so the viewer says "that's me"; proof so they say "I believe you"; payoff so they say "this helped me".
 - **Three retention triggers** (same reel): open loops, pattern interrupts (change angle, B-roll, graphics), mini payoffs throughout.
 - **Signature series** (same reel, hypothesis for us): one repeatable format with a fixed title card, linked episodes. Not covered by the other beats.
@@ -122,14 +123,15 @@ Same rule as the `offer-packaging-positioning` playbook, section 8. First read `
 - `references/sound-cue-library.md`: functional and meme sound cue map, rules, licence handling.
 - `references/diagnosis-and-testing.md`: 3-hook A/B, retention-curve diagnosis table, post-mortem, hook bank.
 - `references/production-and-delivery.md`: shoot, audio, delivery, cover frame, publish and repurposing checklists.
-- `references/results-log.md`: log, signals, hypotheses H-TH1 to H-TH6.
+- `references/four-step-hook-formula.md`: Calibration, Paradox, Breadcrumb, Immersion hook template, SS draft hooks, measured notes from the source reel.
+- `references/results-log.md`: log, signals, hypotheses H-TH1 to H-TH11.
 
 ## Source map and confidence
 | Section | From | Confidence |
 |---|---|---|
 | Part 1 | `content-principles` | The author's priors, not rules |
 | Part 2 beats | `reel-framework` (kierzacporter) | Shared by the user as proven; time budget is mine |
-| Hook toolkit | TikTok coaching reel, yap reel, Instagram growth reel | Speakers' claims, unverified |
+| Hook toolkit | TikTok coaching reel, yap reel, Instagram growth reel, Instagram four-step hook reel (2026-12-09) | Speakers' claims, unverified |
 | Part 3 | `caption-selling-playbook` and research | Mixed; see that file's source table |
 | Part 4 | `video-editing`, `sound-effects`, `research/reel-styles.md` | Craft rules from skills; rhythm ladder is a synthesis |
 | Remotion path | `remotion-*` skills (`references/remotion-path.md`) | Vendor-skill rules; items marked synthesis are mine |

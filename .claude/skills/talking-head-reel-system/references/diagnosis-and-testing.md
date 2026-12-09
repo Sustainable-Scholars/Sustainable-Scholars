@@ -46,3 +46,6 @@ Fill the bracket with a verified specific, never a guess.
 - "Parents: if your [grade] hasn't done [step] by [date], do this tonight."
 - "Three words that make a scholarship committee keep reading."
 Note: "I read N essays" and similar are valid only if true. Never invent a personal claim.
+
+### Added 2026-12-09: four-step hook variant
+When recording three hook variants, make one of them a four-step hook (Calibration, Paradox, Breadcrumb, Immersion; see `four-step-hook-formula.md`). Log which variant wins and the 3-second hold for each in `results-log.md`.
