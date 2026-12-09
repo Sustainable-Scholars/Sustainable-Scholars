@@ -1,6 +1,6 @@
 # Elaya `landing-page-design` skill: distilled for our playbook
 
-Source: https://github.com/elayadesign/ai-design-skills (skill `landing-page-design`, about 3,700 words; commit 456d9e0, read 2026-12-09). License: MIT, copyright 2026 Elaya. The skill itself credits parts to Leon Lin's `taste-skill` (also MIT) and a contributor for the no-invented-facts rule. This file is our own condensed rewrite with attribution; it does not copy the skill wholesale. The repo also holds `figma-designer` (Figma workflow, about 3,800 words), not integrated here; ask if you want it added.
+Source: https://github.com/elayadesign/ai-design-skills (skill `landing-page-design`, about 3,700 words; commit 456d9e0, read 2026-12-09). License: MIT, copyright 2026 Elaya. The skill itself credits parts to Leon Lin's `taste-skill` (also MIT) and a contributor for the no-invented-facts rule. This file is our own condensed rewrite with attribution; it does not copy the skill wholesale. The repo's second skill, `figma-designer` (Figma workflow, about 3,800 words), is saved in the vault as its own skill: `.claude/skills/figma-designer/`.
 
 Confidence: this is one designer's rule set, built for AI coding agents. Part A (strategy) is conventional conversion practice and agrees with our other sources. Part B (visual rules) is **taste, not evidence**: nothing in the repo shows these rules raise conversion. Treat them as a consistent default that stops generic AI-looking pages, and test against our own results.
 
