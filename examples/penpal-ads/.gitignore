@@ -1,0 +1,5 @@
+node_modules/
+*_seg*.mp4
+*_silent.mp4
+draft.mp4
+*.pcm
