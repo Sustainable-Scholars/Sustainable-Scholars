@@ -5,3 +5,5 @@ draft.mp4
 *.pcm
 check1.png
 render.log
+*.log
+check.png
