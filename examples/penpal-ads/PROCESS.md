@@ -94,3 +94,7 @@ cd examples/penpal-ads
 node shared/render.mjs b-slow/penpal-slow-v3.html check.png --stills 1,3,5,7   # contact sheet
 node shared/render.mjs b-slow/penpal-slow-v3.html out.mp4 30 3 2               # fps, blur subframes, workers
 ```
+
+## Making it public-ready
+
+These videos are mock-ups: code-made visuals and synthesised music. The vault skill [`pro-video-stack`](../../.claude/skills/pro-video-stack/SKILL.md) lists the third-party tools that would take them to a public, ad-ready finish (Blender/Three.js 3D, real or AI footage, ElevenLabs voice, licensed music from Epidemic Sound/Artlist, real SFX, -14 LUFS mastering, DaVinci Resolve, Frame.io review, Meta/YouTube ad testing) and the delivery checklist to run before posting.
