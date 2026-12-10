@@ -152,8 +152,8 @@ function squashAt(t){let p=0;for(const [te,a] of [[T.tap1,1],[T.lock2,.4],[T.pil
 
 /* ---------- camera (baked) ---------- */
 const AN=[[1960,-30,.88],[1960,1470,.88],[0,1560,.88],[-60,3000,.9],[1850,3000,.9]];
-const anchorX=kf([[0,0],[b(5),0],[T.fly1[1]+.3,AN[0][0]],[T.fly2[0],AN[0][0]],[T.fly2[1]+.3,AN[1][0]],[T.fly3[0],AN[1][0]],[T.fly3[1]+.3,AN[2][0]],[T.fly4[0],AN[2][0]],[T.fly4[1]+.2,AN[3][0]],[T.send+.1,AN[3][0]],[T.send+.8,AN[4][0]],[T.pull,AN[4][0]],[T.pull+1.2,900],[30,900]]);
-const anchorY=kf([[0,0],[b(5),0],[T.fly1[1]+.3,AN[0][1]],[T.fly2[0],AN[0][1]],[T.fly2[1]+.3,AN[1][1]],[T.fly3[0],AN[1][1]],[T.fly3[1]+.3,AN[2][1]],[T.fly4[0],AN[2][1]],[T.fly4[1]+.2,AN[3][1]],[T.send+.1,AN[3][1]],[T.send+.8,AN[4][1]],[T.pull,AN[4][1]],[T.pull+1.2,1500],[30,1500]]);
+const anchorX=kf([[0,0],[b(5),0],[T.fly1[1]+.3,AN[0][0]],[T.fly2[0],AN[0][0]],[T.fly2[1]+.3,AN[1][0]],[T.fly3[0],AN[1][0]],[T.fly3[1]+.3,AN[2][0]],[T.fly4[0],AN[2][0]],[T.fly4[1]+.2,AN[3][0]],[T.send+.05,AN[3][0]],[T.send+.65,AN[4][0]],[T.pull,AN[4][0]],[T.pull+1.2,900],[30,900]]);
+const anchorY=kf([[0,0],[b(5),0],[T.fly1[1]+.3,AN[0][1]],[T.fly2[0],AN[0][1]],[T.fly2[1]+.3,AN[1][1]],[T.fly3[0],AN[1][1]],[T.fly3[1]+.3,AN[2][1]],[T.fly4[0],AN[2][1]],[T.fly4[1]+.2,AN[3][1]],[T.send+.05,AN[3][1]],[T.send+.65,AN[4][1]],[T.pull,AN[4][1]],[T.pull+1.2,1500],[30,1500]]);
 const lzF=kf([[0,0],[b(5),0],[T.fly1[1]+.3,Math.log(AN[0][2])],[T.fly2[0],Math.log(AN[0][2])],[T.fly2[1]+.3,Math.log(AN[1][2])],[T.fly3[0],Math.log(AN[1][2])],[T.fly3[1]+.3,Math.log(AN[2][2])],[T.fly4[0],Math.log(AN[2][2])],[T.fly4[1]+.2,Math.log(AN[3][2])],[T.send+.1,Math.log(AN[3][2])],[T.send+.8,Math.log(AN[4][2])],[T.pull,Math.log(AN[4][2])],[T.pull+1.3,Math.log(.28)],[b(45),Math.log(.28)],[T.cta+.3,Math.log(1.0)],[30,Math.log(1.0)]]);
 const tiltF=kf([[0,0],[T.pull+.2,0],[T.pull+1.5,13],[b(45),13],[T.cta,0],[30,0]]);
 const ayF=kf([[0,1075],[T.fly1[0],1075],[T.fly1[1]+.3,1100],[T.pull-.3,1100],[T.pull,1100],[T.pull+1.3,930],[b(45),930],[T.cta+.3,1020],[30,1020]]);
@@ -333,7 +333,7 @@ function drawS3(t){
 /* S4a */
 const s4=phone(0,3000);
 mk('a',s4,'Share yours',{left:'28px',top:'88px',fontSize:'42px',fontWeight:700,letterSpacing:'-.04em'});
-const FLD=[['NAME','Their name',T.name,150],['EMAIL','name@example.com',T.email,270],['COMPANY','Harbor & Vale',T.comp,390]];
+const FLD=[['NAME','Their name',T.name[0],150],['EMAIL','name@example.com',T.email[0],270],['COMPANY','Harbor & Vale',T.comp[0],390]];
 const fldEls=FLD.map(f=>{mk('a',s4,f[0],{left:'30px',top:f[3]+'px',fontFamily:'JetBrains Mono',fontSize:'17px',color:'#9A93A8',letterSpacing:'.1em'});
  const bx=mk('abs',s4,'',{left:'28px',top:(f[3]+26)+'px',width:'316px',height:'64px',borderRadius:'18px',background:'#241E30',border:'2px solid #3A3346'});
  const tx=mk('a',bx,'',{left:'20px',top:'15px',fontSize:'26px'});return{bx,tx};});
@@ -491,7 +491,7 @@ window.buildAudio=async function(ctx){
  TN(T.scan[0],T.scan[1]-T.scan[0],{f:400,f2:2400,fd:T.scan[1]-T.scan[0],g:.1,a:.5});
  mar(T.lock2,88,1);bell(T.lock2,1760,.8);TN(T.lock2,.3,{f:130,f2:60,fd:.1,g:.4});pop(T.node2);mar(T.node2,86,.9);
  pop(T.pill,.8);whoosh(T.pill,T.pillLand-T.pill,true,.3);tick(T.tap3,2600);mar(T.tap3,81,.8);N(T.tap3+.1,.4,{f:1200,f2:3000,g:.15,a:.2});pop(T.node3);mar(T.node3,88,.9);
- [[T.name,10],[T.email,16],[T.comp,13]].forEach(([s,n],i)=>{const d=i==2?T.send-.02-s:.4;for(let k=0;k<n;k++)tick(s+k*d/n,2200+(k%3)*160,.55);});
+ [[T.name[0],10],[T.email[0],16],[T.comp[0],13]].forEach(([s,n],i)=>{const d=i==2?T.send-.02-s:.4;for(let k=0;k<n;k++)tick(s+k*d/n,2200+(k%3)*160,.55);});
  whoosh(T.send,.5,true,.5);mar(T.thanks,88,.9);mar(T.thanks+.12,93,.9);
  T.dep.forEach((d,i)=>{whoosh(d,T.depDur,false,.4);pop(d+T.depDur);mar(d+T.depDur,84+i*3,1);tick(d+T.depDur+.25,3000+i*300);});
  SMALL.forEach((s,k)=>pop(s,.4));
