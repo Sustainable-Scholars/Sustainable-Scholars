@@ -63,3 +63,21 @@ Window: Nov 10 to Dec 10, 2026. Three niches: college scholarships, education, s
 4. **Credential in the hook** (self-dev niche) fits "scholarship coach who got students full rides", only with verified claims.
 5. **Comment keyword CTA** is common; follow `caption-selling-playbook` (deliverable must exist, no engagement bait).
 Log any reel we make from these in `talking-head-reel-system/references/results-log.md`.
+
+
+## Addendum: real last30days run with the ScrapeCreators key (2026-12-10, `--quick`, TikTok + Instagram + Hacker News)
+Command shape: `SCRAPECREATORS_API_KEY=proxy-injected python3 scripts/last30days.py "<topic>" --auto-resolve --quick --days 30 --search tiktok,instagram,hackernews --emit md` (the cloud proxy injects the real key; on a normal machine put the real key in `~/.config/last30days/.env`, see `references/setup-wizard.md`). Cost: about 31 ScrapeCreators credits for all three runs (balance went from 99 to 68; the free allowance appears to be about 100, unverified). `--quick` returned few items; use `--deep` for a fuller report and expect higher credit use.
+
+**College scholarships (strong result, 12 items).** Highest engagement:
+- @ryanchoice_ (Instagram): tier-list reel, "Easy scholarships you can actually win", Coca-Cola Scholars as "F tier", 53.5K views, 3,572 likes. Format: ranked tier list that tells viewers which famous scholarship to skip.
+- @kollegio.ai (Instagram): "due tomorrow, no essay" list, 55.6K views, 894 comments.
+- @the.scholarship.m (TikTok): "4 scholarships for student-athletes", 117.5K views.
+- @thescholarshipmama (TikTok): "opens TODAY, over $2.6 million, only 2.5 GPA needed", 83.6K views; student-athlete list, 17.1K views.
+- @girls.on.campus (Instagram): small $250 to $1,000 scholarships, comment LIST for a Google Doc, 1.8K views.
+Pattern: "closes soon" or "opens today" deadlines, GPA minimums stated up front, no-essay framing, comment-a-word delivery of a list. We must verify every deadline and amount before using the idea (all unverified here). One @the.scholarship.m post names a "Cameron Impact Scholarship" with 3,000-application cap language; treat as unverified and do not repeat it.
+
+**Education (thin, 4 items).** Finals-season study plans from an AI tool (@kate.studytime, 51.3K views), "LMK what else y'all do" finals tips (11.7K), explain-it-like-a-reality-show note taking (@studywithvicki, 11.8K). Too few items to call a pattern; the vidIQ table above is the better evidence.
+
+**Self-development (thin, 4 items, mostly small accounts).** Habit lists and "5 steps to build new habits in 2027" (1.3K views). Nothing here adds to the vidIQ table. A broader topic wording or `--deep` would likely help.
+
+Takeaway: last30days works best on specific topics like the scholarship one; vague topics ("study tips") return few items. Next runs should use sharper topics (for example "FAFSA", "no essay scholarships", "full ride scholarships", "SAT December").
