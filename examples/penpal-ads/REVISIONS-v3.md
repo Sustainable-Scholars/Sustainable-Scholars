@@ -57,3 +57,11 @@ Folder `d-network/`, files `penpal-network.html` / `.mp4`, 1080x1920, **15.0 s**
 ## For every video
 - Same render and checking steps as before: stills check, draft, final at 30 fps / 3 subframes / 1 worker (4 cores shared by three renders). Check 9+ frames **from the final MP4**, including every text beat, and confirm each line is readable (fully visible, not overlapped). Report volumedetect levels.
 - Don't commit; the orchestrator does.
+
+## C v3: one-take, new network ending (client add-on)
+Client likes the zoom-out that reveals where the card has travelled. Keep everything up to and including that reveal (about 21.4-23.5 s). Then end on the **network effect** from B and A, made beautiful:
+- From the revealed route, the card's path becomes the trunk: each contact node sprouts branches that grow outward (organic curves, staggered draw-on), their own contacts branch again, and the whole frame fills with a glowing branching map of people (avatars and person dots, violet lines with soft light pulses travelling along them toward the centre).
+- Camera keeps a slow, smooth pull-back plus a slight rotation; depth with near/far nodes (size, blur, opacity) so it feels 3D.
+- Last 3.5 s: the map softly dims behind a dark radial plate; the card at the centre, "Turn every hello into a connection.", pill "Create your free card", `penpal.cards`, held still. Nothing crosses the text.
+- Same readability rule and quiet SFX; music swells gently with the branching.
+- Files: `c-onetake/penpal-onetake-v3.html` / `.mp4`, 30.0 s. Start after D is finished (shares the same network code, so reuse it).
