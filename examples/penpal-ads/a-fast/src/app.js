@@ -175,19 +175,19 @@ const sc = (a, b, l) => { const s = scene(a, b, l); S.push(s); return s; };
 
 // ===== S1 HOOK =====
 const s1 = sc(0, bt(2), 'THE HOOK');
-const s1row = T(s1.lo, '<span class="ib">YOU</span> <span class="ib">MET</span>', 'h', { fontSize: '224px', color: LIGHT });
+const s1row = T(s1.lo, '<span class="ib">YOU</span> <span class="ib">MET</span>', 'h', { fontSize: '196px', color: LIGHT });
 const s1w = s1row.querySelectorAll('span');
-const s1echo = T(s1.lo, '40', 'h', { fontSize: '640px', lineHeight: '.8', color: 'transparent', webkitTextStroke: `4px ${VIOLET}` });
-const s1n = T(s1.lo, '40', 'h', { fontSize: '640px', lineHeight: '.8', color: LAV });
-const s1p = T(s1.lo, 'PEOPLE', 'h', { fontSize: '236px', color: LIGHT });
+const s1echo = T(s1.lo, '40', 'h', { fontSize: '540px', lineHeight: '.8', color: 'transparent', webkitTextStroke: `4px ${VIOLET}` });
+const s1n = T(s1.lo, '40', 'h', { fontSize: '540px', lineHeight: '.8', color: LAV });
+const s1p = T(s1.lo, 'PEOPLE', 'h', { fontSize: '206px', color: LIGHT });
 s1.update = t => {
   const push = 1 + t * .05;
   const sl = (e, t0, from) => { const d = t - t0; if (d < 0) { e.style.opacity = 0; return; } const p = spring(d, 28, .55); e.style.opacity = 1; e.style.transform = `scale(${lerp(from, 1, p)})`; };
-  put(s1row, 540, 570, { s: push }); s1row.style.opacity = 1;
+  put(s1row, 540, 480, { s: push }); s1row.style.opacity = 1;
   sl(s1w[0], 0, 1.9); sl(s1w[1], bt(.5), 1.9);
-  { const d = t - bt(1); const p = spring(d, 26, .5); put(s1n, 540, 980, { s: d < 0 ? 0 : lerp(2.4, 1, p) * push, op: d < 0 ? 0 : 1 });
-    const e = clamp(d / .5); put(s1echo, 540, 980, { s: 1 + e * .35, op: d < 0 ? 0 : (1 - e) * .85 }); }
-  { const d = t - bt(1.5); const p = spring(d, 26, .55); put(s1p, 540, 1340 - (1 - p) * 90, { s: d < 0 ? 0 : lerp(1.5, 1, p) * push, op: d < 0 ? 0 : 1 }); }
+  { const d = t - bt(1); const p = spring(d, 26, .5); put(s1n, 540, 860, { s: d < 0 ? 0 : lerp(2.4, 1, p) * push, op: d < 0 ? 0 : 1 });
+    const e = clamp(d / .5); put(s1echo, 540, 860, { s: 1 + e * .35, op: d < 0 ? 0 : (1 - e) * .85 }); }
+  { const d = t - bt(1.5); const p = spring(d, 26, .55); put(s1p, 540, 1240 - (1 - p) * 90, { s: d < 0 ? 0 : lerp(1.5, 1, p) * push, op: d < 0 ? 0 : 1 }); }
 };
 
 // ===== S2 LAST NIGHT =====
@@ -202,7 +202,7 @@ s2.update = t => {
   const a = t - bt(2), b = t - bt(2.5), c = t - bt(3);
   put(s2a, 540, 560, { s: a < 0 ? 0 : lerp(1.7, 1, spring(a, 28, .55)), op: a < 0 ? 0 : 1 });
   put(s2b, 540, 800, { s: b < 0 ? 0 : lerp(1.7, 1, spring(b, 28, .55)), op: b < 0 ? 0 : 1 });
-  const k = clamp(c * 6); put(s2lab, 540, 1090, { op: k, s: 1 });
+  const k = clamp(c * 14); put(s2lab, 540, 1090, { op: k, s: 1 });
   const v = c < 0 ? 40 : Math.round(lerp(40, 3, easeOut(seg(t, bt(3), bt(3.7)))));
   const done = t >= bt(3.7);
   const flick = !done && Math.floor(t * 30) % 2 === 0;
@@ -224,10 +224,10 @@ function paperHTML(i) {
   return `${blk}<div style="left:24px;top:30px;font:700 23px 'Inter Tight';color:#2A2530;white-space:nowrap">${nm}</div><div style="left:24px;top:62px;width:${90 + (i * 13) % 60}px;height:8px;background:#D5D0C6"></div><div style="left:24px;top:80px;width:${60 + (i * 7) % 90}px;height:8px;background:#E0DBD1"></div><div style="left:24px;top:132px;font:500 15px 'JetBrains Mono';color:#5B5566;white-space:nowrap">${ph}</div><div style="left:24px;top:110px;width:150px;height:6px;background:#DAD5CB"></div>`;
 }
 const papers = [];
-for (let i = 0; i < 34; i++) {
+for (let i = 0; i < 48; i++) {
   const root = D(p3d, { width: '300px', height: '172px', transformStyle: 'preserve-3d', display: 'none' });
   D(root, null, paperHTML(i), 'pp'); D(root, null, '', 'ppb');
-  papers.push({ root, ts: bt(4) + R3() * .36, y0: -180 - R3() * 1500, x: 40 + R3() * 1000, z: -520 + R3() * 820, v: 1700 + R3() * 900, g: 700 + R3() * 600, rx: R3() * 360, ry: R3() * 360, rz: R3() * 360, wx: (R3() - .5) * 900, wy: (R3() - .5) * 900, wz: (R3() - .5) * 500, sc: .8 + R3() * .5 });
+  papers.push({ root, ts: bt(4) + R3() * .3, y0: -180 - R3() * 3000, x: 40 + R3() * 1000, z: -520 + R3() * 820, v: 1700 + R3() * 900, g: 700 + R3() * 600, rx: R3() * 360, ry: R3() * 360, rz: R3() * 360, wx: (R3() - .5) * 900, wy: (R3() - .5) * 900, wz: (R3() - .5) * 500, sc: .8 + R3() * .5 });
 }
 const lastP = D(p3d, { width: '300px', height: '172px', transformStyle: 'preserve-3d', display: 'none' }); D(lastP, null, paperHTML(3), 'pp'); D(lastP, null, '', 'ppb');
 const lastFold = D(lastP, { width: '300px', height: '172px', background: 'repeating-linear-gradient(115deg,rgba(0,0,0,.0) 0 14px,rgba(0,0,0,.16) 15px 17px)', opacity: 0, backfaceVisibility: 'hidden' });
@@ -260,8 +260,8 @@ s3.update = t => {
 
 // ===== S4 OPEN LOOP =====
 const s4 = sc(bt(8), bt(10), 'THE TURN');
-const s4a = T(s4.hi, 'There’s a better', 'h2', { fontSize: '128px' });
-const s4b = T(s4.hi, 'way to say <span class="serif" style="color:#C9B8FF;font-size:1.18em;letter-spacing:-.01em">hello.</span>', 'h2', { fontSize: '128px' });
+const s4a = T(s4.hi, 'There’s a better', 'h2', { fontSize: '108px' });
+const s4b = T(s4.hi, 'way to say <span class="serif" style="color:#C9B8FF;font-size:1.1em;letter-spacing:-.01em">hello.</span>', 'h2', { fontSize: '108px' });
 const dot = D(s4.hi, { width: '40px', height: '40px', borderRadius: '50%', background: VIOLET });
 s4.update = t => {
   const parts = [[s4a, bt(8)], [s4b, bt(8) + .26]];
@@ -319,11 +319,11 @@ s7.update = t => {
   const lock = bt(18.7);
   const box = t < lock ? lerp(1000, 300, easeOut(seg(t, bt(17), lock))) : 300 + 30 * Math.max(0, 1 - (t - lock) * 8) * Math.cos((t - lock) * 40);
   const sc = t >= lock;
-  br.forEach((e, i) => { const sx = i % 2 ? 1 : -1, sy = i < 2 ? -1 : 1; put(e, 540 + sx * (box / 2 - 45), 920 + sy * (box / 2 - 45), { s: 1, op: 1 }); e.style.borderColor = sc ? '#fff' : LAV; });
+  br.forEach((e, i) => { const sx = i % 2 ? 1 : -1, sy = i < 2 ? -1 : 1; put(e, 540 + sx * (box / 2 - 45), 980 + sy * (box / 2 - 45), { s: 1, op: 1 }); e.style.borderColor = sc ? '#fff' : LAV; });
   const sp = seg(t, bt(18.75), bt(19.6));
-  put(scanLine, 540, 920 - 150 + 300 * (sp < .5 ? sp * 2 : 2 - sp * 2), { sx: 1.05, op: sp > 0 && sp < 1 ? 1 : 0 });
+  put(scanLine, 540, 980 - 150 + 300 * (sp < .5 ? sp * 2 : 2 - sp * 2), { sx: 1.05, op: sp > 0 && sp < 1 ? 1 : 0 });
   const lb = t - lock;
-  put(s7lab, 540, 1330, { s: lb < 0 ? 0 : lerp(1.4, 1, spring(lb, 26, .6)), op: lb < 0 ? 0 : 1 });
+  put(s7lab, 540, 1400, { s: lb < 0 ? 0 : lerp(1.4, 1, spring(lb, 26, .6)), op: lb < 0 ? 0 : 1 });
 };
 
 // ===== S8 LINK =====
@@ -394,7 +394,7 @@ function panCommon(t) {
   put(phA.root, 540 + x, lerp(2500, PY, ent), { s: PS });
   put(phB.root, 540 + 1300 + x, PY, { s: PS });
   phoneContact(phA, t - bt(25.45), t - bt(26.7));
-  phoneForm(phB, t - bt(28.05) );
+  phoneForm(phB, (t - bt(27.85)) * 1.2);
 }
 s10.pan = s11.pan = panCommon;
 
@@ -437,14 +437,14 @@ s12.update = t => {
     const d = t - o.t0;
     const p = d < 0 ? 0 : spring(d, 22, .62);
     if (d >= 0) n++;
-    const y = 780 + i * 138;
+    const y = 745 + i * 138;
     put(o.r, 540 + (1 - p) * 1300, y, { s: 1, op: d < 0 ? 0 : 1 });
     if (o.tag) { const td = d - .13; put(o.tag, 0, 0, { op: 0 }); o.tag.style.transform = `scale(${td < 0 ? 0 : spring(td, 26, .5)})`; o.tag.style.opacity = td < 0 ? 0 : 1; o.tag.style.transformOrigin = '50% 50%'; }
     const sp = ((t * .9 + i * .21) % 1.6) / 1.6; o.sw.style.transform = `translateX(${lerp(-200, 1000, sp)}px)`; o.sw.style.opacity = d > .3 ? .8 : 0;
     o.r.style.boxShadow = d >= 0 && d < .25 ? `0 0 0 ${6 * (1 - d / .25)}px rgba(165,139,250,.6)` : 'none';
   });
   s12cnt.textContent = 'YOUR LIST · ' + String(n).padStart(2, '0');
-  put(s12cnt, 540, 650, { op: n > 0 ? 1 : 0 });
+  put(s12cnt, 540, 622, { op: n > 0 ? 1 : 0 });
 };
 
 // ===== S13 SIX PLACES =====
@@ -512,7 +512,7 @@ const NODES = [];
   for (let i = 0; i < 3; i++) NODES[1 + i].face = i;   // first ring gets the supplied faces
 }
 const LINKS = []; { const R = rng(55); NODES.forEach((n, i) => { if (i < 2) return; for (let j = 1; j < i; j++) { const m = NODES[j]; if (j !== n.p && Math.hypot(m.x - n.x, m.y - n.y) < 175 && R() < .22) LINKS.push([j, i]); } }); }
-const zoomK = kf([[bt(49), 1], [bt(51), 1], [bt(58), .3, ease]]);
+const zoomK = kf([[bt(49), 1], [bt(51), 1], [bt(58), .4, ease]]);
 const FLY = ['bonjour', 'bomdia', 'azure', 'plum'].map((nm, i) => ({ c: makeCard(nm, 'back', 500), t0: bt(52 + i * 1.0), y0: [820, 1260, 980, 1330][i], y1: [1120, 900, 1300, 840][i], dir: i % 2 ? 1 : -1 }));
 const COLL0 = bt(59), COLL1 = bt(59) + .5;
 function drawNet(t) {
@@ -599,12 +599,12 @@ function heroState(t) {
   if (t < bt(20)) {                 // SCAN
     st.op = 1; const d = t - bt(17);
     const e = spring(d, 18, .72);
-    st.x = lerp(1500, 540, e); st.y = 920; st.ry = lerp(0, 180, e); st.rx = lerp(0, -6, e) + Math.sin(t * 4) * 2; st.rz = lerp(20, 0, e);
-    st.s = lerp(1, 1.75, ease(seg(t, bt(17.6), bt(18.7))));
+    st.x = lerp(1500, 540, e); st.y = 980; st.ry = lerp(0, 180, e); st.rx = lerp(0, -6, e) + Math.sin(t * 4) * 2; st.rz = lerp(20, 0, e);
+    st.s = lerp(1, 1.5, ease(seg(t, bt(17.6), bt(18.7))));
     st.noshadow = true; return st;
   }
   if (t < bt(22)) {                 // LINK: away
-    const d = t - bt(20); st.op = 1 - easeIn(seg(t, bt(20), bt(20.4))); st.x = 540; st.y = 920 + 1200 * easeIn(seg(t, bt(20), bt(20.5))); st.ry = 180; st.s = 1.75; st.noshadow = true; return st;
+    const d = t - bt(20); st.op = 1 - easeIn(seg(t, bt(20), bt(20.4))); st.x = 540; st.y = 920 + 1200 * easeIn(seg(t, bt(20), bt(20.5))); st.ry = 180; st.s = 1.5; st.noshadow = true; return st;
   }
   if (t < bt(25)) {                 // NO APP: flip back and front
     st.op = 1; const d = t - bt(22);

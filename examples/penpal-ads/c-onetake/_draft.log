@@ -1,0 +1,24 @@
+30/900 frames  6s60/900 frames  10s90/900 frames  14s120/900 frames  19s150/900 frames  24s180/900 frames  28s210/900 frames  32s240/900 frames  36s270/900 frames  40s300/900 frames  44s330/900 frames  48s360/900 frames  51s390/900 frames  55s420/900 frames  58s450/900 frames  62s480/900 frames  66s510/900 frames  69s540/900 frames  73s570/900 frames  77s600/900 frames  80s630/900 frames  84s660/900 frames  87s690/900 frames  93s720/900 frames  100s750/900 frames  114s780/900 frames  133s810/900 frames  142s840/900 frames  152s870/900 frames  164s900/900 frames  172s
+video -> c-onetake/draft_silent.mp4  (173s)
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+page.evaluate: TypeError: Failed to execute 'setValueAtTime' on 'AudioParam': The provided double value is non-finite.
+    at TN (file:///home/user/Sustainable-Scholars/examples/penpal-ads/c-onetake/penpal-onetake.html?render:459:142)
+    at tick (file:///home/user/Sustainable-Scholars/examples/penpal-ads/c-onetake/penpal-onetake.html?render:467:30)
+    at file:///home/user/Sustainable-Scholars/examples/penpal-ads/c-onetake/penpal-onetake.html?render:500:110
+    at Array.forEach (<anonymous>)
+    at window.buildAudio (file:///home/user/Sustainable-Scholars/examples/penpal-ads/c-onetake/penpal-onetake.html?render:500:41)
+    at eval (eval at evaluate (:311:30), <anonymous>:3:18)
+    at UtilityScript.evaluate (<anonymous>:313:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at /home/user/Sustainable-Scholars/examples/penpal-ads/shared/render.mjs:82:26 {
+  log: []
+}
+
+Node.js v22.23.5
+
+real	2m54.653s
+user	1m0.306s
+sys	0m1.462s
