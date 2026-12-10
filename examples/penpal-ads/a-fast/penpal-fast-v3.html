@@ -316,7 +316,7 @@ s6.update = t => {
   put(s6h, 540, 440, { s: lerp(1.15, 1, spring(d, 24, .8)), op: 1 });
   lrows.forEach((o, i) => {
     const dd = t - o.t0, p = dd < 0 ? 0 : spring(dd, 20, .75);
-    put(o.r, 540 + (1 - p) * 1300, 840 + i * 160, { s: 1, op: dd < 0 ? 0 : 1 });
+    put(o.r, 540 + (1 - p) * 1300, 930 + i * 170, { s: 1, op: dd < 0 ? 0 : 1 });
     const td = dd - .22; o.tag.style.transform = `scale(${td < 0 ? 0 : spring(td, 24, .7)})`; o.tag.style.opacity = td < 0 ? 0 : 1;
   });
 };
