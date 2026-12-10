@@ -30,3 +30,12 @@ Client said: good start. The fast one is a bit overstimulating and its music too
 - **Pull-out (21.4-26 s):** frame it closer so the network fills about 80 % of the width; fewer, larger nodes (about 30, avatars bigger); hide the station pads' tiny text during the pull-out so it is not clutter.
 - Don't let the previous station's pad peek in at the top of the frame; keep the route line out of the caption area (fade it under captions).
 - SFX down as above; music stays 112 BPM but softer hats and no big noise riser at the pull-out (use a chord swell).
+
+## Addendum: client taste answers (apply on top of the above)
+- **Hooks are bold claims.** The first words on screen are a confident, slightly provocative statement, then the promise follows by about 2.5 s.
+  - A: frame 0 **PAPER CARDS ARE DEAD.** (0-1.0) → **You met 40. You kept 3.** (1.0-2.0, counter 40 → 3) → **Keep all 40.** (2.0-2.8). Then the short paper-card rain.
+  - B: frame 0 **Your network is leaking.** (0-1.2) → **You met someone great. Where's their card?** (1.2-2.4, paper card into pocket) → **Never lose one again.** (2.4-3.2). Shift the rest by about 0.8 s, still 30.0 s total (trim the constellation beat).
+  - C: frame 0 **Stop collecting business cards.** stays (it is already a bold claim), promise line under it as written above.
+- **Music:** "minimal pulse" plus "chill night house". A = chill night house (half-time, deep warm chords, soft sub, low-passed). B = minimal pulse with soft keys (a clean bass pulse, soft clicks, sparse warm piano; no busy arpeggio). C = minimal pulse growing into light chill house at the pull-out. No hype, no big risers.
+- **Platforms:** Instagram Reels/Stories and YouTube Shorts. Keep 9:16 and the safe zone.
+- **Saved style (research/reel-styles.md):** key phrase in a white label pill with the key word in violet, a serif-italic emphasis word per line, tiny mono section labels, and re-engage every 3-5 s with a new visual. Use the label pill for at least one key phrase per video (e.g. "No app", "Six places", "Book a call").
