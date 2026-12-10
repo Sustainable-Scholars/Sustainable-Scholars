@@ -124,7 +124,11 @@ Same rule as the `offer-packaging-positioning` playbook, section 8. First read `
 - `references/diagnosis-and-testing.md`: 3-hook A/B, retention-curve diagnosis table, post-mortem, hook bank.
 - `references/production-and-delivery.md`: shoot, audio, delivery, cover frame, publish and repurposing checklists.
 - `references/four-step-hook-formula.md`: Calibration, Paradox, Breadcrumb, Immersion hook template, SS draft hooks, measured notes from the source reel.
-- `references/results-log.md`: log, signals, hypotheses H-TH1 to H-TH11.
+- `references/instagram-agent-skill-comparison.md`: how this system differs from the Instagram agent skill, and what was adopted.
+- `references/ig-agent-skill/hooks-26.json`: 26 named hook formulas (MIT, Jakeschincariol/instagram-agent-skill).
+- `scripts/hookscore.py`: scores hook drafts (`python3 scripts/hookscore.py hooks.txt`). `scripts/beats.py`: times a script and flags long beats (`python3 scripts/beats.py script.txt --target 30 --wpm 156`). `scripts/caption.py`: 125-character feed preview and caption lint. Rule-based heuristics, not proof of performance.
+- `references/postiz-trial-reels.md`: scheduling Instagram Trial Reels with Postiz, install options and limits.
+- `references/results-log.md`: log, signals, hypotheses H-TH1 to H-TH15.
 
 ## Source map and confidence
 | Section | From | Confidence |

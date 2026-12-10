@@ -27,3 +27,9 @@ A pattern is CONFIRMED only after 3 consistent entries. Review every 10 entries 
 
 ## Entries
 (none yet)
+
+## Added 2026-12-10 (from the Instagram agent skill review; all hypotheses, untested)
+- **H-TH12:** Hooks that score 70+ on `scripts/hookscore.py` hold more viewers at 3 s than hooks that score under 50 (log score and hold at 3 s for every reel).
+- **H-TH13:** Scripts with no beat over 4 s per `scripts/beats.py` retain better in the middle than scripts with a long beat.
+- **H-TH14:** On-screen cards of six words or fewer, placed inside the safe zone, improve hold at 3 s versus longer cards.
+- **H-TH15:** Ranking by sends per reach instead of views identifies our best reels faster (needs at least 10 reels logged).
