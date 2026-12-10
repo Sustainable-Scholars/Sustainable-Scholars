@@ -174,41 +174,41 @@ const stepVal = (arr, t) => { let v = arr[0][1]; for (const [a, b] of arr) if (t
 const S = [];
 const sc = (a, b, l) => { const s = scene(a, b, l); S.push(s); return s; };
 
-// ===== S1 HOOK =====
-const s1 = sc(0, bt(2), 'THE HOOK');
-const s1a = T(s1.lo, 'YOU MET', 'h', { fontSize: '172px', color: LIGHT });
-const s1b = T(s1.lo, '<span style="color:#A58BFA">40</span> PEOPLE', 'h', { fontSize: '172px', color: LIGHT });
+// ===== S1 HOOK: PAPER CARDS ARE DEAD. (white label pill, violet key word) =====
+const E1 = 2.3 * B, E2 = 4.67 * B, E3 = 6.5 * B;
+const s1 = sc(0, E1, 'THE HOOK');
+const s1pill = T(s1.lo, 'PAPER CARDS<br>ARE <span style="color:#5100FF">DEAD.</span>', 'h', { fontSize: '132px', background: LIGHT, color: INK, padding: '34px 56px 48px', borderRadius: '56px', textAlign: 'center', lineHeight: '.98' });
 s1.update = t => {
-  const push = 1 + t * .03;
-  const sl = (e, y, t0) => { const d = t - t0; put(e, 540, y, { s: lerp(1.22, 1, spring(Math.max(d, 0) + .06, 26, .75)) * push, op: d < 0 ? 0 : 1 }); };
-  sl(s1a, 800, 0); sl(s1b, 985, bt(1));
+  const d = t;
+  put(s1pill, 540, 900, { s: lerp(1.18, 1, spring(d + .06, 24, .75)) * (1 + t * .03), op: 1 });
 };
-// ===== S2 YOUR PHONE SAVED 3 =====
-const s2 = sc(bt(2), bt(4), 'THE PROBLEM');
-const s2a = T(s2.lo, 'YOUR PHONE', 'h', { fontSize: '172px' });
-const s2b = T(s2.lo, 'SAVED <span class="ib">40</span>.', 'h', { fontSize: '172px' });
+// ===== S2 You met 40. You kept 3. =====
+const s2 = sc(E1, E2, 'THE PROBLEM');
+const s2a = T(s2.lo, 'You met 40.', 'h', { fontSize: '150px' });
+const s2b = T(s2.lo, 'You kept <span class="ib">40</span>.', 'h', { fontSize: '150px' });
 const s2n = s2b.querySelector('span');
 s2.update = t => {
-  const a = t - bt(2), b = t - bt(2.5);
-  put(s2a, 540, 800, { s: lerp(1.2, 1, spring(a + .06, 26, .75)), op: 1 });
-  put(s2b, 540, 985, { s: b < 0 ? 0 : lerp(1.2, 1, spring(b, 26, .75)), op: b < 0 ? 0 : 1 });
-  const v = t < bt(2.8) ? 40 : Math.round(lerp(40, 3, easeOut(seg(t, bt(2.8), bt(3.6)))));
-  const done = t >= bt(3.6);
+  const a = t - E1;
+  put(s2a, 540, 820, { s: lerp(1.2, 1, spring(a + .05, 26, .75)), op: 1 });
+  put(s2b, 540, 1000, { s: lerp(1.2, 1, spring(a - .06 + .05, 26, .75)), op: a < .06 ? 0 : 1 });
+  const c0 = bt(3.2), c1 = bt(4.3);
+  const v = t < c0 ? 40 : Math.round(lerp(40, 3, easeOut(seg(t, c0, c1))));
+  const done = t >= c1;
   s2n.textContent = String(v);
   s2n.style.color = done ? RED : LIGHT;
-  s2n.style.transform = done ? `scale(${lerp(1.18, 1, spring(t - bt(3.6), 26, .6))})` : 'none';
+  s2n.style.transform = done ? `scale(${lerp(1.18, 1, spring(t - c1, 26, .6))})` : 'none';
 };
-// ===== S3 PROMISE =====
-const s3p = sc(bt(4), bt(6), 'THE PROMISE');
-const s3pa = T(s3p.lo, 'Here’s how to', 'h', { fontSize: '156px' });
-const s3pb = T(s3p.lo, 'keep all <span style="color:#A58BFA">40.</span>', 'h', { fontSize: '156px' });
+// ===== S3 PROMISE: Keep all 40. =====
+const s3p = sc(E2, E3, 'THE PROMISE');
+const s3pa = T(s3p.lo, 'Keep all <span style="color:#A58BFA">40.</span>', 'h', { fontSize: '156px' });
+const s3pb = T(s3p.lo, 'here’s how.', 'serif', { fontSize: '120px', color: '#C9B8FF', lineHeight: '1' });
 s3p.update = t => {
-  const a = t - bt(4);
-  put(s3pa, 540, 800, { s: lerp(1.2, 1, spring(a, 26, .75)) * (1 + a * .02), op: 1 });
-  put(s3pb, 540, 985, { s: lerp(1.2, 1, spring(a - .1, 26, .75)) * (1 + a * .02), op: a < .1 ? 0 : 1 });
+  const a = t - E2;
+  put(s3pa, 540, 860, { s: lerp(1.2, 1, spring(a, 26, .75)) * (1 + a * .02), op: 1 });
+  put(s3pb, 540, 1020, { s: lerp(1.3, 1, spring(a - .12, 26, .7)), op: a < .12 ? 0 : 1 });
 };
 // ===== S3b RAIN (after the promise) =====
-const s3 = sc(bt(6), bt(10), 'THE PROBLEM');
+const s3 = sc(E3, bt(10), 'THE PROBLEM');
 const NAMES = ['Jordan Reyes', 'Sam Okafor', 'Priya Nair', 'Alex Moreau', 'Dana Whitfield', 'Chris Lindqvist', 'Maya Torres', 'Lee Park', 'Nico Brandt', 'Ana Costa'];
 const R3 = rng(31);
 function paperHTML(i) {
@@ -220,14 +220,14 @@ const papers = [];
 for (let i = 0; i < 20; i++) {
   const root = D(p3d, { width: '300px', height: '172px', transformStyle: 'preserve-3d', display: 'none' });
   D(root, null, paperHTML(i), 'pp'); D(root, null, '', 'ppb');
-  papers.push({ root, ts: bt(6) + R3() * .22, y0: -180 - R3() * 1300, x: 40 + R3() * 1000, z: -520 + R3() * 820, v: 1900 + R3() * 1000, g: 700 + R3() * 600, rx: R3() * 360, ry: R3() * 360, rz: R3() * 360, wx: (R3() - .5) * 700, wy: (R3() - .5) * 700, wz: (R3() - .5) * 400, sc: .8 + R3() * .5 });
+  papers.push({ root, ts: E3 + R3() * .2, y0: -180 - R3() * 1300, x: 40 + R3() * 1000, z: -520 + R3() * 820, v: 1900 + R3() * 1000, g: 700 + R3() * 600, rx: R3() * 360, ry: R3() * 360, rz: R3() * 360, wx: (R3() - .5) * 700, wy: (R3() - .5) * 700, wz: (R3() - .5) * 400, sc: .8 + R3() * .5 });
 }
 const lastP = D(p3d, { width: '300px', height: '172px', transformStyle: 'preserve-3d', display: 'none' }); D(lastP, null, paperHTML(3), 'pp'); D(lastP, null, '', 'ppb');
 const lastFold = D(lastP, { width: '300px', height: '172px', background: 'repeating-linear-gradient(115deg,rgba(0,0,0,.0) 0 14px,rgba(0,0,0,.16) 15px 17px)', opacity: 0, backfaceVisibility: 'hidden' });
 const s3a = T(s3.hi, 'The rest?', 'h', { fontSize: '160px', background: VIOLET, color: '#fff', padding: '4px 40px 24px', borderRadius: '28px' });
 const s3b = T(s3.hi, 'gone.', 'serif', { fontSize: '230px', background: LAV, color: INK, padding: '0 56px 24px', borderRadius: '28px', lineHeight: '1' });
 s3.update = t => {
-  const a = t - bt(6), b = t - bt(7.5), fade = 1 - seg(t, bt(9), bt(9.6));
+  const a = t - E3, b = t - bt(7.7), fade = 1 - seg(t, bt(9), bt(9.6));
   put(s3a, 540, 470, { s: a < 0 ? 0 : lerp(1.3, 1, spring(a, 26, .7)), op: a < 0 ? 0 : fade, r: -2 });
   put(s3b, 540, 700, { s: b < 0 ? 0 : lerp(1.4, 1, spring(b, 26, .7)), op: b < 0 ? 0 : fade, r: 3 });
   for (const p of papers) {
@@ -237,14 +237,14 @@ s3.update = t => {
     show(p.root, 1);
     p.root.style.transform = `translate3d(${p.x}px,${y}px,${p.z}px) translate(-50%,-50%) rotateZ(${p.rz + p.wz * d}deg) rotateX(${p.rx + p.wx * d}deg) rotateY(${p.ry + p.wy * d}deg) scale(${p.sc})`;
   }
-  const ls = bt(6.2);
+  const ls = bt(6.7);
   if (t < ls) show(lastP, 0); else {
     show(lastP, 1);
-    const enter = ease(seg(t, ls, bt(7.6)));
-    let y = lerp(-250, 1150, easeOut(seg(t, ls, bt(7.6)))), x = 540 + Math.sin(t * 9) * 16 * (1 - enter), rz = Math.sin(t * 7) * 6, sx = 1, sy = 1, rx = 14 * Math.sin(t * 5);
-    const cr = seg(t, bt(8), bt(8) + .16);
-    if (t >= bt(8)) { sx = lerp(1, .26, easeOut(cr)); sy = lerp(1, .8, easeOut(cr)); rz = lerp(0, -38, easeOut(cr)); lastFold.style.opacity = cr; } else lastFold.style.opacity = 0;
-    if (t >= bt(8) + .14) { const dd = t - bt(8) - .14; y = 1150 + 2200 * dd * dd * 4.5 + 120 * dd; rz -= dd * 160; sx = .26; sy = .8; }
+    const enter = ease(seg(t, ls, bt(7.8)));
+    let y = lerp(-250, 1150, easeOut(seg(t, ls, bt(7.8)))), x = 540 + Math.sin(t * 9) * 16 * (1 - enter), rz = Math.sin(t * 7) * 6, sx = 1, sy = 1, rx = 14 * Math.sin(t * 5);
+    const cr = seg(t, bt(8.2), bt(8.2) + .16);
+    if (t >= bt(8.2)) { sx = lerp(1, .26, easeOut(cr)); sy = lerp(1, .8, easeOut(cr)); rz = lerp(0, -38, easeOut(cr)); lastFold.style.opacity = cr; } else lastFold.style.opacity = 0;
+    if (t >= bt(8.2) + .14) { const dd = t - bt(8.2) - .14; y = 1150 + 2200 * dd * dd * 4.5 + 120 * dd; rz -= dd * 160; sx = .26; sy = .8; }
     lastP.style.transform = `translate3d(${x}px,${y}px,200px) translate(-50%,-50%) rotateZ(${rz}deg) rotateX(${rx}deg) scale(${1.45 * sx},${1.45 * sy})`;
   }
 };
@@ -645,7 +645,7 @@ function seek(t) {
   show(phA.root, t >= bt(25) && t < bt(31)); show(phB.root, t >= bt(25) && t < bt(31));
   if (!(t >= bt(14) && t < bt(17))) show(ph1.root, 0);
   // papers/hero visibility
-  if (!(t >= bt(6) && t < bt(10))) { papers.forEach(p => show(p.root, 0)); show(lastP, 0); }
+  if (!(t >= E3 && t < bt(10))) { papers.forEach(p => show(p.root, 0)); show(lastP, 0); }
   // flood
   if (!(t >= bt(9) && t < bt(10) + .05)) { show(floodEl, 0); } else show(floodEl, 1);
   // net

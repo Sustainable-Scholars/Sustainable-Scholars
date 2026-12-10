@@ -13,6 +13,7 @@ canvas{display:block}
 .txt .ln{display:block;white-space:nowrap}
 .txt .w{display:inline-block}
 .txt .sf{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;letter-spacing:-0.02em;font-size:1.2em;color:#DCD0FF}
+.txt .lab{background:#FBFAFC;color:#14101B;border-radius:9999px;padding:.02em .3em .1em;letter-spacing:-0.045em}.txt .lab .vi{color:#5100FF}
 .mono{font-family:'JetBrains Mono',monospace}
 #controls{position:fixed;left:0;right:0;bottom:0;padding:10px 16px;display:flex;gap:12px;align-items:center;background:rgba(0,0,0,.6);color:#ddd;font:13px 'JetBrains Mono',monospace;z-index:9}
 #controls input{flex:1}
@@ -51,11 +52,7 @@ body.render #controls{display:none}
           </div>
         </div>
       </div>
-      <div id="pocket" class="abs" style="left:110px;top:1230px;width:860px;height:640px;border-radius:44px 44px 0 0;background:linear-gradient(#241c30,#17121f 40%,#120e19);box-shadow:0 -14px 50px rgba(0,0,0,.6)">
-        <div class="abs" style="left:0;top:0;width:860px;height:34px;border-radius:44px 44px 0 0;background:linear-gradient(#34293f,#2a2136)"></div>
-        <div class="abs" style="left:26px;top:58px;width:808px;height:560px;border-radius:26px;border:3px dashed rgba(255,255,255,.10)"></div>
-        <div class="abs" style="left:0;top:34px;width:860px;height:3px;background:rgba(0,0,0,.55)"></div>
-      </div>
+      <div id="pocket" class="abs" style="left:110px;top:1230px;width:860px;height:640px;border-radius:44px 44px 0 0;overflow:hidden;box-shadow:0 -14px 50px rgba(0,0,0,.6)"><canvas id="pocketTex" class="abs" width="860" height="640"></canvas></div>
     </div>
     <!-- S4/S5: phone and panels -->
     <div id="camP" class="abs" style="width:1080px;height:1920px;transform-origin:540px 560px">
@@ -69,11 +66,31 @@ body.render #controls{display:none}
             <div id="saveBtn" class="pill" style="left:31px;top:556px;width:450px;height:72px;background:#A58BFA;color:#14101B;font-size:30px">Save contact</div>
             <div class="pill" style="left:31px;top:644px;width:450px;height:72px;border:2px solid #4a4260;color:#FBFAFC;font-size:30px">Share yours</div>
             <div class="abs" style="left:31px;top:744px;width:450px;height:76px;border-radius:22px;background:#1C1726;border:1px solid #322D3E;padding:0 26px;display:flex;align-items:center;justify-content:space-between;font-size:28px;font-weight:500;color:#FBFAFC">Portfolio<span style="color:#9A93A8">&rsaquo;</span></div>
-            <div class="abs" style="left:31px;top:832px;width:450px;height:76px;border-radius:22px;background:#1C1726;border:1px solid #322D3E;padding:0 26px;display:flex;align-items:center;justify-content:space-between;font-size:28px;font-weight:500;color:#FBFAFC">Book a call<span style="color:#9A93A8">&rsaquo;</span></div>
+            <div id="bookRow" class="abs" style="left:31px;top:832px;width:450px;height:76px;border-radius:22px;background:#1C1726;border:1px solid #322D3E;padding:0 26px;display:flex;align-items:center;justify-content:space-between;font-size:28px;font-weight:500;color:#FBFAFC">Book a call<span style="color:#9A93A8">&rsaquo;</span></div>
           </div>
           <div id="toast" class="pill" style="left:106px;top:70px;width:300px;height:68px;background:#241E30;border:1px solid #3a3350;color:#FBFAFC;font-size:27px;gap:12px;justify-content:flex-start;padding-left:16px">
             <svg width="38" height="38" viewBox="0 0 38 38"><circle cx="19" cy="19" r="19" fill="#5100FF"/><path d="M10.5 19.5l5.7 5.7 11.3-11.8" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Contact saved</div>
+          <div id="cal" class="abs" style="display:none;left:0;top:0;width:512px;height:1092px;background:#130F1A">
+            <div class="abs" style="left:31px;top:108px;font-size:48px;font-weight:600;letter-spacing:-0.045em;color:#FBFAFC;white-space:nowrap">Book a call</div>
+            <div class="abs mono" style="left:33px;top:170px;font-size:22px;color:#9A93A8">30 min</div>
+            <div class="abs" style="left:31px;top:230px;width:450px;height:110px;display:flex;gap:12px">
+              <div class="pill" style="position:relative;width:80px;height:110px;flex-direction:column;border-radius:26px;background:#1C1726;border:1px solid #322D3E;color:#9A93A8;font-size:20px;font-weight:500"><span class="mono" style="font-size:18px">Mon</span><span style="font-size:34px;color:#FBFAFC">8</span></div>
+              <div class="pill" style="position:relative;width:80px;height:110px;flex-direction:column;border-radius:26px;background:#5100FF;border:1px solid #7a52ff;color:#D9CCFF;font-size:20px;font-weight:500"><span class="mono" style="font-size:18px">Tue</span><span style="font-size:34px;color:#fff">9</span></div>
+              <div class="pill" style="position:relative;width:80px;height:110px;flex-direction:column;border-radius:26px;background:#1C1726;border:1px solid #322D3E;color:#9A93A8;font-size:20px;font-weight:500"><span class="mono" style="font-size:18px">Wed</span><span style="font-size:34px;color:#FBFAFC">10</span></div>
+              <div class="pill" style="position:relative;width:80px;height:110px;flex-direction:column;border-radius:26px;background:#1C1726;border:1px solid #322D3E;color:#9A93A8;font-size:20px;font-weight:500"><span class="mono" style="font-size:18px">Thu</span><span style="font-size:34px;color:#FBFAFC">11</span></div>
+              <div class="pill" style="position:relative;width:80px;height:110px;flex-direction:column;border-radius:26px;background:#1C1726;border:1px solid #322D3E;color:#9A93A8;font-size:20px;font-weight:500"><span class="mono" style="font-size:18px">Fri</span><span style="font-size:34px;color:#FBFAFC">12</span></div>
+            </div>
+            <div class="abs mono" style="left:33px;top:372px;font-size:22px;color:#9A93A8">Available</div>
+            <div class="pill" style="left:31px;top:410px;width:215px;height:72px;background:#1C1726;border:1.5px solid #322D3E;color:#FBFAFC;font-size:30px;font-weight:500">9:30</div>
+            <div class="pill" style="left:266px;top:410px;width:215px;height:72px;background:#1C1726;border:1.5px solid #322D3E;color:#FBFAFC;font-size:30px;font-weight:500">10:00</div>
+            <div id="slot2" class="pill" style="left:31px;top:502px;width:215px;height:72px;background:#1C1726;border:1.5px solid #322D3E;color:#FBFAFC;font-size:30px;font-weight:500">10:30</div>
+            <div class="pill" style="left:266px;top:502px;width:215px;height:72px;background:#1C1726;border:1.5px solid #322D3E;color:#FBFAFC;font-size:30px;font-weight:500">11:00</div>
+            <div class="pill" style="left:31px;top:594px;width:215px;height:72px;background:#1C1726;border:1.5px solid #322D3E;color:#FBFAFC;font-size:30px;font-weight:500">1:30</div>
+            <div class="pill" style="left:266px;top:594px;width:215px;height:72px;background:#1C1726;border:1.5px solid #322D3E;color:#FBFAFC;font-size:30px;font-weight:500">2:00</div>
+            <div id="confirmBtn" class="pill" style="left:31px;top:720px;width:450px;height:76px;background:#2a2436;color:#6f6880;font-size:30px">Confirm</div>
+          </div>
           <div id="rings"></div>
+          <div id="finger" class="abs" style="display:none;width:64px;height:64px;border-radius:32px;background:rgba(255,255,255,.3);border:2px solid rgba(255,255,255,.65);z-index:5"></div>
           <div id="island"></div>
           <div class="sb" style="left:54px">9:41</div>
           <div class="sb" style="right:50px;display:flex;gap:8px;align-items:center">
@@ -103,8 +120,9 @@ body.render #controls{display:none}
           <div class="abs mono" style="left:150px;top:92px;font-size:24px;color:#9A93A8;white-space:nowrap">via card tap · 9:41</div>
           <div class="pill mono" style="right:26px;top:48px;width:138px;height:54px;background:rgba(81,0,255,.28);border:1px solid #5a3be8;color:#D9CCFF;font-size:24px;font-weight:500">HubSpot</div>
         </div>
-        <div class="abs" style="left:44px;top:330px;width:772px;height:128px;border-radius:30px;background:#171221;border:1px solid #2a2436;opacity:.7"><div class="abs" style="left:26px;top:24px;width:80px;height:80px;border-radius:40px;background:#2a2436"></div><div class="abs" style="left:134px;top:36px;width:340px;height:22px;border-radius:11px;background:#2a2436"></div><div class="abs" style="left:134px;top:76px;width:200px;height:16px;border-radius:8px;background:#221d2d"></div></div>
-        <div class="abs" style="left:44px;top:484px;width:772px;height:128px;border-radius:30px;background:#171221;border:1px solid #2a2436;opacity:.4"><div class="abs" style="left:26px;top:24px;width:80px;height:80px;border-radius:40px;background:#2a2436"></div><div class="abs" style="left:134px;top:36px;width:300px;height:22px;border-radius:11px;background:#2a2436"></div><div class="abs" style="left:134px;top:76px;width:180px;height:16px;border-radius:8px;background:#221d2d"></div></div>
+        <div id="row2" class="abs" style="left:44px;top:320px;width:772px;height:150px;border-radius:30px;background:#241E30;border:1px solid #3a3350"><img class="abs" src="__F2__" style="left:26px;top:27px;width:96px;height:96px;border-radius:48px"><div class="abs" style="left:150px;top:36px;font-size:39px;font-weight:600;letter-spacing:-0.035em;color:#FBFAFC;white-space:nowrap">Designer · Orbit Studio</div><div class="abs mono" style="left:150px;top:92px;font-size:24px;color:#9A93A8;white-space:nowrap">via QR code · 10:15</div><div class="pill mono" style="right:26px;top:48px;width:108px;height:54px;background:rgba(81,0,255,.28);border:1px solid #5a3be8;color:#D9CCFF;font-size:24px;font-weight:500">CSV</div></div>
+        <div class="abs" style="left:44px;top:496px;width:772px;height:110px;border-radius:30px;background:#171221;border:1px solid #2a2436;opacity:.6"><div class="abs" style="left:26px;top:24px;width:80px;height:80px;border-radius:40px;background:#2a2436"></div><div class="abs" style="left:134px;top:36px;width:340px;height:22px;border-radius:11px;background:#2a2436"></div><div class="abs" style="left:134px;top:76px;width:200px;height:16px;border-radius:8px;background:#221d2d"></div></div>
+        <div class="abs" style="left:44px;top:626px;width:772px;height:60px;border-radius:30px;background:#171221;border:1px solid #2a2436;opacity:.3"><div class="abs" style="left:26px;top:24px;width:80px;height:80px;border-radius:40px;background:#2a2436"></div><div class="abs" style="left:134px;top:36px;width:300px;height:22px;border-radius:11px;background:#2a2436"></div><div class="abs" style="left:134px;top:76px;width:180px;height:16px;border-radius:8px;background:#221d2d"></div></div>
       </div>
     </div>
     <canvas id="net" class="abs" width="1080" height="1920"></canvas>
@@ -136,7 +154,7 @@ body.render #controls{display:none}
    22.0-26.0 MISSION     row becomes a glowing point, constellation lights up note by note, camera pulls back. "Every hello becomes a connection." Chord lifts 22.1.
    26.0-30.0 PAYOFF      points fold into the card (flips from its back), settles. penpal wordmark, CTA pill, penpal.cards. Final chord 26.05 rings out to silence at 30.0.
    ===================================================================== */
-const W = 1080, H = 1920, DUR = 30, BEAT = 60 / 76;
+const W = 1080, H = 1920, DUR = 30, BEAT = 60 / 92;
 window.VIDEO = undefined;
 function spring(t, w = 14, z = 0.82) { if (t <= 0) return 0; if (z >= 1) return 1 - Math.exp(-w * t) * (1 + w * t); const wd = w * Math.sqrt(1 - z * z); return 1 - Math.exp(-z * w * t) * (Math.cos(wd * t) + (z * w / wd) * Math.sin(wd * t)); }
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
@@ -155,20 +173,20 @@ function put(el, op, tf, blur) {
 const typed = (full, t, t0, cps) => full.slice(0, clamp(Math.floor((t - t0) * cps), 0, full.length));
 
 /* ---- timeline constants shared by visuals and audio ---- */
-const FORM = { f1: ['Their name', 17.95, 20], f2: ['name@example.com', 18.55, 24], f3: ['Harbor & Vale', 19.35, 22] };
-const T_SEND = 20.1, T_THANKS = 20.35, T_LIST = 21.05, T_TAP = 14.05;
+const FORM = { f1: ['Sam Rivera', 12.8, 28], f2: ['sam@harborvale.co', 13.25, 34], f3: ['Harbor & Vale', 13.85, 30] };
+const SH = .8; const T_SEND = 14.5, T_THANKS = 14.7, T_LIST = 19.0, T_TAP = 9.5;
 const NET_NODES = [];
 (function () {
   const r = rng(11);
-  NET_NODES.push({ x: 0, y: 0, r: 17, t: 21.95, p: -1, face: -1 });
+  NET_NODES.push({ x: 0, y: 0, r: 17, t: 23.35, p: -1, face: -1 });
   const a0 = r() * 6.28;
-  for (let i = 0; i < 6; i++) { const a = a0 + i * Math.PI / 3 + (r() - .5) * .35, d = 175 + r() * 45; NET_NODES.push({ x: Math.cos(a) * d, y: Math.sin(a) * d * 1.04, r: 8 + r() * 4, t: 22.65 + i * .24, p: 0, face: i === 0 ? 0 : i === 2 ? 1 : i === 4 ? 2 : -1, a }); }
-  for (let i = 0; i < 10; i++) { const a = a0 + .3 + i * Math.PI / 5 + (r() - .5) * .3, d = 300 + r() * 60; let best = 1, bd = 9; for (let j = 1; j <= 6; j++) { let dd = Math.abs(Math.atan2(Math.sin(a - NET_NODES[j].a), Math.cos(a - NET_NODES[j].a))); if (dd < bd) { bd = dd; best = j; } } NET_NODES.push({ x: Math.cos(a) * d, y: Math.sin(a) * d * 1.04, r: 6 + r() * 4, t: 24.05 + i * .16, p: best, face: -1, a }); }
+  for (let i = 0; i < 6; i++) { const a = a0 + i * Math.PI / 3 + (r() - .5) * .35, d = 175 + r() * 45; NET_NODES.push({ x: Math.cos(a) * d, y: Math.sin(a) * d * 1.04, r: 8 + r() * 4, t: 23.8 + i * .15, p: 0, face: i === 0 ? 0 : i === 2 ? 1 : i === 4 ? 2 : -1, a }); }
+  for (let i = 0; i < 10; i++) { const a = a0 + .3 + i * Math.PI / 5 + (r() - .5) * .3, d = 300 + r() * 60; let best = 1, bd = 9; for (let j = 1; j <= 6; j++) { let dd = Math.abs(Math.atan2(Math.sin(a - NET_NODES[j].a), Math.cos(a - NET_NODES[j].a))); if (dd < bd) { bd = dd; best = j; } } NET_NODES.push({ x: Math.cos(a) * d, y: Math.sin(a) * d * 1.04, r: 6 + r() * 4, t: 24.7 + i * .1, p: best, face: -1, a }); }
 })();
 
-/* ---- audio ---- */
+/* ---- audio (v2: 92 BPM, SFX about -8 dB vs v1). window.__stem = 'music' | 'sfx' renders one stem for level checks ---- */
 window.buildAudio = async function (ctx) {
-  const sr = ctx.sampleRate, B = BEAT, rg = rng(5);
+  const sr = ctx.sampleRate, B = BEAT, rg = rng(5), stem = window.__stem || 'all', M = stem !== 'sfx', S = stem !== 'music';
   const master = ctx.createGain(); master.gain.setValueAtTime(.9, 0); master.gain.setValueAtTime(.9, 29.55); master.gain.linearRampToValueAtTime(0, 30);
   const comp = ctx.createDynamicsCompressor(); comp.threshold.value = -20; comp.ratio.value = 2.5; comp.attack.value = .02; comp.release.value = .4;
   master.connect(comp); comp.connect(ctx.destination);
@@ -181,7 +199,7 @@ window.buildAudio = async function (ctx) {
   function piano(t, m, v = .5, d = 3.2) {
     const f = mtof(m), g = ctx.createGain(), lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = Math.min(7000, 900 + f * 3 + v * 2200);
     g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v * .26, t + .007); g.gain.setTargetAtTime(0, t + .008, d / 4.2);
-    [[1, 1], [2, .32], [3, .12], [4, .05], [5.01, .02]].forEach(([k, a], i) => { const o = ctx.createOscillator(); o.type = 'sine'; o.frequency.value = f * k * (1 + (i ? .0004 * i : 0)); const og = ctx.createGain(); og.gain.value = a * (i > 1 ? 1 : 1); o.connect(og); og.connect(lp); o.start(t); o.stop(t + d + .6); });
+    [[1, 1], [2, .32], [3, .12], [4, .05], [5.01, .02]].forEach(([k, a], i) => { const o = ctx.createOscillator(); o.type = 'sine'; o.frequency.value = f * k * (1 + (i ? .0004 * i : 0)); const og = ctx.createGain(); og.gain.value = a; o.connect(og); og.connect(lp); o.start(t); o.stop(t + d + .6); });
     lp.connect(g); out(g, .35, clamp((m - 60) / 40, -.5, .5) * .6);
   }
   function pad(t, d, notes, lvl = .05, att = 1.3, rel = 1.6) {
@@ -194,42 +212,43 @@ window.buildAudio = async function (ctx) {
   function kick(t, v) { const o = ctx.createOscillator(); o.type = 'sine'; o.frequency.setValueAtTime(125, t); o.frequency.exponentialRampToValueAtTime(46, t + .13); const g = ctx.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .004); g.gain.exponentialRampToValueAtTime(.001, t + .42); o.connect(g); out(g, .06); o.start(t); o.stop(t + .5); }
   function noise(t, d, f0, f1, v, type = 'bandpass', q = 1) { const s = ctx.createBufferSource(); s.buffer = nbuf; const f = ctx.createBiquadFilter(); f.type = type; f.Q.value = q; f.frequency.setValueAtTime(f0, t); f.frequency.exponentialRampToValueAtTime(f1, t + d); const g = ctx.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + d * .45); g.gain.linearRampToValueAtTime(0, t + d); s.connect(f); f.connect(g); out(g, .3); s.start(t, rg() * 1.5, d + .1); }
   const click = (t, v) => { const s = ctx.createBufferSource(); s.buffer = nbuf; const f = ctx.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 2600 + rg() * 900; f.Q.value = 1.4; const g = ctx.createGain(); g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.0005, t + .03); s.connect(f); f.connect(g); out(g, .1); s.start(t, rg() * 2, .06); };
+  const shake = (t, v) => { const s = ctx.createBufferSource(); s.buffer = nbuf; const f = ctx.createBiquadFilter(); f.type = 'highpass'; f.frequency.value = 6000; const g = ctx.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .008); g.gain.exponentialRampToValueAtTime(.0005, t + .07); s.connect(f); f.connect(g); out(g, .1); s.start(t, rg() * 2, .12); };
   function chime(t, v, base = 1318.5) { [[1, 1], [2.76, .35], [5.4, .15]].forEach(([k, a]) => { const o = ctx.createOscillator(); o.type = 'sine'; o.frequency.value = base * k; const g = ctx.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v * a, t + .004); g.gain.setTargetAtTime(0, t + .01, .35 / k * 1.6); o.connect(g); out(g, .6); o.start(t); o.stop(t + 2.5); }); }
 
   const C = {
-    Am9: { b: 45, p: [52, 55, 59, 60, 64] }, F: { b: 41, p: [48, 52, 57, 60, 64] }, Dm: { b: 38, p: [50, 53, 57, 60, 64] },
+    Am9: { b: 45, p: [52, 55, 59, 60, 64] }, F: { b: 41, p: [48, 52, 57, 60, 64] },
     C: { b: 36, p: [43, 52, 55, 62, 67] }, Am7: { b: 45, p: [52, 55, 60, 64, 67] }, G: { b: 43, p: [50, 55, 59, 62, 69] },
     F9: { b: 41, p: [48, 57, 60, 64, 67, 72] }, Cf: { b: 36, p: [43, 52, 59, 62, 67, 76] }
   };
-  const SEQ = [[0, 'Am9'], [B * 4, 'F'], [B * 8, 'Dm'], [B * 10, 'C'], [B * 14, 'Am7'], [B * 18, 'F'], [B * 22, 'G'], [B * 26, 'Am7'], [B * 28, 'F9'], [B * 32, 'G'], [B * 33, 'Cf']];
-  SEQ.forEach(([t, k], i) => {
-    const nx = i < SEQ.length - 1 ? SEQ[i + 1][0] : 30, c = C[k], last = i === SEQ.length - 1;
-    pad(t, (last ? 30 - t : nx - t) + (last ? 0 : .9), c.p.concat([c.b + 12]), last ? .085 : (t < B * 10 ? .055 : .07), t === 0 ? .25 : 1.4, last ? 1.2 : 1.6);
-    sub(t, c.b, last ? .3 : .24, last ? 3.8 : (nx - t));
-    if (t < B * 10) { c.p.slice(0, 4).forEach((m, j) => piano(t + .02 + j * .09, m, .22 + (j === 0 ? .06 : 0), 3.6)); }
-    else if (!last) {
-      const st = B / 2, pat = [0, 2, 4, 2, 3, 1, 4, 2]; let n = 0;
-      for (let tt = t + B * .5; tt < nx - .05; tt += st, n++) { const m = c.p[pat[n % pat.length] % c.p.length] + (n % 8 === 4 ? 12 : 0); piano(tt, m, (n % 2 === 0 ? .2 : .13) * (tt > B * 26 ? 1.12 : 1), 2.4); }
+  const SEQ = [[0, 'Am9'], [5, 'F'], [8, 'C'], [12, 'Am7'], [16, 'F'], [20, 'G'], [24, 'Am7'], [28, 'F'], [32, 'G'], [36, 'F9'], [40, 'Cf']].map(([b, k]) => [b * B, k]);
+  if (M) {
+    SEQ.forEach(([t, k], i) => {
+      const nx = i < SEQ.length - 1 ? SEQ[i + 1][0] : 30, c = C[k], last = i === SEQ.length - 1;
+      pad(t, (last ? 30 - t : nx - t) + (last ? 0 : .9), c.p.concat([c.b + 12]), last ? .085 : (t < 5.2 ? .055 : .065), t === 0 ? .25 : 1.1, last ? 1.2 : 1.4);
+      if (last) { piano(t, c.b, .42, 5); c.p.forEach((m, j) => piano(t + .03 + j * .07, m, .3, 4.6)); [84, 79, 76, 83, 79, 74, 72].forEach((m, j) => piano(t + .9 + j * .42, m, .11 - j * .01, 3.6)); return; }
+      // sparse soft keys: a spread voicing on beat 1, one upper note on beat 3 and a high echo
       piano(t, c.b + 12, .3, 3.2);
-    } else {
-      piano(t, c.b, .42, 5); c.p.forEach((m, j) => piano(t + .03 + j * .07, m, .3, 4.6));
-      [84, 79, 76, 83, 79, 74, 72].forEach((m, j) => piano(t + .9 + j * .42, m, .11 - j * .01, 3.6));
-    }
-  });
-  // hook melody
-  piano(.12, 76, .55, 3.2); piano(2.28, 72, .5, 3.2); piano(3.95, 67, .42, 3.4); piano(5.8, 69, .36, 3.6);
-  // gentle low pulse before the reveal, soft kick from the reveal
-  for (let b = 0; b * B < B * 10 - .05; b++) sub(b * B, b % 4 === 0 ? 33 : 40, .07, .28);
-  for (let b = 10; b * B < 28.5; b++) kick(b * B, b * B > 26.4 ? .22 : (b % 4 === 0 ? .42 : .32));
-  for (let b = 10; b * B < 26; b++) { click(b * B + B / 2, .012); }
-  // swell + whooshes
-  noise(3.8, 3.6, 300, 1400, .035, 'bandpass', .7); noise(7.8, 1.5, 250, 3000, .05); noise(12.0, 1.3, 400, 2000, .035); noise(26.5, 1.4, 600, 2600, .04); noise(21.7, .8, 500, 1800, .02);
-  // product sounds
-  sub(T_TAP, 31, .3, .5); click(T_TAP, .1); [0, .16, .32].forEach((d, i) => piano(T_TAP + .02 + d, 81 + i * 2, .0, .1));
-  chime(14.32, .13); chime(14.9, .05, 1568);
-  Object.values(FORM).forEach(([s, t0, cps]) => { for (let i = 0; i < s.length; i++) if (s[i] !== ' ') click(t0 + i / cps + .008, .045); });
-  click(T_SEND, .12); chime(T_THANKS + .05, .1, 1568); piano(T_LIST + .12, 79, .2, 2);
-  NET_NODES.forEach((n, i) => { const sc = [72, 76, 79, 81, 84, 79, 76, 74, 79, 84, 76, 81, 72, 79, 74, 84, 76]; piano(n.t + .05, sc[i % sc.length] + (i === 0 ? -12 : 0), i === 0 ? .3 : .13, 2.6); });
+      [1, 2, 3].forEach((j, n) => piano(t + .03 + n * .08, c.p[j], .2, 3.4));
+      if (nx - t > B * 2.5) piano(t + B * 2, c.p[4], .15, 2.6);
+      if (nx - t > B * 3.5) piano(t + B * 3.5, c.p[3] + 12, .1, 2.2);
+    });
+    piano(.1, 76, .5, 3); piano(1.3, 72, .45, 3); piano(2.5, 79, .5, 3); piano(4.0, 69, .36, 3.4);
+    // clean bass pulse (every beat), soft kick from the reveal, tiny clicks on the off-beats
+    for (let b = 0; b * B < 28.6; b++) { const t = b * B, rt = SEQ.filter(x => x[0] <= t + .01).pop()[1]; sub(t, C[rt].b + (b % 4 === 2 ? 7 : 0), t < 3.2 ? .08 : .15, .3); }
+    for (let b = 8; b * B < 28.5; b++) kick(b * B, b * B > 26.4 ? .2 : (b % 4 === 0 ? .36 : .28));
+    for (let b = 8; b * B < 26; b++) click(b * B + B / 2, .01);
+    for (let tt = 12.8, i = 0; tt < 26; tt += B / 2, i++) shake(tt, i % 2 ? .022 : .012);
+    NET_NODES.forEach((n, i) => { const sc = [72, 76, 79, 81, 84, 79, 76, 74, 79, 84, 76, 81, 72, 79, 74, 84, 76]; piano(n.t + .05, sc[i % sc.length] + (i === 0 ? -12 : 0), i === 0 ? .3 : .12, 2.6); });
+  }
+  if (S) {
+    noise(5.3, 1.3, 250, 3000, .02); noise(26.5, 1.4, 600, 2600, .016);
+    sub(T_TAP + SH, 31, .12, .5); click(T_TAP + SH, .04);
+    chime(T_TAP + SH + .3, .05);
+    Object.values(FORM).forEach(([s, t0, cps]) => { for (let i = 0; i < s.length; i++) if (s[i] !== ' ') click(t0 + SH + i / cps + .008, .018); });
+    click(T_SEND + SH, .05); click(T_THANKS + SH + .05, .03);
+    click(16.9 + SH, .035); click(17.65 + SH, .035); click(18.35 + SH, .04);
+    click(T_LIST + SH + .45, .03); click(T_LIST + SH + 1.25, .03);
+  }
 };
 
 /* ---- init (async: fonts first) ---- */
@@ -272,6 +291,20 @@ window.buildAudio = async function (ctx) {
     k.strokeStyle = '#2b2722'; k.lineWidth = 6; k.beginPath(); k.arc(860, 150, 44, 0, 6.28); k.stroke(); k.beginPath(); k.arc(860, 150, 16, 0, 6.28); k.stroke();
   }
 
+  { const cv = $('pocketTex'), c = cv.getContext('2d'), w = 860, h = 640, r = rng(404);
+    let g = c.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#34303f'); g.addColorStop(1, '#17131e'); c.fillStyle = g; c.fillRect(0, 0, w, h);
+    c.lineWidth = 1.3; for (let x = -h; x < w; x += 5) { c.strokeStyle = 'rgba(255,255,255,' + (.03 + ((x / 5 | 0) % 3) * .012) + ')'; c.beginPath(); c.moveTo(x, 0); c.lineTo(x + h, h); c.stroke(); }
+    for (let i = 0; i < 60000; i++) { const x = r() * w, y = r() * h; c.fillStyle = r() > .5 ? 'rgba(255,255,255,.06)' : 'rgba(0,0,0,.22)'; c.fillRect(x, y, 1.6, 1.6); }
+    g = c.createRadialGradient(w * .3, 0, 0, w * .3, 0, 560); g.addColorStop(0, 'rgba(255,190,120,.2)'); g.addColorStop(1, 'rgba(255,190,120,0)'); c.fillStyle = g; c.fillRect(0, 0, w, h);
+    g = c.createLinearGradient(w * .1, h * .25, w * .6, h * .85); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(.5, 'rgba(0,0,0,.34)'); g.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = g; c.fillRect(0, 0, w, h);
+    g = c.createLinearGradient(0, 40, 0, 150); g.addColorStop(0, 'rgba(0,0,0,.6)'); g.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = g; c.fillRect(0, 40, w, 110);
+    g = c.createLinearGradient(0, 0, 0, 44); g.addColorStop(0, '#4a4358'); g.addColorStop(1, '#2d2839'); c.fillStyle = g; c.fillRect(0, 0, w, 44);
+    c.fillStyle = 'rgba(255,255,255,.22)'; c.fillRect(0, 0, w, 2); c.fillStyle = 'rgba(0,0,0,.7)'; c.fillRect(0, 44, w, 3);
+    c.setLineDash([11, 7]); c.lineWidth = 2.4; c.strokeStyle = 'rgba(215,205,235,.4)'; [14, 31].forEach(y => { c.beginPath(); c.moveTo(20, y); c.lineTo(w - 20, y); c.stroke(); });
+    c.strokeStyle = 'rgba(215,205,235,.22)'; c.lineWidth = 2.2; c.beginPath(); c.moveTo(30, 78); c.lineTo(30, h); c.moveTo(w - 30, 78); c.lineTo(w - 30, h); c.stroke(); c.setLineDash([]);
+    c.strokeStyle = 'rgba(215,205,235,.5)'; c.lineWidth = 3; [[20, 6], [w - 20, 6]].forEach(([x, y]) => { c.beginPath(); c.moveTo(x - 5, y); c.lineTo(x + 5, y + 30); c.moveTo(x + 5, y); c.lineTo(x - 5, y + 30); c.stroke(); });
+  }
+
   /* hero 3D card */
   const CW = 840, CH = 477, hero = $('hero'), edges = [];
   for (let i = 0; i < 11; i++) { const e = document.createElement('div'); e.className = 'abs'; e.style.cssText = `width:${CW}px;height:${CH}px;border-radius:42px;background:#2A0F8F;transform:translateZ(${i - 5}px)`; hero.appendChild(e); edges.push(e); }
@@ -292,18 +325,22 @@ window.buildAudio = async function (ctx) {
   function mkText(o) {
     const el = document.createElement('div'); el.className = 'txt'; el.style.top = o.top + 'px'; el.style.fontSize = o.size + 'px'; if (o.color) el.style.color = o.color; el.style.display = 'none';
     const words = [];
-    o.lines.forEach(l => { const ln = document.createElement('span'); ln.className = 'ln'; ln.style.height = (o.size * .98 * (o.lh || 1)) + 'px'; l.split(' ').forEach((wd, i) => { const sp = document.createElement('span'); sp.className = 'w'; if (wd[0] === '*') { sp.className += ' sf'; wd = wd.replace(/\*/g, ''); if (o.sfsize) sp.style.fontSize = o.sfsize + 'em'; } sp.textContent = wd; ln.appendChild(sp); ln.appendChild(document.createTextNode(' ')); words.push(sp); }); el.appendChild(ln); });
+    o.lines.forEach(l => { const ln = document.createElement('span'); ln.className = 'ln'; ln.style.height = (o.size * .98 * (o.lh || 1)) + 'px'; let pill = null; l.split(' ').forEach((wd, i) => { if (wd[0] === '#') { if (!pill) { pill = document.createElement('span'); pill.className = 'w lab'; ln.appendChild(pill); ln.appendChild(document.createTextNode(' ')); words.push(pill); } const vi = wd[1] === '!'; const sp2 = document.createElement('span'); if (vi) sp2.className = 'vi'; sp2.textContent = wd.slice(vi ? 2 : 1) + ' '; pill.appendChild(sp2); return; } pill = null; const sp = document.createElement('span'); sp.className = 'w'; if (wd[0] === '*') { sp.className += ' sf'; wd = wd.replace(/\*/g, ''); if (o.sfsize) sp.style.fontSize = o.sfsize + 'em'; } sp.textContent = wd; ln.appendChild(sp); ln.appendChild(document.createTextNode(' ')); words.push(sp); }); el.appendChild(ln); });
     $('texts').appendChild(el); const tx = Object.assign({ el, words, stag: .14, dur: .8 }, o); texts.push(tx); return tx;
   }
-  mkText({ top: 300, size: 92, lines: ['The best connection', 'you made this year'], t0: -.05, stag: .09, dur: .3, o0: 3.55, o1: 4.0, id: 'a' });
-  mkText({ top: 300 + 2 * 90, size: 92, lines: ['is in a', 'jacket pocket.'], color: '#A58BFA', t0: 2.3, stag: .22, dur: .9, o0: 3.55, o1: 4.0 });
-  mkText({ top: 310, size: 96, lines: ['Most connections', "don't end."], t0: 4.1, stag: .2, dur: 1, o0: 5.5, o1: 5.95 });
-  mkText({ top: 300, size: 96, lines: ['They just get', '*lost.*'], t0: 5.95, stag: .3, dur: 1.2, o0: 7.45, o1: 7.95, sfsize: 1.5, lh: 1.12 });
-  mkText({ top: 300, size: 100, lines: ['What if every hello', '*stayed?*'], t0: 9.05, stag: .22, dur: 1, o0: 11.55, o1: 12.0, sfsize: 1.2 });
-  mkText({ top: 300, size: 86, lines: ['One tap.', "You're in their phone."], t0: 12.65, stag: .22, dur: .9, o0: 15.2, o1: 15.6 });
-  mkText({ top: 330, size: 76, lines: ['No app on', 'either side.'], color: '#C9B8FF', t0: 15.75, stag: .16, dur: .9, o0: 16.55, o1: 16.9 });
-  mkText({ top: 300, size: 100, lines: ["And they're", '*in* *yours.*'], t0: 17.15, stag: .18, dur: .9, o0: 20.7, o1: 21.2 });
-  mkText({ top: 300, size: 100, lines: ['Every hello', 'becomes a', '*connection.*'], t0: 23.0, stag: .2, dur: 1, o0: 25.65, o1: 26.2, sfsize: 1.2 });
+  mkText({ top: 300, size: 130, lines: ['Your network', 'is *leaking.*'], t0: -1, stag: 0, dur: .3, o0: 1.05, o1: 1.2, sfsize: 1.15 });
+  mkText({ top: 300, size: 130, lines: ['You met', 'someone *great.*'], t0: 1.2, stag: .05, dur: .25, o0: 1.85, o1: 2.0, sfsize: 1.1 });
+  mkText({ top: 300, size: 130, lines: ["Where's", 'their *card?*'], t0: 2.0, stag: .05, dur: .25, o0: 2.45, o1: 2.6, sfsize: 1.1 });
+  mkText({ top: 300, size: 130, lines: ['Never lose', 'one *again.*'], color: '#A58BFA', t0: 2.5, stag: .05, dur: .25, o0: 3.0, o1: 3.2, sfsize: 1.1 });
+  mkText({ top: 310, size: 104, lines: ['Most connections', "don't end."], t0: 3.25, stag: .05, dur: .28, o0: 4.2, o1: 4.35 });
+  mkText({ top: 300, size: 110, lines: ['They get', '*lost.*'], t0: 4.35, stag: .08, dur: .3, o0: 5.15, o1: 5.4, sfsize: 1.4, lh: 1.12 });
+  mkText({ top: 300, size: 100, lines: ['What if every hello', '*stayed?*'], t0: 5.7, stag: .07, dur: .3, o0: 8.5, o1: 8.8, sfsize: 1.2 });
+  mkText({ top: 300, size: 86, lines: ['One tap.', "You're in their phone."], t0: 9.0, stag: .08, dur: .3, o0: 11.7, o1: 12.0 });
+  mkText({ top: 330, size: 76, lines: ['#No #!app on', 'either side.'], t0: 12.05, stag: .06, dur: .3, o0: 12.7, o1: 13.0 });
+  mkText({ top: 300, size: 100, lines: ["And they're", '*in* *yours.*'], t0: 12.9, stag: .08, dur: .3, o0: 16.1, o1: 16.5 });
+  mkText({ top: 300, size: 90, lines: ['They can #Book #a #!call', 'on the spot.'], t0: 16.9, stag: .06, dur: .3, o0: 19.4, o1: 19.75 });
+  mkText({ top: 300, size: 100, lines: ['Straight to', '*your* *list.*'], t0: 19.85, stag: .07, dur: .3, o0: 22.6, o1: 23.0 });
+  mkText({ top: 300, size: 96, lines: ['Every hello becomes', 'a *connection.*'], t0: 23.4, stag: .07, dur: .3, o0: 25.65, o1: 26.2, sfsize: 1.2 });
   function showText(tx, t) {
     const el = tx.el, out = 1 - seg(t, tx.o0, tx.o1);
     if (t < tx.t0 || out <= 0.003) { el.style.display = 'none'; return; }
@@ -314,15 +351,14 @@ window.buildAudio = async function (ctx) {
   }
 
   /* ---- camera / pose curves ---- */
-  const camP = kf([[12, 1], [12.9, 1], [14.05, 1.28], [14.95, 1.28], [16.7, 1]]);
-  const camPy = kf([[12, 0], [14.05, 0], [16.7, 0]]);
+  const camP = kf([[7.8, 1], [8.5, 1], [9.5, 1.28], [10.3, 1.28], [11.7, 1]]);
   const heroA = {
-    y: kf([[7.9, 1040], [12, 1000], [13.7, 650], [14.05, 702, t => t * t], [14.7, 702], [15.6, 600]]),
-    s: kf([[7.9, .9], [9.6, 1.0], [12, 1.03], [13.7, .64], [14.05, .62], [15.6, .6]]),
-    rx: kf([[7.9, -9], [12, -3], [13.7, 50], [14.05, 46], [14.7, 40], [15.6, 28]]),
-    ry: kf([[7.9, -28], [12, 12, sine], [13.7, 0], [15.6, 0]]),
-    rz: kf([[7.9, 2], [12, -1.2], [13.7, 0]]),
-    op: kf([[7.95, 0], [9.3, 1, sine], [14.6, 1], [15.5, 0]])
+    y: kf([[4.6, 1040], [7.8, 1000], [9.0, 650], [T_TAP, 702, t => t * t], [10.0, 702], [10.8, 600]]),
+    s: kf([[4.6, .9], [5.4, 1.0], [7.8, 1.03], [9.0, .64], [T_TAP, .62], [10.8, .6]]),
+    rx: kf([[4.6, -9], [7.8, -3], [9.0, 50], [T_TAP, 46], [10.0, 40], [10.8, 28]]),
+    ry: kf([[4.6, -45], [7.8, 45, sine], [9.0, 0], [10.8, 0]]),
+    rz: kf([[4.6, 2], [7.8, -1.2], [9.0, 0]]),
+    op: kf([[4.6, 0], [5.0, 1, sine], [9.9, 1], [10.7, 0]])
   };
   const heroB = {
     y: kf([[26.5, 650], [30, 640, sine]]),
@@ -332,119 +368,134 @@ window.buildAudio = async function (ctx) {
     rz: kf([[26.7, 0], [30, 0]]),
     op: kf([[26.7, 0], [27.5, 1, sine]])
   };
+  const fx = kf([[16.1, 430], [16.8, 256], [17.15, 256], [17.6, 138], [17.95, 138], [18.3, 256]]);
+  const fy = kf([[16.1, 1000], [16.8, 870], [17.15, 870], [17.6, 538], [17.95, 538], [18.3, 758]]);
+  const tapAt = (t, a) => Math.sin(Math.PI * seg(t, a, a + .22));
 
   function seek(t0) {
-    const t = ((t0 % DUR) + DUR) % DUR;
-    /* global drift */
+    const T = ((t0 % DUR) + DUR) % DUR, t = T - SH;
     const dx = 7 * Math.sin(t * .45), dy = 6 * Math.sin(t * .33 + 1), gs = 1 + .012 * Math.sin(t * .28 + .5);
     $('world').style.transform = `translate(${dx.toFixed(2)}px,${dy.toFixed(2)}px) scale(${gs.toFixed(4)})`;
 
-    /* ---- S1/S2: paper ---- */
-    const camT = kf([[0, 1.0], [3.8, 1.14], [7.5, 1.05]]);
-    const c12 = camT(t), c12y = kf([[3.6, 0], [7.5, -70]])(t), c12x = kf([[0, 6], [3.8, -4], [7.5, 4]])(t);
-    const o12 = 1 - seg(t, 7.35, 7.95);
+    /* ---- hook + lost: paper card, pocket (real time T) ---- */
+    const c12 = kf([[0, 1.0], [3.2, 1.1], [5.4, 1.05]])(T), c12y = kf([[2, 0], [5.3, -70]])(T), c12x = kf([[0, 6], [3.2, -4], [5.4, 4]])(T);
+    const o12 = 1 - seg(T, 5.1, 5.55);
     put($('cam12'), o12, `translate(${c12x}px,${c12y}px) scale(${c12})`, (1 - o12) * 12);
-    // paper pose
-    const rise = ease(seg(t, 3.85, 4.9)), sink = ease(seg(t, 4.95, 6.7));
-    const pr = { rx: lerp(56, 6, rise) + 0, rz: lerp(-7, -1.5, rise), ry: lerp(3, 0, rise) };
-    const py = lerp(1010, 970, rise) + (1530 - 970) * sink * 1, ps = lerp(1, .98, rise) * lerp(1, .9, sink);
-    const bob = Math.sin(t * .6) * 2;
+    const rise = ease(seg(T, 1.2, 1.8)), sink = ease(seg(T, 1.75, 3.0));
+    const pr = { rx: lerp(56, 6, rise), rz: lerp(-7, -1.5, rise), ry: lerp(3, 0, rise) };
+    const py = lerp(1010, 970, rise) + (1530 - 970) * sink, ps = lerp(1, .98, rise) * lerp(1, .9, sink);
+    const bob = Math.sin(T * .6) * 2;
     $('paper').style.transform = `translate(${540 - 380}px,${py - 217 + bob}px) scale(${ps}) rotateX(${pr.rx}deg) rotateY(${pr.ry}deg) rotateZ(${pr.rz}deg)`;
-    const inkO = 1 - ease(seg(t, 4.7, 5.8));
-    $('paperInk').style.opacity = inkO;
-    const lx = 22 + 8 * Math.sin(t * .25), ly = 28 + 6 * Math.cos(t * .21);
-    const dim = 1 - .6 * seg(t, 4.6, 6.4);
-    $('pLight').style.background = `radial-gradient(ellipse at ${lx}% ${ly}%,rgba(255,226,170,${(.5 * dim).toFixed(3)}),rgba(255,190,120,0) 62%),linear-gradient(140deg,rgba(0,0,0,0) 25%,rgba(40,20,0,${(.2 + .5 * seg(t, 4.4, 6.4)).toFixed(3)}) 100%)`;
-    put($('pShadow'), .9 * (1 - seg(t, 4.0, 5.0)), `translate(${540 - 500 + 14}px,${1010 + 110}px) scale(${1.05})`, 0);
-    const pocketO = ease(seg(t, 3.0, 4.2));
-    $('pocket').style.opacity = pocketO; $('pocket').style.display = pocketO > .003 ? 'block' : 'none';
-    const wo = kf([[0, .95], [3.6, .88], [6.8, .08], [7.6, 0]])(t);
-    put($('warm'), wo * (.97 + .03 * Math.sin(t * 2.1)), `translate(0,${(c12y * .4).toFixed(1)}px)`, 0);
+    $('paperInk').style.opacity = 1 - ease(seg(T, 1.8, 2.5));
+    const lx = 22 + 8 * Math.sin(T * .25), ly = 28 + 6 * Math.cos(T * .21);
+    const dim = 1 - .6 * seg(T, 1.8, 3.6);
+    $('pLight').style.background = `radial-gradient(ellipse at ${lx}% ${ly}%,rgba(255,226,170,${(.5 * dim).toFixed(3)}),rgba(255,190,120,0) 62%),linear-gradient(140deg,rgba(0,0,0,0) 25%,rgba(40,20,0,${(.2 + .5 * seg(T, 1.8, 3.6)).toFixed(3)}) 100%)`;
+    put($('pShadow'), .9 * (1 - seg(T, 1.2, 1.8)), `translate(${540 - 500 + 14}px,${1010 + 110}px) scale(1.05)`, 0);
+    $('pocket').style.opacity = lerp(.6, 1, ease(seg(T, 0, .8)));
+    const wo = kf([[0, .95], [2.0, .88], [3.8, .1], [5.0, 0]])(T);
+    put($('warm'), wo * (.97 + .03 * Math.sin(T * 2.1)), `translate(0,${(c12y * .4).toFixed(1)}px)`, 0);
 
-    /* ---- S3: sweep, aura ---- */
-    const sw = seg(t, 7.85, 9.6), swO = Math.sin(Math.PI * sw) * .9;
+    /* ---- reveal: sweep, aura ---- */
+    const sw = seg(t, 4.55, 5.6), swO = Math.sin(Math.PI * sw) * .9;
     put($('sweep'), sw > 0 && sw < 1 ? swO : 0, `translate(${lerp(-60, 1300, sine(sw))}px,0) rotate(24deg)`, 0);
-    const auraO = (.15 + .5 * ease(seg(t, 8.3, 9.6))) * (1 - seg(t, 12.3, 13.6)) + .62 * ease(seg(t, 26.6, 27.6));
-    const auraPos = t > 20 ? [540, 640] : [540, 1010];
+    const auraO = (.15 + .5 * ease(seg(t, 4.8, 5.5))) * (1 - seg(t, 7.9, 9.0)) + .62 * ease(seg(T, 26.6, 27.6));
+    const auraPos = T > 20 ? [540, 640] : [540, 1010];
     put($('aura'), auraO, `translate(${auraPos[0] - 650}px,${auraPos[1] - 650}px) scale(${1 + .04 * Math.sin(t * .7)})`, 0);
 
-    /* ---- hero ---- */
+    /* ---- hero 3D card ---- */
     let p = null;
-    if (t >= 7.8 && t < 16) { p = { x: 540, y: heroA.y(t), s: heroA.s(t), rx: heroA.rx(t), ry: heroA.ry(t), rz: heroA.rz(t), op: heroA.op(t) }; const c = camP(t); p.x = 540; p.y = 560 + (p.y - 560) * (t > 12 ? c : 1); p.s *= (t > 12 ? c : 1); p.sh = p.op * (1 - seg(t, 12.2, 13.3)); }
-    else if (t >= 26.4) { p = { x: 540, y: heroB.y(t), s: heroB.s(t), rx: heroB.rx(t), ry: heroB.ry(t), rz: heroB.rz(t), op: heroB.op(t) }; p.sh = p.op; }
+    if (t >= 4.5 && t < 11) { const c = t > 7.8 ? camP(t) : 1; p = { x: 540, y: 560 + (heroA.y(t) - 560) * c, s: heroA.s(t) * c, rx: heroA.rx(t), ry: heroA.ry(t), rz: heroA.rz(t), op: heroA.op(t) }; p.sh = p.op * (1 - seg(t, 7.9, 8.7)); }
+    else if (T >= 26.4) { p = { x: 540, y: heroB.y(T), s: heroB.s(T), rx: heroB.rx(T), ry: heroB.ry(T), rz: heroB.rz(T), op: heroB.op(T) }; p.sh = p.op; }
     if (p && p.op > .003) {
       const sqz = t > T_TAP && t < T_TAP + .5 ? 1 - .05 * Math.sin(Math.PI * seg(t, T_TAP, T_TAP + .5)) : 1;
       const fl = Math.sin(t * .9) * 4;
-      hero.parentNode.style.display = 'block'; hero.parentNode.style.opacity = p.op; hero.style.display = 'block'; hero.style.opacity = 1; hero.style.filter = 'none'; hero.style.transform = `translate3d(${p.x - CW / 2}px,${p.y - CH / 2 + fl * (p.s)}px,0) scale(${p.s}) rotateX(${p.rx}deg) rotateY(${p.ry}deg) rotateZ(${p.rz}deg) scale3d(1,${sqz},1)`;
-      const u = clamp((p.ry + 40) / 80), ub = clamp((p.ry - 180 + 40) / 80);
+      hero.parentNode.style.display = 'block'; hero.parentNode.style.opacity = p.op; hero.style.display = 'block'; hero.style.opacity = 1; hero.style.filter = 'none';
+      hero.style.transform = `translate3d(${p.x - CW / 2}px,${p.y - CH / 2 + fl * p.s}px,0) scale(${p.s}) rotateX(${p.rx}deg) rotateY(${p.ry}deg) rotateZ(${p.rz}deg) scale3d(1,${sqz},1)`;
+      const u = clamp((p.ry + 50) / 100), ub = clamp((p.ry - 180 + 50) / 100);
       specF.style.background = specBg(85 - 70 * u); specB.style.background = specBg(85 - 70 * ub);
       const sp = clamp(.5 + .5 * Math.sin((p.ry + 20) * .035));
       edges.forEach((e, i) => { const k = (i / 10) * .3 + sp * .45; e.style.background = `rgb(${lerp(36, 110, k) | 0},${lerp(14, 70, k) | 0},${lerp(130, 235, k) | 0})`; });
       const down = Math.cos(p.rx * Math.PI / 180);
       const shy = p.y + CH * p.s * .5 * Math.max(.5, down) + 75 * p.s;
-      put($('hShadow'), p.sh * (t > 20 ? .9 : .95), `translate(${p.x - 500}px,${shy - 150}px) scale(${p.s * 1.12},${p.s * 1.0})`, 0);
+      put($('hShadow'), p.sh * (T > 20 ? .9 : .95), `translate(${p.x - 500}px,${shy - 150}px) scale(${p.s * 1.12},${p.s})`, 0);
       put($('pool'), p.sh * .9, `translate(${p.x - 650}px,${shy - 215}px) scale(${p.s * .95})`, 0);
     } else { hero.style.display = 'none'; hero.parentNode.style.opacity = 0; put($('hShadow'), 0); put($('pool'), 0); }
 
-    /* ---- S4: phone ---- */
-    const po = ease(seg(t, 12.0, 12.9)) * (1 - seg(t, 16.75, 17.35));
-    const cP = camP(t), pcy = lerp(60, 0, ease(seg(t, 12.0, 12.9)));
-    put($('camP'), po, `translate(0,${pcy.toFixed(1)}px) scale(${cP})`, (1 - ease(seg(t, 12.0, 12.6))) * 8 + seg(t, 16.75, 17.35) * 12);
+    /* ---- phone (two windows: tap/saved, then Book a call) ---- */
+    const in1 = ease(seg(t, 7.8, 8.5)), out1 = 1 - seg(t, 11.75, 12.25), in2 = ease(seg(t, 15.7, 16.2)), out2 = 1 - seg(t, 18.75, 19.2);
+    const first = t < 13;
+    const po = Math.max(in1 * out1, in2 * out2);
+    const cP = first ? camP(t) : 1, pcy = first ? lerp(60, 0, in1) : lerp(60, 0, in2);
+    const blurP = first ? (1 - in1) * 8 + (1 - out1) * 12 : (1 - in2) * 8 + (1 - out2) * 12;
+    put($('camP'), po, `translate(0,${pcy.toFixed(1)}px) scale(${cP})`, blurP);
     $('home').style.opacity = 1 - ease(seg(t, T_TAP + .06, T_TAP + .3));
     const sh = spring(t - (T_TAP + .3), 9, 1);
     $('sheet').style.opacity = clamp(sh * 1.6); $('sheet').style.transform = `translateY(${((1 - sh) * 70).toFixed(1)}px)`;
-    const tb = spring(t - (T_TAP + .28), 11, .85), tout = 1 - seg(t, 16.0, 16.5);
+    const tb = spring(t - (T_TAP + .28), 11, .85), tout = 1 - seg(t, T_TAP + 1.7, T_TAP + 2.15);
     $('toast').style.opacity = clamp(tb * 2) * tout; $('toast').style.transform = `translateY(${((1 - tb) * -50).toFixed(1)}px)`;
-    const saved = t > 14.95; const sb = $('saveBtn'); sb.textContent = saved ? 'Saved ✓' : 'Save contact'; sb.style.background = saved ? '#CDBEFF' : '#A58BFA';
-    sb.style.transform = `scale(${1 - .035 * Math.sin(Math.PI * seg(t, 14.95, 15.2))})`;
+    const saved = t > T_TAP + .9; const sb = $('saveBtn'); sb.textContent = saved ? 'Saved ✓' : 'Save contact'; sb.style.background = saved ? '#CDBEFF' : '#A58BFA';
+    sb.style.transform = `scale(${1 - .035 * Math.sin(Math.PI * seg(t, T_TAP + .9, T_TAP + 1.15))})`;
     rings.forEach((r, i) => { const k = seg(t, T_TAP + .02 + i * .2, T_TAP + 1.5 + i * .2); if (k <= 0 || k >= 1) { r.style.display = 'none'; return; } const rr = lerp(40, 560, ease(k)); r.style.display = 'block'; r.style.width = r.style.height = rr + 'px'; r.style.left = (256 - rr / 2) + 'px'; r.style.top = (70 - rr / 2) + 'px'; r.style.opacity = (1 - k) * .7; });
+    // booking beat
+    const cal = $('cal'), bk = spring(t - 17.0, 10, 1);
+    cal.style.display = t >= 16.95 && t < 19.5 ? 'block' : 'none'; cal.style.opacity = clamp(bk * 1.5); cal.style.transform = `translateY(${((1 - bk) * 140).toFixed(1)}px)`;
+    $('bookRow').style.background = t > 16.9 && t < 17.2 ? '#2f2748' : '#1C1726';
+    const slotOn = t > 17.7; const s2 = $('slot2'); s2.style.background = slotOn ? '#A58BFA' : '#1C1726'; s2.style.color = slotOn ? '#14101B' : '#FBFAFC'; s2.style.borderColor = slotOn ? '#A58BFA' : '#322D3E';
+    const cb = $('confirmBtn'); cb.textContent = t > 18.4 ? 'Booked ✓' : 'Confirm'; cb.style.background = t > 18.4 ? '#CDBEFF' : (slotOn ? '#A58BFA' : '#2a2436'); cb.style.color = (t > 18.4 || slotOn) ? '#14101B' : '#6f6880';
+    const fg = $('finger'), fo = ease(seg(t, 16.1, 16.4)) * (1 - seg(t, 18.6, 18.85));
+    fg.style.display = fo > .01 && t > 16 ? 'block' : 'none'; fg.style.opacity = fo;
+    const pr2 = Math.max(tapAt(t, 16.9), tapAt(t, 17.65), tapAt(t, 18.35));
+    fg.style.transform = `translate(${(fx(t) - 32).toFixed(1)}px,${(fy(t) - 32).toFixed(1)}px) scale(${(1 - .28 * pr2).toFixed(3)})`;
 
-    /* ---- S5: panels ---- */
-    const panelIn = ease(seg(t, 17.75, 18.5)), formOut = 1 - ease(seg(t, T_LIST - .3, T_LIST + .1));
-    const cq = kf([[17.7, 1.0], [T_LIST, 1.04], [T_LIST + .3, 1.04], [22.3, 1.12]])(t);
-    const qo = 1 - seg(t, 21.9, 22.4);
+    /* ---- form, then Your list ---- */
+    const qoF = ease(seg(t, 12.2, 12.7)) * (1 - ease(seg(t, 15.6, 16.0)));
+    const qoL = ease(seg(t, 19.0, 19.4)) * (1 - seg(t, 22.0, 22.5));
+    const formPhase = t < 17;
+    const cq = formPhase ? kf([[12.2, 1], [15.9, 1.04]])(t) : kf([[19, 1.0], [22.5, 1.12]])(t);
+    const pin = formPhase ? ease(seg(t, 12.2, 12.7)) : ease(seg(t, 19.0, 19.4)), pout = formPhase ? seg(t, 15.6, 16.0) : seg(t, 22.0, 22.5);
     const camQ = $('camQ');
-    put(camQ, qo, `translate(0,${(1 - panelIn) * 40}px) scale(${cq})`, (1 - panelIn) * 10 + seg(t, 21.9, 22.4) * 12);
-    camQ.style.transformOrigin = t > T_LIST ? '540px 790px' : '540px 990px';
-    const fp = $('panel'); fp.style.opacity = t < 17.7 ? 0 : (formOut > .003 ? formOut * panelIn : 0); fp.style.display = fp.style.opacity > 0 ? 'block' : 'none';
-    ['f1', 'f2', 'f3'].forEach((k, i) => { const [s, a, cps] = FORM[k]; $(k + 't').textContent = typed(s, t, a, cps); const act = t >= a - .25 && t < (i < 2 ? FORM['f' + (i + 2)][1] - .25 : T_SEND); $('c' + (i + 1)).style.opacity = act ? (Math.floor(t * 2.4) % 2 === 0 || t < a + s.length / cps ? 1 : 0) : 0; $(k).querySelector('.bx').style.borderColor = act ? '#7a52ff' : '#322D3E'; });
+    put(camQ, Math.max(qoF, qoL), `translate(0,${(1 - pin) * 40}px) scale(${cq})`, (1 - pin) * 10 + pout * 12);
+    camQ.style.transformOrigin = formPhase ? '540px 990px' : '540px 790px';
+    $('panel').style.display = formPhase ? 'block' : 'none'; $('list').style.display = formPhase ? 'none' : 'block';
+    ['f1', 'f2', 'f3'].forEach((k, i) => { const [s, a, cps] = FORM[k]; $(k + 't').textContent = typed(s, t, a, cps); const act = t >= a - .2 && t < (i < 2 ? FORM['f' + (i + 2)][1] - .2 : T_SEND); $('c' + (i + 1)).style.opacity = act ? (Math.floor(t * 2.4) % 2 === 0 || t < a + s.length / cps ? 1 : 0) : 0; $(k).querySelector('.bx').style.borderColor = act ? '#7a52ff' : '#322D3E'; });
     $('sendBtn').style.transform = `scale(${1 - .03 * Math.sin(Math.PI * seg(t, T_SEND - .05, T_SEND + .2))})`;
     const th = ease(seg(t, T_THANKS, T_THANKS + .2)); $('thanks').style.opacity = th; $('thanks').style.display = th > .003 ? 'flex' : 'none';
-    const ls = $('list'), lin = ease(seg(t, T_LIST - .2, T_LIST + .3)); ls.style.opacity = lin; ls.style.display = lin > .003 ? 'block' : 'none';
-    const rowIn = spring(t - (T_LIST + .15), 8, 1); const rw = $('row'); rw.style.opacity = clamp(rowIn * 1.5); rw.style.transform = `translateX(${((1 - rowIn) * 260).toFixed(1)}px)`;
-    rw.style.boxShadow = `0 0 ${(60 * seg(t, 21.4, 22)).toFixed(0)}px rgba(110,70,255,${(.5 * seg(t, 21.4, 22)).toFixed(2)})`;
+    const r1 = spring(t - (T_LIST + .4), 8, 1), r2 = spring(t - (T_LIST + 1.2), 8, 1);
+    const rw = $('row'); rw.style.opacity = clamp(r1 * 1.5); rw.style.transform = `translateX(${((1 - r1) * 260).toFixed(1)}px)`;
+    const rw2 = $('row2'); rw2.style.opacity = clamp(r2 * 1.5); rw2.style.transform = `translateX(${((1 - r2) * 260).toFixed(1)}px)`;
+    const gl = seg(t, 21.5, 22.2); rw.style.boxShadow = `0 0 ${(60 * gl).toFixed(0)}px rgba(110,70,255,${(.5 * gl).toFixed(2)})`;
 
-    /* ---- S6/S7: constellation ---- */
+    /* ---- constellation / payoff ---- */
     net.clearRect(0, 0, W, H);
-    if (t >= 21.7 && t <= 30) {
-      const cx = 540, cy = 1050, sc = kf([[21.9, 1.6], [25.3, 1.0]])(t);
-      const conv = ease(seg(t, 26.0, 27.05)), tx = 540, ty = 640;
-      const pos = n => { let x = n.x + 8 * Math.sin(t * .6 + n.r), y = n.y + 8 * Math.cos(t * .5 + n.r * 2); x = cx + x * sc; y = cy + y * sc; return [lerp(x, tx, conv), lerp(y, ty, conv)]; };
-      const age = n => seg(t, n.t, n.t + .9);
+    const netOn = T >= 23.2 && T <= 30;
+    if (netOn) {
+      const cx = 540, cy = 1050, sc = kf([[23.3, 1.5], [25.4, 1.0]])(T);
+      const conv = ease(seg(T, 26.0, 27.05)), tx = 540, ty = 640;
+      const pos = n => { let x = n.x + 8 * Math.sin(T * .6 + n.r), y = n.y + 8 * Math.cos(T * .5 + n.r * 2); x = cx + x * sc; y = cy + y * sc; return [lerp(x, tx, conv), lerp(y, ty, conv)]; };
+      const age = n => seg(T, n.t, n.t + .9);
       const lineA = 1 - conv;
       net.lineCap = 'round';
-      NET_NODES.forEach((n, i) => { if (i === 0) return; const par = NET_NODES[n.p], k = ease(seg(t, n.t - .15, n.t + .75)); if (k <= 0) return; const [x1, y1] = pos(par), [x2, y2] = pos(n); net.strokeStyle = `rgba(170,145,255,${(.5 * lineA).toFixed(3)})`; net.lineWidth = 2.2; net.beginPath(); net.moveTo(x1, y1); net.lineTo(lerp(x1, x2, k), lerp(y1, y2, k)); net.stroke(); });
-      for (let i = 1; i <= 6; i++) { const a = NET_NODES[i], b = NET_NODES[i === 6 ? 1 : i + 1], k = ease(seg(t, Math.max(a.t, b.t) + .1, Math.max(a.t, b.t) + .9)); if (k <= 0) continue; const [x1, y1] = pos(a), [x2, y2] = pos(b); net.strokeStyle = `rgba(150,120,255,${(.22 * lineA).toFixed(3)})`; net.lineWidth = 1.6; net.beginPath(); net.moveTo(x1, y1); net.lineTo(lerp(x1, x2, k), lerp(y1, y2, k)); net.stroke(); }
+      NET_NODES.forEach((n, i) => { if (i === 0) return; const par = NET_NODES[n.p], k = ease(seg(T, n.t - .15, n.t + .75)); if (k <= 0) return; const [x1, y1] = pos(par), [x2, y2] = pos(n); net.strokeStyle = `rgba(170,145,255,${(.5 * lineA).toFixed(3)})`; net.lineWidth = 2.2; net.beginPath(); net.moveTo(x1, y1); net.lineTo(lerp(x1, x2, k), lerp(y1, y2, k)); net.stroke(); });
+      for (let i = 1; i <= 6; i++) { const a = NET_NODES[i], b = NET_NODES[i === 6 ? 1 : i + 1], k = ease(seg(T, Math.max(a.t, b.t) + .1, Math.max(a.t, b.t) + .9)); if (k <= 0) continue; const [x1, y1] = pos(a), [x2, y2] = pos(b); net.strokeStyle = `rgba(150,120,255,${(.22 * lineA).toFixed(3)})`; net.lineWidth = 1.6; net.beginPath(); net.moveTo(x1, y1); net.lineTo(lerp(x1, x2, k), lerp(y1, y2, k)); net.stroke(); }
       NET_NODES.forEach((n, i) => {
-        const a = age(n); if (a <= 0) return; const pop = spring(t - n.t, 10, .7); const [x, y] = pos(n); const vis = 1 - conv * .0; const rr = n.r * pop * (1 - conv * .6);
-        const gl = (i === 0 ? 150 : n.r * 11) * (1 + (i === 0 ? .08 * Math.sin(t * 2.2) : 0)) * (1 - conv * .5) * (.4 + .6 * pop);
-        net.globalAlpha = clamp(a * 1.4) * (1 - conv * .85); net.drawImage(glow, x - gl, y - gl, gl * 2, gl * 2);
+        const a = age(n); if (a <= 0) return; const pop = spring(T - n.t, 10, .7); const [x, y] = pos(n); const rr = n.r * pop * (1 - conv * .6);
+        const g = (i === 0 ? 150 : n.r * 11) * (1 + (i === 0 ? .08 * Math.sin(T * 2.2) : 0)) * (1 - conv * .5) * (.4 + .6 * pop);
+        net.globalAlpha = clamp(a * 1.4) * (1 - conv * .85); net.drawImage(glow, x - g, y - g, g * 2, g * 2);
         if (n.face >= 0) { const R = 30 * pop * (1 - conv * .6); net.save(); net.beginPath(); net.arc(x, y, R, 0, 6.283); net.clip(); net.drawImage(faceImgs[n.face], x - R, y - R, R * 2, R * 2); net.restore(); net.strokeStyle = '#A58BFA'; net.lineWidth = 3; net.beginPath(); net.arc(x, y, R + 2, 0, 6.283); net.stroke(); }
         else { net.fillStyle = i === 0 ? '#FFFFFF' : '#EDE6FF'; net.beginPath(); net.arc(x, y, Math.max(0, rr), 0, 6.283); net.fill(); }
         net.globalAlpha = 1;
       });
       net.globalAlpha = 1;
     }
-    $('net').style.display = (t >= 21.7 && t <= 30) ? 'block' : 'none';
+    $('net').style.display = netOn ? 'block' : 'none';
 
-    /* ---- S7: end card ---- */
-    const wmO = ease(seg(t, 27.7, 28.5)), ctaO = ease(seg(t, 28.4, 29.2)), urlO = ease(seg(t, 28.9, 29.6));
+    const wmO = ease(seg(T, 27.7, 28.5)), ctaO = ease(seg(T, 28.4, 29.2)), urlO = ease(seg(T, 28.9, 29.6));
     put($('wm'), wmO, `translate(0,${(1 - wmO) * 18}px)`, (1 - wmO) * 6);
     put($('cta'), ctaO, `translate(0,${(1 - ctaO) * 22}px) scale(${1 + (1 - ctaO) * .03})`, (1 - ctaO) * 6);
     put($('url'), urlO, `translate(0,${(1 - urlO) * 14}px)`, (1 - urlO) * 5);
 
-    texts.forEach(tx => showText(tx, t));
-    const gi = Math.floor(t * 9) % grains.length; grains.forEach((g, i) => g.style.display = i === gi ? 'block' : 'none');
+    texts.forEach(tx => showText(tx, T));
+    const gi = Math.floor(T * 9) % grains.length; grains.forEach((g, i) => g.style.display = i === gi ? 'block' : 'none');
   }
   window.seek = seek;
 

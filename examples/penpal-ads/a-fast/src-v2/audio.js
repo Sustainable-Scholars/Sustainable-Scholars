@@ -2,7 +2,7 @@
 window.buildAudio = async function (ctx) {
   const B = 60 / 140, bt = n => n * B, sr = ctx.sampleRate;
   const rnd = (s => () => (s = (s + 0x6D2B79F5) | 0, s = Math.imul(s ^ (s >>> 15), 1 | s), s ^= s + Math.imul(s ^ (s >>> 7), 61 | s), ((s ^ (s >>> 14)) >>> 0) / 4294967296))(4242);
-  const master = ctx.createGain(); master.gain.value = .9;
+  const master = ctx.createGain(); master.gain.value = .5;
   const comp = ctx.createDynamicsCompressor(); comp.threshold.value = -16; comp.ratio.value = 3; comp.attack.value = .01; comp.release.value = .2;
   master.connect(comp); comp.connect(ctx.destination);
   const nb = ctx.createBuffer(1, sr * 3, sr), nd = nb.getChannelData(0); for (let i = 0; i < nd.length; i++) nd[i] = rnd() * 2 - 1;
@@ -61,11 +61,11 @@ window.buildAudio = async function (ctx) {
   const E = bt(67);
   M.kick(E, .8); M.pad(E, [48, 55, 59, 64, 67], 30 - E, .05, 1400, 1400); M.sub(E, hz(36), 3, .4); M.stab(E, [60, 64, 67, 71], 2.2, .04, 2600);
   // ================= SFX (about -8 dB from v1, one per scene change) =================
-  S.thump(bt(4), .3);                                              // promise
-  for (let i = 0; i < 9; i++) S.tick(bt(2.3) + i * .09, hz(84 - i * 2.4), .03, .05, 'square', 0); // counter ticks
-  S.tick(bt(3.5), 880, .06, .2, 'square', .2);
-  for (let i = 0; i < 12; i++) S.flutter(bt(6) + i * .08 + rnd() * .03);
-  S.thump(bt(8), .12);
+  S.thump(bt(4.67), .3);                                              // promise
+  for (let i = 0; i < 9; i++) S.tick(bt(3.2) + i * .06, hz(84 - i * 2.4), .03, .05, 'square', 0); // counter ticks
+  S.tick(bt(4.3), 880, .06, .2, 'square', .2);
+  for (let i = 0; i < 12; i++) S.flutter(bt(6.5) + i * .08 + rnd() * .03);
+  S.thump(bt(8.2), .12);
   S.swish(bt(9.3), .6, 400, 2500, .04);
   S.thump(bt(12), .4); S.swish(bt(12) + .05, .5, 2000, 6000, .025);   // card landing: soft thump + light sweep
   S.tick(bt(14), hz(81), .04);

@@ -409,6 +409,7 @@ const counter=mk('',hud,'<div class="l"><b></b>CONNECTIONS</div><div class="n">0
 const CAPS=[['<span class="serif">Tap.</span>',b(7)-.4,T.fly2[0]+.2],['<span class="serif">Scan.</span>',9.0,13.3],['Or share a <span class="serif">link.</span>',13.5,17.2],['They land in<br><span class="serif">your list.</span>',17.5,21.3],['One night.<br><span class="serif">Nothing lost.</span>',21.5,25.55]];
 CAPS[0][1]=3.8;
 const capEls=CAPS.map(c=>mk('cap',hud,c[0]));
+const lpill=mk('a',hud,'No <span style="color:#5100FF">app</span>',{left:'80px',top:'600px',padding:'12px 30px 14px',borderRadius:'9999px',background:'#FBFAFC',color:'#14101B',fontSize:'40px',fontWeight:650,letterSpacing:'-.03em'});
 const cta=mk('',hud,'');cta.id='cta';
 const ctaH=mk('h1',cta,'Turn every <span class="serif">hello</span><br>into a connection.',{top:'450px',fontSize:'100px'});ctaH.style.fontSize='100px';ctaH.querySelector('.serif').style.fontSize='118px';
 const pill=mk('',cta,'Create your free card');pill.id='pill';
@@ -427,6 +428,7 @@ function drawHUD(t){
  // captions
  CAPS.forEach((c,i)=>{const e=capEls[i],a=seg(t,c[1],c[1]+.3),o=1-seg(t,c[2],c[2]+.22),sp=spring(t-c[1],14,.8);
   e.style.opacity=a*o;e.style.transform=`translateY(${40*(1-sp)}px)`;e.style.display=(t<c[1]||o<=0)?'none':'block';});
+ const lp=seg(t,T.saved1+.3,T.saved1+.55)*(1-seg(t,T.fly2[0]-.3,T.fly2[0]));lpill.style.opacity=lp;lpill.style.transform=`translateY(${20*(1-spring(t-T.saved1-.3,14,.8))}px)`;lpill.style.display=lp<=0?'none':'block';
  // cta
  const cu2=t-(T.cta+.0);cta.style.display=cu2<-.1?'none':'block';
  ctaH.style.opacity=clamp(cu2/.3);ctaH.style.transform=`translateY(${40*(1-spring(cu2,13,.8))}px)`;
@@ -475,16 +477,17 @@ window.buildAudio=async function(ctx){
  const ROOT=[55,43.65,65.41,49],CH=[[57,60,64],[53,57,60],[60,64,67],[55,59,62]];
  const cI=bar=>bar>=12?(bar==12?1:2):bar%4;
  for(let n=0;n<56;n++){const t=b(n),bar=Math.floor(n/4),st=n%4,ci=cI(bar);
-  const kon=bar==0?(st==0||st==2):(bar<=8||bar==10||bar==11||(bar==9&&n<39)||n==48);if(kon)kick(t,n==40||n==48?1.2:1);
-  if(bar>=1&&bar<=11){hat(t,.45);hat(t+BEAT/2,.55,true);if(bar>=3&&bar!=9){hat(t+BEAT/4,.25);hat(t+BEAT*.75,.25);}}
-  if(bar>=3&&bar<=8&&(st==1||st==3)||(bar>=10&&bar<=11&&(st==1||st==3)))clap(t,1);
-  if(bar==9){const sub=n<38?2:(n<39?4:8);for(let k=0;k<sub;k++)clap(t+k*BEAT/sub,.4+.7*(n-36+k/sub)/4);}
+  const kon=bar==0?(st==0||st==2):(bar<=8||bar==10||bar==11||(bar==9&&n<39)||n==48);if(kon)kick(t,n==48?1.1:(bar<=9?.55:1));
+  if(bar>=1&&bar<=9){hat(t+BEAT/2,.25);}
+  if(bar>=10&&bar<=11){hat(t,.4);hat(t+BEAT/2,.55,true);hat(t+BEAT/4,.2);hat(t+BEAT*.75,.2);}
+  if(bar>=10&&bar<=11&&(st==1||st==3))clap(t,.7);
+  
   if(bar>=2&&bar<=11){const pat=[1,0,1,1,0,1,2,0];for(let k=0;k<8;k++){if(pat[k])bass(t+(k%2)*BEAT/2+(k>>1==st?0:0)*0,ROOT[ci]*(pat[k]==2?2:1),BEAT*.45,bar>=10?1.15:1);if(k>=1)break;}}
-  if(bar>=4&&bar<=11){const ch=CH[ci],v=(bar>=10?.16:.07+.06*(bar-4)/6);for(let k=0;k<4;k++)mar(t+k*BEAT/4,ch[[0,1,2,1][k]]+12*(k==3&&bar>=10?1:0)+12,v,.12);}
+  if(bar>=4&&bar<=11){const ch=CH[ci],v=(bar>=10?.12:.04);for(let k=0;k<4;k++)mar(t+k*BEAT/4,ch[[0,1,2,1][k]]+12*(k==3&&bar>=10?1:0)+12,v,.12);}
   if(bar>=2&&bar<=3&&(st==1||st==3))mar(t+BEAT/2,CH[ci][st==1?2:1]+12,.35);
  }
  // bass 8ths proper
- for(let bar=2;bar<=11;bar++){const ci=cI(bar);for(let k=0;k<8;k++){const t=b(bar*4)+k*BEAT/2;if([1,0,1,1,0,1,1,0][k])bass(t,ROOT[ci]*(k==6?2:1),BEAT*.42,bar>=10?1.15:1);}}
+ for(let bar=2;bar<=11;bar++){const ci=cI(bar);for(let k=0;k<8;k++){const t=b(bar*4)+k*BEAT/2;if([1,0,1,1,0,1,1,0][k])bass(t,ROOT[ci]*(k==6?2:1),BEAT*.42,bar>=10?1.15:.7);}}
  for(let bar=2;bar<=11;bar++)pad(b(bar*4),BEAT*4,CH[cI(bar)].map(m=>m),bar>=10?1.6:1);
  pad(b(48),BEAT*4,[53,57,60,65],1.5);pad(b(52),BEAT*4,[60,64,67,72],1.6);
  // hook
