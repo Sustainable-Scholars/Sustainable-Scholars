@@ -1,20 +1,73 @@
 ---
 name: faceless-ad-creator
-description: Faceless ad creator. The upgrade path from a code-rendered motion-graphics video (explainer-*, HyperFrames, Remotion) to a public-ready ad or Reel, with the third-party tools for each layer (3D, footage, voice, music, sound, colour, captions, finishing, delivery specs, QA, rights). Use when a video must be client- or ad-ready, when someone asks "what else could make this higher quality", or before delivering a video to the public.
+description: Faceless Ad Creator. Plans and finishes faceless product ads and Reels (motion graphics, on-screen text, music, no presenter) with the fewest rounds of feedback - a one-message intake questionnaire, then the upgrade path from a code-rendered mock-up (explainer-*, HyperFrames, Remotion) to a public-ready ad, with the third-party tools for each layer (3D, footage, voice, music, sound, colour, captions, finishing, delivery specs, QA, rights). Use when someone asks for a faceless ad, promo or product Reel, when a video must be client- or ad-ready, when someone asks "what else could make this higher quality", or before delivering a video to the public.
 ---
 
-# Faceless ad creator: from mock-up to public-ready
+# Faceless Ad Creator
+
+Faceless ads (no presenter on camera: motion graphics, on-screen text, product visuals, music) from brief to public release. Step 0 gets everything needed in one message, so the first render is close to right. The rest is the finishing path.
 
 The explainer skills (`explainer-default`, `explainer-engaging`, `explainer-high-energy`) make strong mock-ups from code with synthesised sound. A public ad needs more in four places: **real 3D and footage, a real voice, licensed music and sound, and a finishing and delivery pass**. This skill lists what to add, layer by layer, and the order to do it in.
 
 Rule: change one layer at a time, re-render, and compare against the previous version. Never claim a tool was used unless it was.
 
 ## When to use
+- Someone asks for a faceless ad, promo, product Reel or explainer: start with Step 0.
 - A mock-up is approved and now has to be delivered, posted, or run as a paid ad.
 - The user asks how to make a video look or sound more professional.
 - Before any public delivery: run the **Delivery checklist** at the end, whatever tools were used.
 
-## The stack, layer by layer
+## Step 0: The intake (one message, before any work)
+
+Send all of these in **one** message, grouped as below, with your suggested default in brackets so the user can answer "defaults are fine" to anything. Read the product's website and social profiles **before** asking, and pre-fill what you found, so the user only confirms or corrects. Start building as soon as the answers come back; ask nothing else unless an answer is contradictory.
+
+Each question is here because, on the PenPal ads (`examples/penpal-ads/`), leaving it open cost a revision round.
+
+**A. The product and the goal**
+1. What is the product, and its website and social links? (Say what you already read there.)
+2. What is the **one thing** a viewer must remember? [the product's own tagline]
+3. Who is it for (age, job, situation)? What do they care about? [from the site]
+4. What should the viewer do at the end: the exact CTA and URL or offer? [the site's main button, e.g. "Create your free card · site.com"]
+5. Which 3-5 features must appear, and is anything off-limits?
+6. Which numbers or claims may be used, and where are they sourced? [none: no invented stats]
+
+**B. Where it runs and its shape**
+7. Platforms: Reels/Stories, TikTok, YouTube Shorts, YouTube pre-roll, LinkedIn, website? [Reels + Shorts]
+8. Format: 9:16, 4:5, 16:9, or several? [9:16 at 1080x1920]
+9. Length: 6, 15, 30 or 60 s? Also a short cut-down? [30 s plus a 15 s cut]
+10. Organic post or paid ad? (Paid ads need licensed music and stricter claims.)
+
+**C. Hook and story**
+11. Hook style: bold claim ("Paper cards are dead."), pain point plus promise, POV, or question? [bold claim, with the promise on screen by 2.5 s]
+12. Angle: problem/solution, a short story with an emotional turn, a product walkthrough, or one big visual idea (e.g. a network growing)? [show 2-3 angles as separate videos]
+13. Pacing: fast (a change every 1-2 s), medium, or slow and cinematic? [one of each if making three]
+14. Any line or scene they already want word for word?
+
+**D. Look**
+15. Brand assets: logo, product images, colours, fonts? May we use the ones on their website? [yes for a mock-up; ask again before public use]
+16. Visual style references: links to 2-3 ads or Reels they love, or "use the saved styles" (`research/reel-styles.md`)?
+17. Texture: clean and flat, or film grain / HUD / camera-viewfinder overlays? [clean: overlays read as noise to many viewers]
+18. How the product should appear: 3D product, phone UI, real footage of it in use, AI footage? (AI footage and real 3D cost time or credits.)
+
+**E. Sound**
+19. Music mood: minimal pulse, chill night house, lo-fi keys, upbeat pop-indie, cinematic? [minimal pulse / chill house, not hype]
+20. Voiceover: none (text carries it, works muted), AI voice, or a human? Whose voice may be used?
+21. Sound effects: none, subtle, or punchy? [subtle: well under the music, one per scene change]
+22. Music source: generated in code (free, mock-up quality), AI music, or a licensed library track for public use?
+
+**F. Process**
+23. How many versions or variants, and what does "done" mean (MP4 only, plus editable source, plus captions and hashtags)?
+24. Budget for paid credits (AI video, voice, music) and the deadline? [no paid credits unless approved]
+25. Who approves, and how will feedback come (timestamps help)?
+
+**Always apply without asking** (lessons from the PenPal rounds):
+- Readability: every line stays fully visible and still for at least 0.5 s + 0.25 s per word; one idea on screen at a time.
+- The hook text is on screen from frame 0; the promise of value is readable by 2.5 s.
+- No screen shake, flashes or stacked impacts; SFX 15-20 dB under the music.
+- End on one clear next step, held still for at least 3 s.
+- Keep every version (`-v1`, `-v2`...) and send each render as soon as it is checked.
+
+## When the mock-up is approved: the stack, layer by layer
 
 Marks: **[here]** = connected in this account or installed in the cloud container; **[vault]** = a skill in this vault; **[desktop]** = needs the user's own computer or a paid account.
 
