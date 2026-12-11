@@ -1,9 +1,9 @@
 ---
-name: pro-video-stack
-description: The upgrade path from a code-rendered motion-graphics video (explainer-*, HyperFrames, Remotion) to a public-ready ad or Reel, with the third-party tools for each layer (3D, footage, voice, music, sound, colour, captions, finishing, delivery specs, QA, rights). Use when a video must be client- or ad-ready, when someone asks "what else could make this higher quality", or before delivering a video to the public.
+name: faceless-ad-creator
+description: Faceless ad creator. The upgrade path from a code-rendered motion-graphics video (explainer-*, HyperFrames, Remotion) to a public-ready ad or Reel, with the third-party tools for each layer (3D, footage, voice, music, sound, colour, captions, finishing, delivery specs, QA, rights). Use when a video must be client- or ad-ready, when someone asks "what else could make this higher quality", or before delivering a video to the public.
 ---
 
-# Pro video stack: from mock-up to public-ready
+# Faceless ad creator: from mock-up to public-ready
 
 The explainer skills (`explainer-default`, `explainer-engaging`, `explainer-high-energy`) make strong mock-ups from code with synthesised sound. A public ad needs more in four places: **real 3D and footage, a real voice, licensed music and sound, and a finishing and delivery pass**. This skill lists what to add, layer by layer, and the order to do it in.
 

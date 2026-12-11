@@ -97,4 +97,4 @@ node shared/render.mjs b-slow/penpal-slow-v3.html out.mp4 30 3 2               #
 
 ## Making it public-ready
 
-These videos are mock-ups: code-made visuals and synthesised music. The vault skill [`pro-video-stack`](../../.claude/skills/pro-video-stack/SKILL.md) lists the third-party tools that would take them to a public, ad-ready finish (Blender/Three.js 3D, real or AI footage, ElevenLabs voice, licensed music from Epidemic Sound/Artlist, real SFX, -14 LUFS mastering, DaVinci Resolve, Frame.io review, Meta/YouTube ad testing) and the delivery checklist to run before posting.
+These videos are mock-ups: code-made visuals and synthesised music. The vault skill [`faceless-ad-creator`](../../.claude/skills/faceless-ad-creator/SKILL.md) lists the third-party tools that would take them to a public, ad-ready finish (Blender/Three.js 3D, real or AI footage, ElevenLabs voice, licensed music from Epidemic Sound/Artlist, real SFX, -14 LUFS mastering, DaVinci Resolve, Frame.io review, Meta/YouTube ad testing) and the delivery checklist to run before posting.
