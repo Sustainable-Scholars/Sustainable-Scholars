@@ -76,4 +76,4 @@ Not skills. Full project folders that are used by opening Claude Code inside the
 - Notes: `research/reel-styles.md` - reference reel styles the user likes.
 - Example: `examples/dishwasher-reel/` - effects-reel style edit with figurative dish animations and site mockups.
 
-- Bootstrap: `EDITING-SKILLS-BOOTSTRAP.md` - one file that installs all editing skills (pinned upstream sources plus our own embedded files) into another Claude Code chat. Tested on a clean folder 2026-12-16.
+- Master: `MASTER-CONTENT-VIDEO-SKILLS.md` - one file with the content and video skills index plus an installer that fetches 54 upstream skills at pinned commits and writes our own embedded skills into another Claude Code chat. Replaces EDITING-SKILLS-BOOTSTRAP.md. Tested on a clean folder 2026-12-16 (61 skills, no name mismatches).
