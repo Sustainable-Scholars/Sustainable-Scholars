@@ -1,0 +1,22 @@
+{
+  "id": "F4",
+  "name": "Raw selfie winter break plan",
+  "duration_s": 26.0,
+  "canvas": "9:16 1080x1920 30fps",
+  "tokens": "../references/style-tokens.json",
+  "source": "Control for the batch: same script with the production layer removed, to see whether the cards or the words are doing the work.",
+  "tracks": {
+    "video": "single take, cut every 4-5s between crop 100% and 112% (jump cuts at sentence ends only)",
+    "captions": "word-synced, one yellow keyword per chunk, lower third",
+    "music": "none or -24 dB under voice"
+  },
+  "events": [
+    { "t": 0.0, "out": 3.0, "type": "title", "text": "Seniors: do this before January", "style": "white fill black stroke, top third" },
+    { "t": 4.0, "type": "cut", "crop": 1.12 },
+    { "t": 9.0, "type": "cut", "crop": 1.0 },
+    { "t": 14.0, "type": "cut", "crop": 1.12 },
+    { "t": 19.0, "type": "cut", "crop": 1.0 },
+    { "t": 23.5, "dur": 2.5, "type": "notification_banner", "body": "Day {N} of 52 complete | Follow for Day {N+1}", "sfx": "notification" }
+  ],
+  "checks": ["no cards, tickers or screen recordings", "cut at least every 5s", "end banner only"]
+}

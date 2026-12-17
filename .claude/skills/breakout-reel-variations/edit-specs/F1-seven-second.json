@@ -1,0 +1,23 @@
+{
+  "id": "F1",
+  "name": "Seven-second text-led winter break plan",
+  "duration_s": 7.0,
+  "canvas": "9:16 1080x1920 30fps",
+  "tokens": "../references/style-tokens.json",
+  "source": "Structure copied from the 13x reel Dgp4ds7RjB8 (title top third, red oval, pop-in proof, upbeat instrumental, no spoken CTA).",
+  "tracks": {
+    "video": "one continuous medium close-up of the speaker, no cuts, light handheld feel, crop 100%",
+    "voice": "script F1 VO, normalised -16 LUFS",
+    "music": "low-volume upbeat instrumental, -18 dB under voice"
+  },
+  "events": [
+    { "t": 0.0, "type": "sfx", "name": "sub_bass_hit" },
+    { "t": 0.0, "out": 7.0, "type": "title", "lines": ["Seniors: Your Winter Break Plan", "3 Steps. One Afternoon."], "position": "top third", "style": "white fill, black stroke 6px, bold sans", "caption_style": "none (title replaces captions)" },
+    { "t": 0.6, "out": 7.0, "type": "red_oval", "around": "3 Steps", "draw_ms": 300 },
+    { "t": 1.4, "out": 7.0, "type": "pop_card", "text": "1  Sort by deadline", "slot": "bottom-left", "sfx": "pop" },
+    { "t": 2.6, "out": 7.0, "type": "pop_card", "text": "2  Pick five (not 50)", "slot": "bottom-center", "sfx": "pop", "strike": { "text": "50", "at": 3.1 } },
+    { "t": 3.8, "out": 7.0, "type": "pop_card", "text": "3  One story, every prompt", "slot": "bottom-right", "sfx": "pop" },
+    { "t": 5.2, "out": 7.0, "type": "end_card", "text": "sustainable-scholars.org", "pill": "Day {N}" }
+  ],
+  "checks": ["hook title on screen at 0.0", "visual event gap <= 6s", "three cards at 1.1-1.2s intervals", "no spoken CTA beyond the script", "all text from SCRIPTS.md F1"]
+}

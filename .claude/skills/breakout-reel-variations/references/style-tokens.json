@@ -1,0 +1,57 @@
+{
+  "_note": "Colours and sizes are approximations read from vidIQ's machine description of the Day 5 reel. Before the first render, confirm them against real frames of Day 5 (use edit-style-learner / reanimate compare) and update this file.",
+  "canvas": { "width": 1080, "height": 1920, "fps": 30, "safe_margin_px": 64, "carousel": { "width": 1080, "height": 1350 } },
+  "captions": {
+    "font": "Montserrat ExtraBold (or closest bold sans)",
+    "size_px": 72,
+    "fill": "#FFFFFF",
+    "stroke": "#000000",
+    "stroke_px": 6,
+    "highlight": "#FFCC00",
+    "highlight_rule": "one keyword per caption chunk: numbers, 'zero', 'five', 'not 50', 'saves hours'",
+    "position": "lower third, centre, y=68% of height (F2: centred on the panel seam, y=50%)",
+    "chunking": "2-3 words per pop, synced to speech",
+    "max_lines": 2
+  },
+  "card": {
+    "anchor": "top centre, y=8% of height, width 86%",
+    "background": "#FFFFFF",
+    "radius_px": 28,
+    "shadow": "0 8px 24px rgba(0,0,0,0.25)",
+    "subheader": { "size_px": 34, "color": "#8A8F98" },
+    "title": { "size_px": 64, "weight": 800, "positive_color": "#0055FF", "negative_color": "#E5252A" },
+    "item": { "size_px": 44, "check_color": "#0055FF", "strike_color": "#E5252A" },
+    "ticker_color": "#14A44D",
+    "enter": "scale 0.92 to 1.0 plus fade, 180 ms, ease-out",
+    "item_enter": "pop 120 ms, staggered 450 ms apart"
+  },
+  "notification_banner": {
+    "style": "iOS-style rounded banner dropping from the top, y=4%",
+    "drop_ms": 260,
+    "hold_ms": 1800,
+    "uses": ["open-loop repeat at about 62% of runtime", "end banner: 'Day {N} of 52 complete | Follow for Day {N+1}'"]
+  },
+  "sfx": {
+    "hook": "sub-bass hit at 0.0s",
+    "card_in": "soft whoosh",
+    "item_reveal": "UI pop/tick on every bullet",
+    "strike": "marker scratch",
+    "ticker": "ascending count-up, chime on the last number",
+    "banner": "iOS-style notification tone",
+    "music": "low-volume upbeat instrumental (hip-hop/lo-fi), at least 18 dB under the voice",
+    "levels": "voice -16 LUFS integrated; SFX peak 6 dB under voice peaks"
+  },
+  "split_screen": { "top_height_pct": 50, "bottom_height_pct": 50, "seam_px": 6, "seam_color": "#FFFFFF", "title_banner": "white rounded box, black bold text, top centre, 0.0-3.0s" },
+  "punch_in": { "scale": [1.10, 1.15], "duration_ms": 350, "when": "hook line, each step number, CTA" },
+  "rules": {
+    "hook_text_on_screen_by_s": 0.0,
+    "first_visual_event_by_s": 1.0,
+    "max_gap_between_visual_events_s": 6.0,
+    "max_talent_off_screen_cutaway_s": 4.0,
+    "open_loop_stated_by_pct_runtime": 30,
+    "open_loop_repeated_at_pct_runtime": [55, 70],
+    "every_number_on_screen_must_have_source": true,
+    "tickers_must_be_labelled_with_what_they_sum": true,
+    "end_banner_required": true
+  }
+}
