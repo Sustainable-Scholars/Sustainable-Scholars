@@ -16,3 +16,8 @@ Baseline for @sustainable__scholars, 2026-12-17: median about 1,580 plays over t
 
 ## Review notes
 (add after the 10th variant row)
+
+## Hook-swap tests (one recorded body, five hooks)
+Scripts with HOOKS: T3, E2, E3. Post each hook version separately (or as variants) with the identical body. Record plays at 24h and 72h per hook; do not fill rows until real numbers exist. 3 consistent wins for one hook style = CONFIRMED; review every 10 entries.
+| Script | Hook | Posted | Plays 24h | Plays 72h | Result vs 8,000 threshold |
+|---|---|---|---|---|---|

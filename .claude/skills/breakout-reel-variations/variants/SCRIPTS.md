@@ -101,15 +101,22 @@ Caption: Step 3 of the winter break plan, explained.\nOne story, every prompt.\n
 
 ---
 
-## T3 Three scholarships closing this week (verified 2026-12-18)
-Test variable: named list with deadlines (ties to the 13x "closing soon" reel). Five were requested; only three could be verified against official pages inside the Dec 23 window (see `data/verified-2026-12-18.md`). Re-check every line on posting day.
-Runtime: 12 s
-Reveals (s): 0.0, 0.6, 1.8, 4.2, 7.0, 9.6
+## T3 Five scholarships, soonest closing first (verified 2026-12-18)
+Test variable: named list with deadlines (ties to the 13x "closing soon" reel). Sorted by soonest deadline. Two D1 schools (Western Kentucky, Clemson) and two name brands (Clemson, WashU). Re-check each line on its official page on posting day. See `data/verified-2026-12-18.md` for the source of every fact.
+HOOKS (record each as its own 2-3 s take on camera; the body below is recorded once and joined after whichever hook is being tested):
+H1: Five scholarships you can still apply for, and the first one closes Monday.
+H2: Seniors, five scholarships, five deadlines, soonest first.
+H3: Clemson and WashU are on this list, and both are still open.
+H4: Full tuition is on the table, and every deadline is before January fifth.
+H5: You still have time for these five, but not for long.
+Runtime: 30 s (body only; add 2-3 s for the hook)
+Reveals (s): 0.0, 3.0, 8.0, 13.0, 18.0, 23.0, 27.0
 VO:
-Class of 2027, three scholarships closing this week. Yeshiva Honors, up to twenty thousand a year, December nineteenth. Rockford, up to full tuition, get admitted by December twenty-first. Equitable Excellence, five thousand a year, December twenty-second.
-On-screen: title "Class of 2027: 3 Scholarships Closing This Week" (top third), red oval around "This Week". Pop-in cards with name, award and date: 1.8 "Yeshiva Distinguished Honors: up to $20,000/yr, Dec 19"; 4.2 "Rockford Colman: up to full tuition, be admitted by Dec 21"; 7.0 "Equitable Excellence: $5,000/yr, Dec 22, 3 PM CT"; 9.6 end card "Check each official page" with sustainable-scholars.org.
-Notes: Yeshiva's page shows 12/19 without a year; Rockford's date is the admission deadline for the competition, not a scholarship form; Equitable needs public high school, 2.5 GPA and financial need. Post by Dec 18 or the Yeshiva line expires.
-Caption: Three scholarships closing this week. Check each official page for rules before you apply.\n\nDay {N} of 52.\n#ClassOf2027 #SustainableScholars #CollegeScholarships
+Here are five, soonest first. Rockford University, up to full tuition, get admitted by Monday, December twenty-first. Western Kentucky, tuition covered for Kentucky Pell students, be admitted by December thirty-first. Clemson, apply and file the FAFSA by January first. WashU Signature Scholars, full and partial tuition, applications accepted until January fourth. Ohio Northern Mathile, full tuition, apply by January fourth. Comment DEADLINE and I will send you the list.
+On-screen: counter cards 1 to 5 in deadline order: "1. Rockford: up to full tuition, admitted by Dec 21"; "2. Western Kentucky: 100% tuition (KY Pell students), admitted by Dec 31"; "3. Clemson: apply + FAFSA by Jan 1"; "4. WashU Signature Scholars: until Jan 4"; "5. Ohio Northern Mathile: full tuition, Jan 4". End card "Comment DEADLINE".
+Notes: Rockford needs a 3.5 GPA, campus living for Colman, domestic students; essay and video due Jan 8. Western Kentucky is only for Kentucky residents with Pell and KCAP grants and a 3.0 GPA, automatic with no separate application. Clemson reviews scholarships automatically from the application; amounts run from $500 per year up to full cost of attendance, so do not promise a number. WashU: priority date Dec 16 has passed; the page says programs accept applications until Jan 4, 2027. Mathile: ACT 30 or SAT 1360 and 3.5 GPA, two winners, essay, resume and finalist interview.
+Pinned comment: "We start with the soonest closing. Comment DEADLINE and I will send you the list of what closes before the 22nd." (Cameron to confirm this reading of the CTA.)
+Caption: Five scholarships, soonest closing first. Read each official page before you apply.\n\nComment DEADLINE for the list.\n\nDay {N} of 52.\n#ClassOf2027 #SustainableScholars #CollegeScholarships #Clemson #WashU
 
 ---
 
@@ -149,10 +156,16 @@ Caption: Equitable Excellence closes Tuesday, Dec 22 at 3 PM Central. Read the r
 
 ## E2 Five rules to qualify (F2 split-screen, talker bottom, cards top)
 Test variable: named audience plus countable promise.
-Runtime: 30 s
+HOOKS (own 2-3 s takes; body recorded once):
+H1: Equitable Excellence closes Tuesday. Check these five rules first.
+H2: Public school seniors, you may be able to apply for five thousand dollars a year.
+H3: Five rules decide whether you can apply to Equitable Excellence.
+H4: Private school and homeschool seniors cannot apply for this one.
+H5: Tuesday at three PM Central. That is your deadline.
+Runtime: 30 s (body only; add 2-3 s for the hook)
 Reveals (s): 0.0, 2.0, 6.0, 10.0, 15.0, 19.0, 23.0, 27.0
 VO:
-Equitable Excellence has five rules. One, you are a public high school senior. Private and homeschool do not count. Two, a 2.5 GPA or higher. Three, you plan to enroll full time at a two or four year college. Four, you can show financial need. Five, you are willing to give a publicity release. It closes Tuesday, December twenty-second, at three PM Central.
+Here are the five rules. One, you are a public high school senior. Private and homeschool do not count. Two, a 2.5 GPA or higher. Three, you plan to enroll full time at a two or four year college. Four, you can show financial need. Five, you are willing to give a publicity release. It closes Tuesday, December twenty-second, at three PM Central.
 On-screen: counter cards 1 to 5 popping at each rule; final card "Dec 22, 3 PM CT".
 Caption: Five rules, one deadline. Read them on the official page before Tuesday.\n\nDay {N} of 52.\n#EquitableExcellence #PublicSchool #SustainableScholars #ClassOf2027
 
@@ -160,10 +173,16 @@ Caption: Five rules, one deadline. Read them on the official page before Tuesday
 
 ## E3 What to upload (F4 raw selfie, 28 s)
 Test variable: friction as the hook.
-Runtime: 28 s
+HOOKS (own 2-3 s takes; body recorded once):
+H1: This is the part where seniors quit the Equitable application.
+H2: You need three uploads before Tuesday. Start with the tax return.
+H3: Ask a parent for this document today.
+H4: Three uploads stand between you and Equitable Excellence.
+H5: Do not wait until Tuesday to gather these.
+Runtime: 28 s (body only; add 2-3 s for the hook)
 Reveals (s): 0.0, 3.0, 8.0, 13.0, 18.0, 23.0
 VO:
-Most seniors will quit this application over the uploads. Here is what you need. Your transcript with credit hours, not just a grade report. The first two pages of your most recent tax return, with the Social Security number and bank info blacked out. And your personal statement. Ask a parent for the tax return today, not Tuesday.
+Here is what you need. Your transcript with credit hours, not just a grade report. The first two pages of your most recent tax return, with the Social Security number and bank info blacked out. And your personal statement. Ask a parent for the tax return today, not Tuesday.
 On-screen: three-item checklist card; strike-through animation as each item is named. No documents of any real person on screen; use a blank mock form.
 Caption: Uploads are where people quit. Gather these now.\n\nDay {N} of 52.\n#EquitableExcellence #ScholarshipTips #SustainableScholars #ClassOf2027
 
