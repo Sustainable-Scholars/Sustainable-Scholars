@@ -101,15 +101,15 @@ Caption: Step 3 of the winter break plan, explained.\nOne story, every prompt.\n
 
 ---
 
-## T3 Five named scholarships (the 7-second "closing soon" structure)
-Test variable: named list with deadlines (ties to the 13x reel).
-Runtime: 8 s
-Reveals (s): 0.0, 0.6, 1.8, 3.0, 4.2, 5.4, 6.6
+## T3 Three scholarships closing this week (verified 2026-12-18)
+Test variable: named list with deadlines (ties to the 13x "closing soon" reel). Five were requested; only three could be verified against official pages inside the Dec 23 window (see `data/verified-2026-12-18.md`). Re-check every line on posting day.
+Runtime: 12 s
+Reveals (s): 0.0, 0.6, 1.8, 4.2, 7.0, 9.6
 VO:
-Class of 2027, five scholarships closing soon. [VERIFY NAME 1], [VERIFY NAME 2], [VERIFY NAME 3], [VERIFY NAME 4], [VERIFY NAME 5]. First one closes [VERIFY DATE].
-On-screen: title "Class of 2027: 5 Scholarships Closing Soon" (top third), red oval around the first date [VERIFY DATE]; each scholarship pops in at 1.8 / 3.0 / 4.2 / 5.4 / 6.6 with name and award [VERIFY AWARD]. Optional proof collage only with Cameron's own owned photos.
-Verification gate: each row confirmed on the official page by a person, closing at least 3 days after posting, before filming. Source the rows with `scholarship-reel-engine`.
-Caption: Five scholarships, closing soon. Check each official page before you apply.\n\nDay {N} of 52.\n#ClassOf2027 #SustainableScholars #CollegeScholarships
+Class of 2027, three scholarships closing this week. Yeshiva Honors, up to twenty thousand a year, December nineteenth. Rockford, up to full tuition, get admitted by December twenty-first. Equitable Excellence, five thousand a year, December twenty-second.
+On-screen: title "Class of 2027: 3 Scholarships Closing This Week" (top third), red oval around "This Week". Pop-in cards with name, award and date: 1.8 "Yeshiva Distinguished Honors: up to $20,000/yr, Dec 19"; 4.2 "Rockford Colman: up to full tuition, be admitted by Dec 21"; 7.0 "Equitable Excellence: $5,000/yr, Dec 22, 3 PM CT"; 9.6 end card "Check each official page" with sustainable-scholars.org.
+Notes: Yeshiva's page shows 12/19 without a year; Rockford's date is the admission deadline for the competition, not a scholarship form; Equitable needs public high school, 2.5 GPA and financial need. Post by Dec 18 or the Yeshiva line expires.
+Caption: Three scholarships closing this week. Check each official page for rules before you apply.\n\nDay {N} of 52.\n#ClassOf2027 #SustainableScholars #CollegeScholarships
 
 ---
 
@@ -132,3 +132,61 @@ VO:
 Seniors, a January deadline is closer than it feels. Here is how to work backward in three steps. One, write down the deadline. Two, count back seven days. That is your real submit date. Three, count back seven more. That is the day you start. Do it for your first five scholarships at sustainable-scholars.org.
 Cards: Step 1 "Write the deadline [VERIFY real example deadline from the database]", Step 2 "Minus 7 days = submit date", Step 3 "Minus 7 more = start date". Calendar graphic with the three dates highlighted.
 Caption: Work backward from the deadline.\n\nStart at sustainable-scholars.org.\n\nDay {N} of 52.\n#HighSchoolSeniors #SustainableScholars #CollegeScholarships #WinterBreak
+
+# Equitable Excellence follow-up set (E1-E5)
+Source of every fact: official Scholarship America and Equitable Foundation pages, checked 2026-12-18 (see `data/verified-2026-12-18.md`). Deadline: Tuesday Dec 22, 2026, 3:00 PM CT. Post E1 and E2 first; re-check the page on posting day. Never promise a win; say "apply", not "get". Scholarship America says renewable up to three years or until a bachelor's degree; Equitable says up to four years and $20,000. Use "renewable" plus the Equitable figure attributed to Equitable.
+
+## E1 Deadline countdown (F1 style, text-led)
+Test variable: stakes tied to now.
+Runtime: 12 s
+Reveals (s): 0.0, 1.2, 3.5, 6.5, 9.5
+VO:
+Class of 2027, this closes Tuesday at three PM Central. Equitable Excellence, five thousand dollars a year, renewable. Search it and check the official page.
+On-screen: hook card "Closes Tuesday, 3 PM CT" with red oval on "Tuesday"; 3.5 card "Equitable Excellence: $5,000/yr, renewable"; 6.5 card "Public school seniors, 2.5 GPA, financial need"; 9.5 end card "Check the official page".
+Caption: Equitable Excellence closes Tuesday, Dec 22 at 3 PM Central. Read the rules on the official page before you apply.\n\nDay {N} of 52.\n#EquitableExcellence #ClassOf2027 #SustainableScholars #CollegeScholarships
+
+---
+
+## E2 Five rules to qualify (F2 split-screen, talker bottom, cards top)
+Test variable: named audience plus countable promise.
+Runtime: 30 s
+Reveals (s): 0.0, 2.0, 6.0, 10.0, 15.0, 19.0, 23.0, 27.0
+VO:
+Equitable Excellence has five rules. One, you are a public high school senior. Private and homeschool do not count. Two, a 2.5 GPA or higher. Three, you plan to enroll full time at a two or four year college. Four, you can show financial need. Five, you are willing to give a publicity release. It closes Tuesday, December twenty-second, at three PM Central.
+On-screen: counter cards 1 to 5 popping at each rule; final card "Dec 22, 3 PM CT".
+Caption: Five rules, one deadline. Read them on the official page before Tuesday.\n\nDay {N} of 52.\n#EquitableExcellence #PublicSchool #SustainableScholars #ClassOf2027
+
+---
+
+## E3 What to upload (F4 raw selfie, 28 s)
+Test variable: friction as the hook.
+Runtime: 28 s
+Reveals (s): 0.0, 3.0, 8.0, 13.0, 18.0, 23.0
+VO:
+Most seniors will quit this application over the uploads. Here is what you need. Your transcript with credit hours, not just a grade report. The first two pages of your most recent tax return, with the Social Security number and bank info blacked out. And your personal statement. Ask a parent for the tax return today, not Tuesday.
+On-screen: three-item checklist card; strike-through animation as each item is named. No documents of any real person on screen; use a blank mock form.
+Caption: Uploads are where people quit. Gather these now.\n\nDay {N} of 52.\n#EquitableExcellence #ScholarshipTips #SustainableScholars #ClassOf2027
+
+---
+
+## E4 The essay prompt (F2 or F4)
+Test variable: open loop paid off.
+Runtime: 26 s
+Reveals (s): 0.0, 2.5, 7.0, 12.0, 17.0, 22.0
+VO:
+Here is the real Equitable Excellence essay prompt. How will you, as a college graduate, plan to pay it forward and inspire others in your community to work towards their own college degree? Pick one person you want to help and say what you will do. The reviewers also look at need, grades, leadership, work experience and unusual circumstances.
+On-screen: prompt quoted verbatim on a card at 2.5 s; "Pick one person" at 12.0; list of review factors at 17.0.
+Caption: The actual prompt, word for word. Start your draft today.\n\nDay {N} of 52.\n#EquitableExcellence #ScholarshipEssay #SustainableScholars #ClassOf2027
+
+---
+
+## E5 The award and who it helps (F1 or F5)
+Test variable: proof on screen.
+Runtime: 15 s
+Reveals (s): 0.0, 2.0, 5.0, 8.0, 11.0
+VO:
+Five thousand dollars a year, renewable. Equitable says that can add up to twenty thousand dollars over four years. Up to one hundred awards. And Equitable says seventy percent of last year's recipients were first generation students. It closes Tuesday.
+On-screen: cards for $5,000/yr; "Up to 100 awards"; "70% first-gen last year (Equitable)"; end card "Closes Dec 22, 3 PM CT".
+Caption: Up to 100 awards. Check the official rules and apply before Tuesday.\n\nDay {N} of 52.\n#EquitableExcellence #FirstGen #SustainableScholars #ClassOf2027
+
+---
