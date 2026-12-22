@@ -24,3 +24,36 @@ Not yet reviewed: the three "effects to mimic" reels (De25fKeTRl7, DexJ-qWiWdY, 
 Frames + transcript reviewed. Pitch: use Claude Code to render faceless motion-graphic videos from code (no video-gen tool), run a network of micro-influencer pages, post at scale through an agent.
 Sites shown: gsap.com (GSAP animation library: "tell Claude to use GSAP"), kokonutui.com (Kokonut UI, open-source AI components for React, reused as video elements), getkeyframes.com (Keyframes, AI video editing packs for Reels/TikTok/Shorts; on the creator's profile shown as getting 63K -> 200K-1.8M views with motion graphics), posterract.app (Posterract, API-key posting tool so an agent can post to many accounts; paid "AI for Savages" skill folder + Posterract bundle, per the creator).
 Workflow: download a reference video you like -> give it to Claude and say "make this video, use it as a reference" -> Claude writes script, voices it, edits; GSAP for animation; React components for UI elements; interesting camera moves keep viewers engaged; Posterract API key lets the agent post to many accounts.
+
+## DhP1A7_Sokf: "25 best Claude Code plugins" by @reelsuniai (44s, faceless 3D motion graphics + voiceover)
+Link: https://www.instagram.com/reel/DhP1A7_Sokf/
+Reviewed 2026-12-22 from the transcript, the post caption and frames watched in a browser (yt-dlp could not reach Instagram from the cloud session). About 15,300 plays and 81 comments six hours after posting; most comments are the keyword.
+
+**Beat map**
+- 0-3s hook: "These are the 25 best plugins for Claude Code on GitHub right now." Empty 3D "Claude Code" vending machine with a PLUGINS 00 counter, then it fills with plugin boxes.
+- 3-5s super hook: "They level up your Claude and they're all free to install."
+- 5-36s five bodies, about 5-6s each, ordinal rehooks ("First", "Second", "Third", "Fourth", "and last"). Each item gets its own 3D scene and ONE proof: a number ("53% less code"), a crowd ("thousands of Googlers use it every day"), a cost ("no API fees") or an authority ("made by Anthropic").
+  - Unslop: a monitor showing a generic purple dashboard, red hand-drawn circles and labels mark the "slop", then it turns into a clean design.
+  - Elephant Goldfish: a task list and a "Checkout design" plan card, with reviewer cards sliding in.
+  - Claude Code Setup: the codebase as a night city of skyscrapers, Hooks/Skills/Subagents/MCP cards above it, then server towers with green and orange lights for "only the top picks".
+- 36-44s payoff/CTA: "There are 20 more that didn't fit in this video. Want the full list? Follow me, comment plugin, and I'll send it to your DMs." Visual: a DM thread mockup, the PLUGIN comment, a reply, then a "25 plugins, full list" file card.
+
+**Look**
+- Dark charcoal studio, soft rim light, one 3D object per beat, slow camera push and orbit. No face anywhere.
+- Captions: one to three words at a time, centered in the upper third. Filler words in grey, the key word in bold white inside a thin blue selection box with corner handles (like a design-app selection).
+- One "world" object (the vending machine) holds the whole list, and the counter shows progress.
+
+**Caption**
+One-line promise, the five items as a numbered list with one plain benefit each, "Plus 20 more that didn't fit in the video", "Save this, then comment PLUGIN and I'll send you all 25 with their links and install lines", "(follow first so my DM reaches you)", five hashtags.
+
+**What to take for Sustainable Scholars**
+- Show 5, hold back the rest: the list is bigger than the video, and the keyword DM delivers it. Fits the "100 Full Ride Colleges" list ("100 colleges pay full rides. Here are 5. Comment FULL RIDE for the other 95").
+- One proof per list item, always a number, a crowd, a cost or a known name.
+- A single object that fills up as the list goes (a vending machine, a trophy shelf, an acceptance-letter stack) with a visible counter.
+- Selection-box highlight on the key caption word.
+- "Save this" as the first ask in the caption, because list posts earn saves.
+
+**Clashes with current rules**
+- Stacks three asks (save, follow, comment). The friction rule says one CTA per post.
+- No face and no Cameron b-roll, and the on-screen text changes every second. That breaks the 7-second hero format, so it only fits the longer voiceover/motion-graphic reels.
+- "The 25 best" is an unproven superlative. The fact-check gate would need a source for "best" or softer wording.
