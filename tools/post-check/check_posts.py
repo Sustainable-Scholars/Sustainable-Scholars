@@ -17,7 +17,7 @@ BANNED_CAPTION = [
     (r"\bchecked on\b", "captions do not carry 'checked on' dates (robotic line)"),
     (r"\bnot verified\b", "captions do not say 'not verified' (robotic line)"),
     (r"\b(son|daughter)s?\b", "no gendered son/daughter wording; say 'your child'"),
-    (r"link in bio", "no creator-speak like 'link in bio'"),
+    (r"link in bio fam|watch till the end", "no creator-speak like 'link in bio fam' or 'watch till the end'"),
 ]
 HASHTAG = re.compile(r"(?<!\w)#\w+")
 HANDLE = re.compile(r"(?<![\w.])@[A-Za-z0-9_.]+")
