@@ -1,6 +1,6 @@
 # Claude Code plugins to consider
 
-Plugins and skill repos found in reference reels, each checked on GitHub itself. Nothing here is installed or vendored into `.claude/skills/` yet. Before installing one, read its files and run the vetting steps in `skills-sh-scout`.
+Plugins and skill repos found in reference reels, each checked on GitHub itself. Their skill text (no hooks or scripts) was copied into `.claude/skills/` on 2026-12-22; each folder has a SOURCE.md and LICENSE. Nothing was installed. Before installing a full plugin, read its files and run the vetting steps in `skills-sh-scout`.
 
 ## From @reelsuniai "25 best Claude Code plugins" (reel DhP1A7_Sokf, 2026-12-22)
 
