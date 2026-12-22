@@ -53,6 +53,8 @@ One-line promise, the five items as a numbered list with one plain benefit each,
 - Selection-box highlight on the key caption word.
 - "Save this" as the first ask in the caption, because list posts earn saves.
 
+**Plugins in the reel:** see `research/claude-code-plugins.md` for the five repos, checked on GitHub.
+
 **Clashes with current rules**
 - Stacks three asks (save, follow, comment). The friction rule says one CTA per post.
 - No face and no Cameron b-roll, and the on-screen text changes every second. That breaks the 7-second hero format, so it only fits the longer voiceover/motion-graphic reels.
