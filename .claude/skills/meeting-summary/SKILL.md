@@ -40,3 +40,4 @@ Record results and failures below. Three consistent entries make a pattern CONFI
 
 | Date | What happened | Result |
 |------|---------------|--------|
+| 2026-12-23 | First Google Doc built with `scripts/build_doc.py`: logo, Times New Roman and justification all survived import (checked with `read_doc`). | Success |
