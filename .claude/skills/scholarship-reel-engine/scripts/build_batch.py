@@ -18,7 +18,9 @@ MONTHS = {m: i for i, m in enumerate(
      "august", "september", "october", "november", "december"], 1)}
 MON_RE = "|".join(list(MONTHS) + [m[:3] for m in MONTHS])
 RISKY_LANG = re.compile(r"guarantee|no essay needed to win", re.I)
-FULL_RE = re.compile(r"full.?ride|full tuition|full cost|100% (of )?(tuition|cost)|full-tuition", re.I)
+FULL_RE = re.compile(r"full.?ride|full[ _-]?tuition|full[ _-]?cost|100% (of )?(tuition|cost)", re.I)
+# Award titles that many colleges share ("Presidential Scholarship"): keep each school's row separate.
+GENERIC_TITLE = re.compile(r"president|dean|provost|chancellor|trustee|founder|merit|honors|distinguished|academic excellence", re.I)
 
 
 def norm_row(r):
@@ -29,7 +31,8 @@ def norm_row(r):
     cov = r.get("award_coverage") or ""
     dl = r.get("application_deadline") or r.get("final_deadline") or r.get("priority_deadline") or ""
     return {
-        "name": name.strip(), "sponsor": sponsor.strip(),
+        "name": (f"{name.strip()} ({sponsor.strip()})" if sponsor.strip() and GENERIC_TITLE.search(name)
+                 and sponsor.strip().lower() not in name.lower() else name.strip()), "sponsor": sponsor.strip(),
         "value": (value + " " + cov).strip(), "deadline_raw": dl,
         "audience": r.get("target_audience") or r.get("ideal_candidate_profile") or "",
         "eligibility": r.get("eligibility") or r.get("eligibility_requirements") or "",
@@ -91,6 +94,8 @@ def dedupe(rows):
     for r in rows:
         key = re.sub(r"[^a-z]", "", r["name"].lower().replace("program", ""))
         key = key[:24]
+        if GENERIC_TITLE.search(r["name"]):
+            key += "|" + re.sub(r"[^a-z]", "", (r.get("sponsor") or "").lower())[:24]
         cur = seen.get(key)
         if cur is None:
             seen[key] = r; out.append(r)
