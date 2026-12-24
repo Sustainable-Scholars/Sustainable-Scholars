@@ -1,0 +1,38 @@
+{
+  "id": "F2",
+  "name": "Split-screen winter break plan (also the layout for T1, T2, T4, T5)",
+  "duration_s": 38.0,
+  "canvas": "9:16 1080x1920 30fps",
+  "tokens": "../references/style-tokens.json",
+  "source": "Layout from @therealbrianmark DgdbS4dBdZy (fixed 50/50 split, seam captions, 10-15% punch-ins, title banner) plus the Day 5 card and notification system. Fixes the Day 10 problem: the talker never leaves the screen.",
+  "layout": {
+    "top": { "y": "0-50%", "content": "talker, medium close-up, crop 100%" },
+    "bottom": { "y": "50-100%", "content": "panel: cards, screen recordings, counters" },
+    "seam": "6px white line at y=50%",
+    "captions": "centred on the seam, 2-3 word pops, one yellow keyword"
+  },
+  "events": [
+    { "t": 0.0, "type": "sfx", "name": "sub_bass_hit" },
+    { "t": 0.0, "out": 3.0, "type": "title_banner", "text": "Winter Break Plan" },
+    { "t": 0.5, "dur": 0.35, "type": "punch_in", "scale": 1.12, "targets": ["top", "bottom"] },
+    { "t": 0.0, "out": 8.0, "type": "hook_card", "panel": "bottom", "subheader": "High schoolers", "title": "If you do nothing", "items": ["Winter break: nothing done", "January starts at zero"], "strike": { "item": 2, "at": 3.0 } },
+    { "t": 8.0, "out": 14.0, "type": "open_loop_card", "panel": "bottom", "subheader": "Winter break", "title": "The afternoon plan", "blurred_row": 3 },
+    { "t": 14.0, "out": 20.0, "type": "screen_recording", "panel": "bottom", "url": "sustainable-scholars.org/scholarships/live", "action": "set sort to closing soonest", "overlay_card": { "subheader": "Step 1", "title": "Sort by deadline", "items": ["December", "January", "February", "Everything else"], "item_gap_s": 0.45 } },
+    { "t": 14.0, "dur": 0.35, "type": "punch_in", "scale": 1.12, "targets": ["top"], "trigger": "\"Number one\"" },
+    { "t": 20.0, "out": 28.0, "type": "ui_card", "panel": "bottom", "subheader": "Step 2", "title": "Pick five", "items": ["Five you qualify for", "Not 50 (strike)", "Just five"] },
+    { "t": 20.0, "dur": 0.35, "type": "punch_in", "scale": 1.12, "targets": ["top"], "trigger": "\"Number two\"" },
+    { "t": 25.0, "dur": 2.6, "type": "notification_banner", "title": "Step 3 saves the most time", "body": "Stay for the last step", "sfx": "notification" },
+    { "t": 28.0, "out": 33.0, "type": "ui_card", "panel": "bottom", "subheader": "Step 3", "title": "One story, every prompt", "items": ["One strong story", "Prompt 1 adjusted", "Prompt 2 adjusted"] },
+    { "t": 28.0, "dur": 0.35, "type": "punch_in", "scale": 1.12, "targets": ["top"], "trigger": "\"Number three\"" },
+    { "t": 33.0, "out": 36.0, "type": "ticker", "panel": "bottom", "label": "Scholarships in our database", "to": "[VERIFY count on posting day]", "source": "Base44 count on posting day" },
+    { "t": 36.0, "out": 38.0, "type": "site_mockup", "panel": "bottom", "url": "sustainable-scholars.org" },
+    { "t": 36.0, "dur": 2.0, "type": "notification_banner", "app": "SUSTAINABLE SCHOLARS", "body": "Day {N} of 52 complete | Follow for Day {N+1}", "sfx": "notification" }
+  ],
+  "variants": {
+    "T1": "swap card text per SCRIPTS.md T1; runtime 36s; scale the timestamps by runtime/38",
+    "T2": "runtime 30s; no site recording; cards per T2",
+    "T4": "runtime 34s; sub-header 'Parents'; same layout",
+    "T5": "runtime 32s; panel shows a calendar with the three dates highlighted instead of the site recording"
+  },
+  "checks": ["talker visible 100% of runtime", "no panel segment longer than 8s without a new event", "open loop spoken by 11.4s (30%) and banner at 25.0 (about 66%)", "ticker label states what it counts", "end banner present"]
+}

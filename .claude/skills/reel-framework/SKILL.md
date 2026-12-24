@@ -31,4 +31,16 @@ Three bodies with a rehook between each is the default. Cut to two bodies for a 
 - **Pacing:** no dead air, a new visual or line every 3-5 seconds, and the loop stays open until the payoff.
 - **Review:** list each beat with its timestamp and flag any that is weak or missing.
 
+## Add-on: S.T.O.R.E. (talking-head yap videos)
+
+Shocking opener, Text hook, Order (most to least interesting), Retention (every cut earns its place), Element (an ending worth rewatching). It maps onto the beats above: S+T = Hook, O = Bodies, R = Rehooks and pacing, E = Payoff. It lacks a super hook and open loop, so keep those. Details and source: `references/store-method.md`.
+
+## Add-on: Super hook (3-line compound hook)
+
+Stack three lines before any value: (1) pain point that calls out the ideal viewer, (2) social proof or authority ("the mop all the cleaners are raving about"), (3) a rehook that opens a gap ("but there is one annoying thing about it"). Treat all three as one hook inside the first 5-10 seconds; only the product words change per niche. Use it to build the Hook + Super hook + Open loop beats of the framework. Details, examples and source: `references/super-hook-formula.md`.
+
+## Add-on: Instagram growth 3-step (signature series, 3-Yes, retention triggers)
+
+Format (one repeatable series, each episode linked to the last), Audience (solve the viewer's problem; 3-Yes: pain "that's me", proof "I believe you", payoff "this helped me"), Retention (open loops, pattern interrupts, mini payoffs). Mostly confirms the beats above; the new piece is the signature series, a hypothesis to test for scholarship reels. Claims are the speaker's and unverified. Details, mapping and test plan: `references/instagram-growth-3-step.md`.
+
 Pair with `content-principles` (the psychology), `humanizer` (wording), `caption-engine` (post captions) and `video-editing` / HyperFrames / Remotion (rendering). Style references: `research/reel-styles.md`.
