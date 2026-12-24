@@ -21,6 +21,8 @@ Use this skill first for any reel or short-form job. Load only the one deeper sk
 5. **Mockup** first; render only after Cameron replies "confirmed".
 6. **Save and log** the confirmed reel and caption (Drive folder and caption doc), then add its row to `offer-packaging-positioning/references/results-log.md` after it posts.
 
+After changing `scholarship-reel-engine/scripts/build_batch.py` or `tools/post-check/check_posts.py`, run `bash tests/reels/check.sh`; it exits 2 when a test fails.
+
 Posting is always Cameron's step.
 
 ## Which deeper skill for which job
